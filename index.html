@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>My boards</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AVt+V1UMCPmxktsSwNihpiSakKyy4+pUImLeCit5y0I=' 'sha256-4k3Lkgd7ObtYZKFev/v5Z0D4XfwWLWSewGoSNm5LCJ0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.monday.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tLR3BJSZC7IOyHLgCryHHo7Iao7BYXz+IOpTC6AyOIQ=' 'sha256-yxCoHQT69gjevZBcakOeTdEwq1wh//86uPtZ+pta3Rk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.monday.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="fonts.css"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="My boards"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#e1e8fa"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#272d61"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#181b34);--card:light-dark(#fff,#262946);--soft:light-dark(#f6f7fb,#20233f);--hov:light-dark(#f0f3ff,#2f3355);--ink:light-dark(#323338,#e6e9ef);--dim:light-dark(#5f6275,#b0b5cc);--line:light-dark(#d0d4e4,#434766);--blue:light-dark(#0073ea,#3b96f5);--sel:light-dark(#cce5ff,#133774);--blank:light-dark(#c4c4c4,#5a5e7c);--sh:0 6px 24px light-dark(#292f4c40,#0009)}
@@ -310,6 +310,7 @@ header:not(.hb){background:linear-gradient(var(--top),var(--bg))}#wrap:has(.wl){
 #wrap:has(.hm)::after{content:"";position:absolute;top:0;left:0;right:0;height:16px;z-index:2;pointer-events:none;background:linear-gradient(var(--top),transparent)}
 /* phone and iPad: no bar on the right while scrolling, the Mac keeps its thin one. "none" switches it off; in the iPhone's engine a later change of the page can switch it on again, so it is see-through as well */
 @media(pointer:coarse){main,#side{scrollbar-width:none;scrollbar-color:#0000 #0000}:is(main,#side)::-webkit-scrollbar{display:none}}
+#clk{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;pointer-events:none}#clk>input{-webkit-appearance:none;appearance:none;position:absolute;top:0;left:-1500px;width:8000px;height:8px;margin:0;padding:0;border:0;opacity:0}#clk>input.r{left:-5000px}.cap{position:absolute;inset:0}.tap :is(.br>.go,.fn,.gn,tr[data-row]>.nm>div){position:relative}.tap :is(.gn,tr[data-row]>.nm>div){z-index:0}:is(.gn,.nm>div)>.cap{z-index:-1}.tap .nm>div>.cap{left:-8px}.tap section[data-g]>.gh>small{align-self:stretch;display:flex;align-items:center}
 </style></head><body><div id="ts" aria-hidden="true"></div>
 <nav id="nav" aria-label="Boards"></nav><header id="hd"></header>
 <div id="note" role="status"></div>
@@ -362,12 +363,15 @@ const who={},autos=async b=>{let l=[];try{l=(await MBA.api({query:'query($b:[ID!
 const mcp={callTool:async(s,t,i)=>({payload:t==='list_automations'?await autos(i.boardId):await MBA.api({query:i.query,variables:JSON.parse(i.variables||'{}')})})};
 /* only one open window talks to Monday: the one used last */
 let lead=!navigator.locks;const grab=()=>{if(!lead)navigator.locks.request('myboards',{steal:true},()=>{lead=true;return new Promise(()=>{})}).catch(()=>{lead=false})};
-if(navigator.locks){if(document.visibilityState==='visible')grab();addEventListener('focus',grab);addEventListener('pointerdown',grab,true);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')grab()})}
+if(navigator.locks){if(document.visibilityState==='visible')grab();addEventListener('focus',grab);addEventListener('pointerdown',grab,{capture:true,passive:true});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')grab()})}
 const downloads={save:async({filename,data})=>{const b=new Blob([data],{type:'text/csv'}),f=new File([b],filename,{type:'text/csv'});
   if(navigator.maxTouchPoints&&navigator.canShare?.({files:[f]}))return navigator.share({files:[f]}).catch(x=>{if(x?.name!=='AbortError')throw x});
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}};
 window.claude={use:async n=>n==='db'?db:n==='mcp'?mcp:n==='downloads'?downloads:null};
-window.MBA={api,getKey,setKey:k=>{ls(KEY,k);ls(REST,'');blocked=0},rest:()=>Date.now()<+ls(REST),lead:()=>lead,ls,me:b=>who[b]};
+window.MBA={api,getKey,setKey:k=>{ls(KEY,k);ls(REST,'');blocked=0},rest:()=>Date.now()<+ls(REST),lead:()=>lead,ls,me:b=>who[b],
+  /* the iPhone's little click, see clicks.js */
+  tap:'switch'in HTMLInputElement.prototype&&/iPhone/.test(navigator.userAgent)};
+if(MBA.tap)document.documentElement.classList.add('tap');ls('myboards-tap','');ls('myboards-taps','');
 navigator.storage?.persist?.().catch(()=>{});
 })();
 </script>
@@ -470,11 +474,11 @@ function table(b){
   const s=S.sort[S.b];
   slim=NW-158;const wide=ph&&b.groups.some(g=>!S.shut[g.id])?`min-width:${tot}px`:'';const pn=(h,k='')=>ph?`<div class="pn ${k}">${h}</div>`:'',ln=ph?'<td class="ln"><i></i></td>':'',lh=ph?'<th class="ln"><i></i></th>':'',X=ph?1:0,sw=ph?'':` style="width:${SW}px"`;
   return b.groups.map((g,gi)=>{const r=rows(b,g.id),shut=S.shut[g.id],all=r.length&&r.every(i=>S.sel.has(i.id)),c0=hex(g.color);
-   return`<section class="g" style="--c:${c0};${wide}" data-g="${e(g.id)}"><div class="gh"><button data-a="shut" data-g="${e(g.id)}" id="sh-${e(g.id)}" aria-label="${shut?'Expand':'Collapse'} group" aria-expanded="${!shut}"><span class="ar ${shut?'shut':''}">${ic.down}</span></button><span class="gn" data-a="namein" data-n="gn-${e(g.id)}"><input id="gn-${e(g.id)}" data-f="group" data-b="${e(S.b)}" data-g="${e(g.id)}" aria-label="Group name" size="${Math.min(40,String(g.name).length+1)}" value="${e(g.name)}"></span><small>${r.length} item${r.length===1?'':'s'}</small><button data-a="gmenu" data-g="${e(g.id)}" id="gm-${e(g.id)}" aria-label="Group menu">${ic.dots}</button></div>`+
+   return`<section class="g" style="--c:${c0};${wide}" data-g="${e(g.id)}"><div class="gh"><button data-a="shut" data-g="${e(g.id)}" id="sh-${e(g.id)}" aria-label="${shut?'Expand':'Collapse'} group" aria-expanded="${!shut}"><span class="ar ${shut?'shut':''}">${ic.down}</span></button><span class="gn" data-a="namein" data-n="gn-${e(g.id)}">${CAP}<input id="gn-${e(g.id)}" data-f="group" data-b="${e(S.b)}" data-g="${e(g.id)}" aria-label="Group name" size="${Math.min(40,String(g.name).length+1)}" value="${e(g.name)}"></span><small>${r.length} item${r.length===1?'':'s'}</small><button data-a="gmenu" data-g="${e(g.id)}" id="gm-${e(g.id)}" aria-label="Group menu">${ic.dots}</button></div>`+
    (shut?'':`<div class="tw" data-s="${e(g.id)}"><table style="width:${tot}px"><colgroup><col style="width:${CK}px"><col style="width:${NW}px">${ph?'<col class="s00">':''}${VC.map(c=>`<col style="width:${W(c)}px">`).join('')}<col style="width:${EC+tot-t0}px"></colgroup>
 <thead><tr><th class="ck" ${many?'style="position:static"':''}><label><input type="checkbox" id="all-${e(g.id)}" data-all="${e(g.id)}" aria-label="Select group" ${all?'checked':''}></label>${pn('<span>Item</span>')}</th><th class="nm" ${many?'style="position:static"':''}>Item</th>${lh}${VC.map(c=>`<th><button data-a="cmenu" data-c="${e(c.id)}" id="ch-${e(g.id)}-${e(c.id)}">${e(c.name)}${s?.c===c.id?(s.d>0?' ↑':' ↓'):''}</button></th>`).join('')}<th>${ph?'':`<button data-a="newcol" id="nc-${e(g.id)}" aria-label="Add column" style="display:grid;place-items:center">${ic.plus}</button>`}</th></tr></thead><tbody>`+
    r.map(it=>{const n=(it.subs||[]).length,x=S.exp[it.id],u=(it.ups||[]).length,st=many?'style="position:static"':'',at=`data-b="${e(S.b)}" data-i="${e(it.id)}"`;
-    return`<tr data-row="${e(it.id)}" class="${S.sel.has(it.id)?'sl':''}"><td class="ck" ${st}><label><input type="checkbox" data-sel="${e(it.id)}" id="sl-${e(it.id)}" aria-label="Select ${e(it.name)}" ${S.sel.has(it.id)?'checked':''}></label>${pn(`<button class="x" data-a="exp" ${at} tabindex="-1" aria-hidden="true">${x?ic.down:ic.right}</button><span data-a="namein" data-n="n-${e(it.id)}" aria-hidden="true">${e(it.name)}</span>`)}</td><td class="nm" ${st}><div data-a="namein" data-n="n-${e(it.id)}"><button class="x ${n?'has':''}" data-a="exp" ${at} id="ex-${e(it.id)}" aria-label="Subitems" aria-expanded="${!!x}">${x?ic.down:ic.right}</button><input id="n-${e(it.id)}" data-f="name" ${at} aria-label="Item name" value="${e(it.name)}" title="${e(it.name)}">${n?`<small style="color:var(--dim)" title="Subitems">${n}</small>`:''}${ph&&u?`<small class="uc" aria-label="${u} updates">${ic.open}${u}</small>`:''}<button class="op${u?' has':''}" data-a="open" ${at} id="op-${e(it.id)}" aria-label="Open ${e(it.name)}">${ic.open}${u||''}</button><button class="mr" data-a="imenu" data-row1="1" ${at} id="im-${e(it.id)}" aria-label="Menu for ${e(it.name)}">${ic.dots}</button></div></td>${ln}${VC.map(c=>`<td>${cell(S.b,b,it,c)}</td>`).join('')}<td></td></tr>`+
+    return`<tr data-row="${e(it.id)}" class="${S.sel.has(it.id)?'sl':''}"><td class="ck" ${st}><label><input type="checkbox" data-sel="${e(it.id)}" id="sl-${e(it.id)}" aria-label="Select ${e(it.name)}" ${S.sel.has(it.id)?'checked':''}></label>${pn(`<button class="x" data-a="exp" ${at} tabindex="-1" aria-hidden="true">${x?ic.down:ic.right}</button><span data-a="namein" data-n="n-${e(it.id)}" aria-hidden="true">${e(it.name)}</span>`)}</td><td class="nm" ${st}><div data-a="namein" data-n="n-${e(it.id)}">${CAP}<button class="x ${n?'has':''}" data-a="exp" ${at} id="ex-${e(it.id)}" aria-label="Subitems" aria-expanded="${!!x}">${x?ic.down:ic.right}</button><input id="n-${e(it.id)}" data-f="name" ${at} aria-label="Item name" value="${e(it.name)}" title="${e(it.name)}">${n?`<small style="color:var(--dim)" title="Subitems">${n}</small>`:''}${ph&&u?`<small class="uc" aria-label="${u} updates">${ic.open}${u}</small>`:''}<button class="op${u?' has':''}" data-a="open" ${at} id="op-${e(it.id)}" aria-label="Open ${e(it.name)}">${ic.open}${u||''}</button><button class="mr" data-a="imenu" data-row1="1" ${at} id="im-${e(it.id)}" aria-label="Menu for ${e(it.name)}">${ic.dots}</button></div></td>${ln}${VC.map(c=>`<td>${cell(S.b,b,it,c)}</td>`).join('')}<td></td></tr>`+
     (x?`<tr class="subs"><td colspan="${VC.length+3+X}"><table${sw}><colgroup>${ph?'<col class="s00">':''}<col class="s1">${ph?'<col class="s00">':''}<col style="width:140px">${wc?'<col style="width:120px">':''}<col style="width:120px">${SC.map(c=>`<col style="width:${W(c)}px">`).join('')}<col></colgroup><thead><tr>${ph?`<th class="ck">${pn("<span>Subitem</span>")}</th>`:""}<th class="s0">Subitem</th>${lh}<th>Status</th>${wc?`<th>${e(wc.name)}</th>`:''}<th>Date</th>${SC.map(c=>`<th><button data-a="cmenu" data-c="${e(c.id)}" id="sh-${e(it.id)}-${e(c.id)}">${e(c.name)}</button></th>`).join('')}<th class="sac"><button data-a="newcol" data-k="s" id="snc-${e(it.id)}">+ Add column</button></th></tr></thead><tbody>${(it.subs||[]).map(s=>`<tr>${ph?`<td class="ck">${pn(`<span data-a="namein" data-n="sn-${e(s.id)}" aria-hidden="true">${e(s.name)}</span>`)}</td>`:''}<td class="s0"><div class="sw"><input class="sn" id="sn-${e(s.id)}" data-f="sub" ${at} data-s="${e(s.id)}" aria-label="Subitem name" value="${e(s.name)}">${sdots(at,s,'t')}</div></td>${ln}<td>${subst(S.b,it,s,'t')}</td>${wc?`<td>${subwho(wc,at,s,'t')}</td>`:''}<td><button class="cell" id="sd-${e(s.id)}" data-a="subdate" ${at} data-s="${e(s.id)}" aria-label="Date">${e(fd(s.d))}</button></td>${SC.map(c=>`<td>${cell(S.b,b,{...s,v:s.v||{},g:it.g},c,'s')}</td>`).join('')}<td></td></tr>`).join('')}<tr class="add">${ph?`<td class="ck">${pn("","bar")}</td>`:''}<td colspan="${4+X+(wc?1:0)+SC.length}"><input id="as-${e(it.id)}" data-keep data-add="sub" ${at} placeholder="+ Add subitem" aria-label="Add subitem"></td></tr></tbody></table></td></tr>`:'')}).join('')+
    `<tr class="add fade sum"><td class="ck">${pn(`<span data-a="namein" data-n="ad-${e(g.id)}" aria-hidden="true">+ Add item</span>`)}</td><td class="nm"><div><input id="ad-${e(g.id)}" data-keep data-add="item" data-g="${e(g.id)}" placeholder="+ Add item" aria-label="Add item to ${e(g.name)}"></div></td>${ln}${VC.map(c=>{
      if(c.type==='status'&&r.length){const n={};r.forEach(i=>{const o=opt(c,i.v[c.id]);n[o?.id||'']=(n[o?.id||'']||0)+1});return`<td class="s"><div class="bat">${[...c.opts,{id:'',name:'Empty'}].filter(o=>n[o.id]).map(o=>`<i title="${e(o.name)}: ${n[o.id]}" style="width:${n[o.id]/r.length*100}%;background:${o.id?hex(o.color):'var(--blank)'}"></i>`).join('')}</div></td>`}
@@ -508,10 +512,10 @@ const fulll=L=>{const all=byF(sorted().filter(x=>act(x[1]))).map(([f,l])=>[f,l.m
   for(const[f,l]of all){if(l.some(i=>!seen.has(i))){let o=O.find(x=>x[0]===f);if(!o){o=[f,[]];f?O.splice(pf==null?0:O.findIndex(x=>x[0]===pf)+1,0,o):O.push(o)}let p=null;for(const i of l){if(!seen.has(i))o[1].splice(p==null?0:o[1].indexOf(p)+1,0,i);if(o[1].includes(i))p=i}}if(O.some(x=>x[0]===f))pf=f}return O};
 const allF=()=>fulll().map(([f,l])=>[f,l.map(i=>[i,B.get(i)])]);
 const bico=(b,k='')=>`<span class="bi ${k}">${[0,1,2].map(k=>`<s style="--k:${hex(b.groups[k]?.color,'var(--line)')}"></s>`).join('')}</span>`;
-const brow=([id,b],sub)=>`<div class="br"${sub===undefined&&!b.arch?` data-dr="${e(id)}"`:''}><button class="go" data-a="go" data-b="${e(id)}" id="hb-${e(id)}">${bico(b)}<span><b>${e(b.name)}</b>${sub?`<small>${e(sub)}</small>`:''}</span></button>${b.tpl?`<button class="sec" data-a="nbname" data-b="${e(id)}" id="hu-${e(id)}">Use</button>`:b.arch?`<button class="sec" data-a="unarch" data-b="${e(id)}">Restore</button>`:heart(id,b)}<button class="ht" data-a="bmenu" data-b="${e(id)}" id="hd-${e(id)}" aria-label="Menu for ${e(b.name)}">${ic.dots}</button></div>`;
+const brow=([id,b],sub)=>`<div class="br"${sub===undefined&&!b.arch?` data-dr="${e(id)}"`:''}><button class="go" data-a="go" data-b="${e(id)}" id="hb-${e(id)}">${bico(b)}<span><b>${e(b.name)}</b>${sub?`<small>${e(sub)}</small>`:''}</span>${CAP}</button>${b.tpl?`<button class="sec" data-a="nbname" data-b="${e(id)}" id="hu-${e(id)}">Use</button>`:b.arch?`<button class="sec" data-a="unarch" data-b="${e(id)}">Restore</button>`:heart(id,b)}<button class="ht" data-a="bmenu" data-b="${e(id)}" id="hd-${e(id)}" aria-label="Menu for ${e(b.name)}">${ic.dots}</button></div>`;
 /* a folder keeps one color everywhere: Monday's for the folders we know, otherwise picked from its name */
 const FCOL={4228423002:'#00c875',2748664257:'#a25ddc',533957441:'#fdab3d',617728598:'#579bfc'},FPAL=['#579bfc','#ff5ac4','#00c875','#fdab3d','#a25ddc','#66ccff','#ff7575','#cab641'],fcol=k=>k?FCOL[[...k.trim().toLowerCase()].reduce((a,c)=>(a*33+c.charCodeAt(0))>>>0,5381)]||FPAL[[...k].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7)%FPAL.length]:'#9aa0bd',FI=I('M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z');
-const fhd=(k,n,x='')=>`<h3 class="fn" style="--k:${fcol(k)}">${FI}${e(n)}${x}</h3>`;
+const CAP=MBA.tap?'<em class="cap"></em>':'',fhd=(k,n,x='')=>`<h3 class="fn" style="--k:${fcol(k)}">${FI}${e(n)}${x}${CAP}</h3>`;
 let NV={shut:{}},nwas='';try{Object.assign(NV,JSON.parse(localStorage.boards_nav||'{}'))}catch{}
 const WIDE=matchMedia('(min-width:1000px)'),FINE=matchMedia('(hover:hover) and (pointer:fine)'),BC=document.body.classList;FINE.addEventListener?.('change',()=>draw(true));
 /* the sidebar has one position, 0 closed to 1 open: fingers move it directly, and a spring that keeps their speed finishes the trip */
@@ -527,7 +531,7 @@ const nvc=()=>{if(!WIDE.matches&&(nm?nm.to!==0:nopen()))ngo(false)};WIDE.addEven
 /* two fingers sideways on the trackpad; a table that can still scroll that way keeps the swipe */
 const nblk=(el,d)=>{for(;el&&el!==document.body;el=el.parentElement)if(el.scrollWidth>el.clientWidth+1&&/auto|scroll/.test(getComputedStyle(el).overflowX)&&(d>0?el.scrollLeft>1:el.scrollLeft+el.clientWidth<el.scrollWidth-1))return true};
 /* the tail of a closing swipe must not scroll the board underneath */
-let nwt;const nwk=()=>{clearTimeout(nwt);nwt=setTimeout(()=>BC.remove('nvw'),130)};addEventListener('pointerdown',()=>BC.remove('nvw'),true);
+let nwt;const nwk=()=>{clearTimeout(nwt);nwt=setTimeout(()=>BC.remove('nvw'),130)};addEventListener('pointerdown',()=>BC.remove('nvw'),{capture:true,passive:true});
 const nrel=still=>{const g=wg;if(!g||g.m!=='go')return;g.m='done';clearTimeout(g.tm);if(!nm)return nwk();const m=nm.p-g.p0,v=still?0:g.v||0,o=Math.abs(m)>.1&&Math.abs(v)>.8?v>0:Math.abs(m)>.35?m>0:g.p0>.5;nwk();ngo(o,Math.max(-9,Math.min(9,v)))};
 document.addEventListener('wheel',ev=>{if(!FINE.matches||ev.ctrlKey||ev.shiftKey||ev.deltaMode)return;const t=ev.timeStamp,d=-ev.deltaX,ad=Math.abs(d),ay=Math.abs(ev.deltaY);
   if(!wg||t-wg.t>110&&wg.m!=='go'||wg.m==='done'&&d*wg.s<0&&ad>6&&ad>2*ay)wg={t:t-12,x:0,y:0,k:0,m:''};const g=wg,dt=Math.max(4,Math.min(60,t-g.t))/1000;g.t=t;if(g.m!=='go'&&BC.contains('nvw')){if(ay>4&&ay>2*ad){BC.remove('nvw');g.m='no'}else nwk()}if(g.m==='no'||g.m==='done')return;
@@ -535,7 +539,7 @@ document.addEventListener('wheel',ev=>{if(!FINE.matches||ev.ctrlKey||ev.shiftKey
   if(!nm)return g.m='done';
   const W=nW();g.s=Math.sign(d)||g.s;g.v=(g.v??d/W/dt)*.6+d/W/dt*.4;g.k=Math.max(g.k,ad);nset(Math.max(0,Math.min(1,nm.p+d/W)));clearTimeout(g.tm);g.tm=setTimeout(nrel,90,true);
   if(g.k>10&&ad<.5*g.k||nm.p===0&&d<0||nm.p===1&&d>0)nrel()},{passive:true});
-document.addEventListener('pointerdown',ev=>{if(!ev.target.closest('#nav,#pop,#nvs'))nvc()},true);document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&pop.hidden&&document.body.classList.contains('nvo')){nvc();$('nvs')?.focus({preventScroll:true})}},true);
+document.addEventListener('pointerdown',ev=>{if(!ev.target.closest('#nav,#pop,#nvs'))nvc()},{capture:true,passive:true});document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&pop.hidden&&document.body.classList.contains('nvo')){nvc();$('nvs')?.focus({preventScroll:true})}},true);
 const nsave=()=>{try{localStorage.boards_nav=J(NV)}catch{}};
 function nav(){document.body.classList.toggle('nvoff',!!NV.off&&!nm);const n=$('nav'),b=(i,t,x)=>mi('go',i,t,`data-b="${x}" id="nv-${x}"`,S.b===x?'on':'');
   const h=`<div class="nt"><span>Boards</span><button class="ic" id="nvh" data-a="navt" aria-label="Hide sidebar" title="Hide sidebar">${NI}</button></div><div class="nl">${b(ic.home,'Home','home')+b(ic.work,'My work','work')}${allF().map(([k,l],i)=>`<button class="fh fn" style="--k:${fcol(k)}" id="nf-${i}" data-a="nfold" data-f="${e(k)}" aria-expanded="${!NV.shut[k]}">${ic.down.replace('<svg','<svg class="cv"')}${FI}<span>${e(k||'Other')}</span><small>${l.length}</small></button>${NV.shut[k]?'':`<div class="fk" style="--k:${fcol(k)}">${l.map(([id,x])=>b(bico(x,'sm'),x.name,e(id))).join('')}</div>`}`).join('')}</div><div class="nb">${mi('newboard',ic.plus,'New board','id="nv+"')+(nar()?mi('arcs',ic.box,`Archived (${nar()})`,'id="nva"'):'')}</div>`;
@@ -549,7 +553,7 @@ function home(){const q=(S.hq||'').trim().toLowerCase(),all=sorted(),live=all.fi
   let h=`<div class="hm"><h2 class="tp">${q?'':'All boards'}</h2>`;
   if(q){const bs=all.filter(([,b])=>b.name.toLowerCase().includes(q)),is=all.flatMap(([id,b])=>b.tpl?[]:b.items.filter(i=>i.name.toLowerCase().includes(q)||(i.subs||[]).some(s=>s.name.toLowerCase().includes(q))).map(i=>[id,b,i]));
     return h+(bs.length?`<section class="hs"><h2>Boards</h2><div class="hl">${bs.map(x=>brow(x,x[1].tpl?'Template':x[1].arch?'Archived':'')).join('')}</div></section>`:'')+(is.length?`<section class="hs"><h2>Items</h2><div class="hl">${is.slice(0,40).map(([id,b,i])=>`<div class="br"><button class="go" data-a="hit" data-b="${e(id)}" data-i="${e(i.id)}"><span><b>${e(i.name)}</b><small>${e(b.name)}${b.arch?' (archived)':''}</small></span></button></div>`).join('')}</div></section>`:'')+(bs.length||is.length?'':`<p style="color:var(--dim)">Nothing matches “${e(S.hq)}”.</p>`)+'</div>'}
-  h+=`<section class="fv" aria-label="My favorites">${F.length?`<div class="fg" data-s="favs">${F.map(([id,b])=>{const c=b.cols.find(c=>c.type==='status');const p=b.items.slice(0,40).sort((x,y)=>(x.v[c?.id]?0:1)-(y.v[c?.id]?0:1)).slice(0,3);while(p.length<3)p.push(null);return`<div class="fc" data-dr="${e(id)}"><button class="go" data-a="go" data-b="${e(id)}"><i aria-hidden="true">${p.map((i,k)=>`<u style="--k:${hex((b.groups.find(g=>g.id===i?.g)||b.groups[k])?.color)};--s:${hex(opt(c,i?.v[c?.id])?.color,'#dcdfec')}"></u>`).join('')}</i><span><b>${e(b.name)}</b></span></button>${heart(id,b).replace('hf-','hg-')}</div>`}).join('')}</div>${F.length>1?`<div class="fd" aria-hidden="true">${F.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>`:''}`:'<p>Tap the heart on any board to keep it here.</p>'}</section>`;
+  h+=`<section class="fv" aria-label="My favorites">${F.length?`<div class="fg" data-s="favs">${F.map(([id,b])=>{const c=b.cols.find(c=>c.type==='status');const p=b.items.slice(0,40).sort((x,y)=>(x.v[c?.id]?0:1)-(y.v[c?.id]?0:1)).slice(0,3);while(p.length<3)p.push(null);return`<div class="fc" data-dr="${e(id)}"><button class="go" data-a="go" data-b="${e(id)}"><i aria-hidden="true">${p.map((i,k)=>`<u style="--k:${hex((b.groups.find(g=>g.id===i?.g)||b.groups[k])?.color)};--s:${hex(opt(c,i?.v[c?.id])?.color,'#dcdfec')}"></u>`).join('')}</i><span><b>${e(b.name)}</b></span>${CAP}</button>${heart(id,b).replace('hf-','hg-')}</div>`}).join('')}</div>${F.length>1?`<div class="fd" aria-hidden="true">${F.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>`:''}`:'<p>Tap the heart on any board to keep it here.</p>'}</section>`;
   h+=`<section class="hs">${byF(live).map(([k,l])=>`<div class="fo" data-fd="${e(k)}">${fhd(k,k||'Other',`<small>${l.length} board${l.length===1?'':'s'}</small>`)}<div class="hl" data-fo="${e(k)}">${l.map(x=>brow(x)).join('')}</div></div>`).join('')}<button class="sec" data-a="newboard" id="hn" style="margin-top:16px">+ New board</button></section>`;
   return h+'</div>'}
 
@@ -607,7 +611,7 @@ function draw(force){
 let drawing=false;
 
 /* popover */
-let anchor=null,rect=null,kb=false,pup=false;pop.tabIndex=-1;document.addEventListener('keydown',()=>kb=true,true);document.addEventListener('pointerdown',()=>kb=false,true);
+let anchor=null,rect=null,kb=false,pup=false;pop.tabIndex=-1;document.addEventListener('keydown',()=>kb=true,true);document.addEventListener('pointerdown',()=>kb=false,{capture:true,passive:true});
 /* menus grow out of their button and shrink back into it; the closing one is a picture of the menu, so the app never waits for it */
 let pgh=null;const CALM=matchMedia('(prefers-reduced-motion:reduce)'),pst=x=>{const c=getComputedStyle(x);return{opacity:c.opacity,transform:c.transform==='none'?'scale(1)':c.transform}};
 function pin(){const x=rect.left+rect.width/2-pop.offsetLeft,y=rect.top+rect.height/2-pop.offsetTop;pop.style.transformOrigin=Math.max(0,Math.min(pop.offsetWidth,x))+'px '+Math.max(0,Math.min(pop.offsetHeight,y))+'px';
@@ -987,7 +991,7 @@ function flush(){const a=document.activeElement;if(pop.contains(a)&&'value'in a&
 let shut='';
 document.addEventListener('click',ev=>{const el=ev.target.closest('[data-a]'),was=shut;shut='';if(el){if(was&&el.id===was)return;const f=A[el.dataset.a];f&&f({...el.dataset},el)}});
 document.addEventListener('keydown',()=>{shut=''},true);
-document.addEventListener('pointerdown',ev=>{down=true;shut='';if(!pop.hidden&&!pop.contains(ev.target)){const o=ev.target.closest('[data-a]')?.id;if(o&&o===anchor)shut=o;hide()}},true);
+document.addEventListener('pointerdown',ev=>{down=true;shut='';if(!pop.hidden&&!pop.contains(ev.target)){const o=ev.target.closest('[data-a]')?.id;if(o&&o===anchor)shut=o;hide()}},{capture:true,passive:true});
 const rel=()=>setTimeout(()=>{down=false;if(want)draw()},0);
 for(const x of['pointerup','pointercancel','dragend'])document.addEventListener(x,rel,true);
 document.addEventListener('focusout',()=>{if(!drawing)setTimeout(()=>{if(!want||down)return;draw(true)},0)});
@@ -1023,6 +1027,65 @@ function dropOn(z,id){
   edit(S.b,b=>{const i=item(b,id);if(z.classList.contains('kc')){z.dataset.k?i.v[z.dataset.c]=z.dataset.k:delete i.v[z.dataset.c];return}
     b.items=b.items.filter(x=>x!==i);if(z.dataset.row){const k=b.items.findIndex(x=>x.id===z.dataset.row);i.g=b.items[k].g;b.items.splice(k,0,i)}else{i.g=z.dataset.g;b.items.push(i)}});
   if(z.dataset.row&&S.sort[S.b]){delete S.sort[S.b];draw(true)}}
+/* The iPhone's own little click, when a favorite slides in and each time something that is being moved passes something else.
+   A web page cannot ask for it. But the phone gives it whenever a finger flips one of its own switches. So a touch is shown to a hidden switch while it lands: 200 ms later
+   that switch follows the finger, and later fingers too. One single move is then sent through it, with the switch turned to its other half: that is the click.
+   For that moment the touched thing lies inside the switch. On all that can be swiped or moved that is an empty layer (.cap), so nothing of it can be seen. It is never a button or a field,
+   nor anything around one: when one of those comes up anew under a finger, the iPhone takes the tap for a mere hover, and nothing would happen.
+   A switch that has just begun to follow also takes the next taps. When the other one lets go, the taps are free again and the first one goes on following. */
+const TCK=MBA.tap?(()=>{
+  /* a swipe is over in a tenth of a second, so the click waits a little, until the next card is sliding in */
+  const LATE=150,A=document.createElement('input'),Z=document.createElement('input'),box=document.createElement('div'),F=new Set,now=()=>performance.now();
+  let holds=null,t=null,arm=null,due=false,dead=false;
+  for(const i of[A,Z]){i.type='checkbox';i.tabIndex=-1;i.side=0}box.id='clk';box.setAttribute('aria-hidden','true');box.append(A,Z);document.body.append(box);
+  const awake=i=>{i.setAttribute('switch','');i.offsetWidth},asleep=i=>i.removeAttribute('switch'),turn=(i,s)=>{i.side=s;i.classList.toggle('r',!!s);i.offsetWidth};
+  /* a switch that is set by the page lets go of the finger, and of the taps */
+  const drop=i=>{awake(i);i.checked=!i.checked;i.checked=false;asleep(i);turn(i,0);F.delete(i);holds=null};
+  const back=g=>{if(g.c){g.c.replaceWith(g.T);g.c=null}else if(g.T.parentNode===g.s)g.home.insertBefore(g.T,g.next?.parentNode===g.home?g.next:null)};
+  const finger=e=>Array.from(e.touches).find(p=>p.identifier===t.id),near=g=>{const x=g.f.scrollLeft;return g.mid.reduce((a,m,k)=>Math.abs(m-x)<Math.abs(g.mid[a]-x)?k:a,0)};
+  /* should anything ever go wrong in here, the clicks end and the app goes on as if they had never been there */
+  const safe=f=>(...a)=>{if(dead)return;try{return f(...a)}catch(x){dead=true;try{if(t?.T)back(t);clearTimeout(arm?.w);drop(A);drop(Z)}catch{}t=null;box.remove();setTimeout(()=>{throw x})}};
+  const on=(n,f,o)=>addEventListener(n,safe(f),{capture:true,passive:true,...o}),calm=()=>{if(arm){clearTimeout(arm.w);asleep(arm.s);arm=null}};
+  const BIG='main,section,table,thead,tbody,tr,.tw,.fg,.hs,.hl,.fv,.fo',CTL='button,input,select,textarea,label,a,iframe,img,video,audio',NO=BIG+','+CTL,MOVES='tr[data-row],[data-dr],.fo>h3,section[data-g]>.gh';
+  on('pointerdown',e=>{if(!e.isPrimary)return;if(t?.T&&t.s){back(t);asleep(t.s)}t=null;calm();if(e.pointerType!=='touch')return;
+    const T=e.target,cap=T.nodeType===1&&T.matches('.cap'),ok=T.nodeType===1&&app.contains(T)&&(cap||!T.closest(CTL)&&!T.matches(BIG)&&!T.querySelector(NO))&&!document.activeElement?.matches('input,textarea,[contenteditable]'),f=ok&&cap&&T.closest('.fg')||null,g=t={at:now(),x:e.clientX,y:e.clientY,top:app.scrollTop,left:app.scrollLeft};
+    if(!ok||!f&&F.size&&!holds&&!T.closest(MOVES))return;
+    g.T=T;g.f=f;g.s=f&&F.size?[...F][0]:F.has(A)?Z:A;g.fresh=!F.has(g.s);g.home=T.parentNode;g.next=T.nextSibling;
+    if(f){g.mid=[...f.children].map(c=>c.offsetLeft+c.offsetWidth/2-f.clientWidth/2);g.k=g.n=near(g);g.l0=f.scrollLeft}
+    awake(g.s);g.s.append(T)},{capture:false});
+  on('touchstart',e=>{const g=t;if(!g)return;if(g.id!==undefined){g.two=true;return}g.id=e.changedTouches[0].identifier;if(!g.s)return;const s=g.s;back(g);
+    if(!g.fresh)return void setTimeout(safe(()=>{if(!g.in&&!g.hook)asleep(s)}));
+    arm=g;g.w=setTimeout(safe(()=>{arm=null;g.fresh=false;F.add(s);holds=s;turn(s,0);const o=s===A?Z:A;if(F.has(o))drop(o);if(g.up||g.pan)asleep(s)}),216)});
+  /* the iPhone scrolls: no tap will come of this finger */
+  on('pointercancel',e=>{if(!t||!e.isPrimary)return;t.pan=true;if(arm===t&&F.size&&!holds)calm()});
+  on('touchmove',e=>{const g=t;if(!g?.s||g.id===undefined||g.hook)return;const p=finger(e);if(!p)return;const s=g.s,a=now()-g.at,dx=p.clientX-g.x;
+    if(g.in){/* this move clicks as soon as this function is over. The cards slide on meanwhile: the iPhone does that by itself */
+      g.in=false;back(g);if(a<LATE)while(now()-g.at<LATE);
+      return void setTimeout(safe(()=>{asleep(s);if(a<200&&now()-g.at>=199){turn(s,0);holds=s}}))}
+    if(!g.f||g.fresh||g.two||hd?.g||a>=165&&a<=222||!(g.pan||!e.cancelable||Math.abs(g.f.scrollLeft-g.l0)>2))return;
+    let go=false;const n=near(g),q=g.k+(dx<0?1:-1);
+    if(a<165){/* not sooner, so the page is held up as briefly as possible */if(a>=36&&g.k===g.n&&q>=0&&q<g.mid.length&&Math.abs(dx)>=6&&Math.abs(dx)>Math.abs(p.clientY-g.y)&&Math.abs(dx)>a*.3){g.k=q;go=true}}
+    else if(n!==g.n){g.n=n;if(n!==g.k){g.k=n;go=true}}
+    if(go){turn(s,s.side^1);awake(s);s.append(g.T);g.in=true}});
+  const lift=e=>{if(!e.touches.length)rel();const g=t;if(!g||g.id===undefined||finger(e))return;g.up=true;const c=Array.from(e.changedTouches).find(p=>p.identifier===g.id);
+    /* the iPhone does not always say that it has begun to scroll */
+    if(c&&Math.max(Math.abs(c.clientX-g.x),Math.abs(c.clientY-g.y))>45||app.scrollTop!==g.top||app.scrollLeft!==g.left||g.f&&Math.abs(g.f.scrollLeft-g.l0)>2)g.pan=true;
+    if(g.hook){g.gone=e.type==='touchcancel';return}t=null;const s=g.s,h=holds;
+    if(g.in){/* the finger was faster than the next move: this switch lets go */back(g);asleep(s);F.delete(s);holds=null;return void turn(s,0)}
+    if(!g.pan){/* a tap may come now, and it has to reach what was tapped */if(arm===g){clearTimeout(g.w);arm=null;now()-g.at>185?drop(s):asleep(s)}else if(s)asleep(s);if(h)drop(h)}
+    else if(s&&arm!==g)asleep(s)};
+  on('touchend',lift);on('touchcancel',lift);
+  /* should a tap ever land on a hidden switch all the same, it is passed on to what lies under the finger */
+  on('click',e=>{const s=e.target;if(s!==A&&s!==Z)return;e.preventDefault();e.stopImmediatePropagation();F.delete(s);holds=null;setTimeout(safe(()=>{drop(s);const q=document.elementFromPoint(e.clientX,e.clientY);q?.closest('input,textarea')?.focus();q?.click?.()}))},{passive:false});
+  return{box,
+    /* something has been lifted: it stays with the switch until it is put down */
+    pick:safe(()=>{const g=t;if(!g?.s||g.id===undefined||g.in||!F.has(g.s)||!g.T.isConnected)return;g.hook=true;g.c=g.T.cloneNode(true);g.T.replaceWith(g.c);g.s.append(g.T);awake(g.s);due=true}),
+    step:()=>{due=true},
+    /* a move that brings a click is left to the switch. Every other one is kept from the page, and the first one always is, so the iPhone does not begin to scroll */
+    pass:safe(e=>{const g=t;if(!g?.hook||!e.composedPath().includes(g.s))return false;if(!g.first){g.first=true;return false}if(!due)return false;due=false;turn(g.s,g.s.side^1);return true}),
+    put:safe(()=>{due=false;const g=t;if(!g?.hook)return;g.hook=false;back(g);asleep(g.s);if(g.gone){F.delete(g.s);holds=null}if(g.up)t=null;else{g.s=null;g.pan=true}}),
+    get state(){return{f:F.size,holds:!!holds,dead,open:!!t}}}})():null;
+const hear=(n,f,o)=>{app.addEventListener(n,f,o);TCK?.box.addEventListener(n,f,o)};
 /* one drag for fingers and mouse: the row lifts, the others slide apart, and it settles into the dotted slot */
 let hd=null;
 const hlift=()=>{if(hd.h)return blift();const h=hd,r=h.r;if(!r.isConnected||!item(board(),h.i))return hd=null;document.activeElement?.blur?.();down=true;
@@ -1037,13 +1100,13 @@ const hlift=()=>{if(hd.h)return blift();const h=hd,r=h.r;if(!r.isConnected||!ite
   const w=Math.min(ph?app.clientWidth:sc.clientWidth,tb.offsetWidth);g.style.cssText=`left:${sr.left}px;width:${w}px;transform:translateY(${rr.top}px)`;box.style.height=rr.height+'px';document.body.append(g);box.scrollLeft=sc.scrollLeft;
   const gl=h.l=document.createElement('div');gl.id='gl';gl.innerHTML=`<div style="transform:translateY(${-app.scrollTop}px)"><i style="left:${sr.left-ar.left+3}px;width:${w-6}px;height:${H-5}px;transform:translateY(${h.at.y+2}px)"></i></div>`;$('wrap').append(gl);gl.style.right=($('wrap').clientWidth-app.offsetWidth)+'px';
   if(!ph)app.querySelectorAll('section.g>.tw').forEach(t=>{t.style.paddingBottom=H+'px';t.parentNode.style.marginBottom=34-H+'px'});
-  r.classList.add('lift');sub?.classList.add('lift');hput();gl.offsetWidth;document.documentElement.classList.add('hdg');g.offsetWidth;g.classList.add('hi');requestAnimationFrame(hstep)};
+  r.classList.add('lift');sub?.classList.add('lift');hput();gl.offsetWidth;document.documentElement.classList.add('hdg');g.offsetWidth;g.classList.add('hi');requestAnimationFrame(hstep);TCK?.pick()};
 /* the lifted copy is moved by the finger's own events, never by a frame timer, so nothing can make it lag or judder; edge scrolling builds up gently at the same pace on 60 and 120 Hz */
 const hfol=h=>{h.g.style.transform=`translate3d(${h.h?h.lk?h.x0-h.dx+Math.max(-16,Math.min(16,(h.x-h.x0)*.2)):h.x-h.dx:(h.x-h.x0)*.3}px,${h.y-(h.h?h.dy:h.off)}px,0)`},htime=(h,t)=>{h.dt=Math.min(40,Math.max(1,t-(h.t0??t-16)));h.t0=t},hedge=(h,p,lo,hi)=>{const z=p<lo?p-lo:p>hi?p-hi:0;if(!z)return h.fr=0;const q=Math.min(1,Math.abs(z)/70);h.fr=(h.fr||0)+Math.sign(z)*q*q*.95*h.dt;const n=Math.trunc(h.fr);h.fr-=n;return n};
 const hput=()=>{const h=hd,f=e=>(e.i>=h.at.i?h.H:0)-(e.i>h.src?h.H:0);for(const e of h.L){const v=f(e)-(e.p?f(e.p):0);if(v!==(e.v||0)){e.v=v;e.el.style.transform=v?`translateY(${v}px)`:''}}if(h.sl!==h.at)h.l.querySelector('i').style.transform=`translateY(${h.at.y+2}px)`;h.sl=h.at;if(h.ls!==app.scrollTop)h.l.firstChild.style.transform=`translateY(${-(h.ls=app.scrollTop)}px)`};
 const hstep=t=>{const h=hd;if(!h?.g||h.end)return;htime(h,t);const r=h.ar,v=hedge(h,h.y,r.top+70,r.bottom-90);if(v)app.scrollTop+=v;
-  const y=h.y-h.off;const c=y-r.top+app.scrollTop;let b=h.at;for(const s of h.slots)if(Math.abs(s.y-c)<Math.abs(b.y-c)-4)b=s;if(h.at!==b||v){h.at=b;hput()}requestAnimationFrame(hstep)};
-const hend=ok=>{const h=hd;if(!h||h.end)return;clearTimeout(h.t);if(!h.g)return hd=null;h.end=1;if(h.h)return bend(ok);if(!ok)h.at=h.home;hput();h.l.classList.add('bye');h.g.classList.add('set');h.g.classList.remove('hi');h.g.style.transform=`translate(0px,${h.at.y-app.scrollTop+h.ar.top}px)`;
+  const y=h.y-h.off;const c=y-r.top+app.scrollTop;let b=h.at;for(const s of h.slots)if(Math.abs(s.y-c)<Math.abs(b.y-c)-4)b=s;if(h.at!==b)TCK?.step();if(h.at!==b||v){h.at=b;hput()}requestAnimationFrame(hstep)};
+const hend=ok=>{const h=hd;if(!h||h.end)return;clearTimeout(h.t);if(!h.g)return hd=null;h.end=1;TCK?.put();if(h.h)return bend(ok);if(!ok)h.at=h.home;hput();h.l.classList.add('bye');h.g.classList.add('set');h.g.classList.remove('hi');h.g.style.transform=`translate(0px,${h.at.y-app.scrollTop+h.ar.top}px)`;
   setTimeout(()=>{document.documentElement.classList.remove('hdg');for(const e of h.L)e.el.style.transform='';app.querySelectorAll('section.g>.tw').forEach(t=>{t.style.paddingBottom='';t.parentNode.style.marginBottom=''});document.querySelectorAll('.lift').forEach(x=>x.classList.remove('lift'));
     hd=null;down=false;if(h.at!==h.home&&item(board(),h.i))dropOn(h.at.z,h.i);else if(want)draw();h.g.remove();h.l.remove()},300)};
 /* boards on Home: the board itself moves through the lists as the slot, and everything else glides to its new place */
@@ -1054,10 +1117,10 @@ const blift=()=>{const h=hd,r=h.r;if(!r.isConnected||!h.fd&&!B.has(h.i))return h
     if(d<-1)app.style.paddingTop=parseFloat(cs.paddingTop)-d+'px';else if(d>1){app.style.paddingBottom=parseFloat(cs.paddingBottom)+d+'px';app.scrollTop+=d}});
   h.an?.forEach(x=>x.pause());const b2=h.fd&&h.L.find(o=>o.el===r).b,b=h.fd?{left:b2.left,top:h.y0-28,width:b2.width,height:57}:b1,g=h.g=document.createElement('div'),x=document.createElement('div');h.fg=r.closest('.fg');h.lk=!h.fg&&innerWidth<=720;h.dx=h.x0-b.left;h.dy=h.y0-b.top;h.w=b.width;h.ht=b.height;h.ar=app.getBoundingClientRect();h.from=[r.parentNode,r.nextSibling];
   x.className=h.fg?'bx':h.gr?'gcol':h.fd?'fcol':'gb';h.an?.forEach(x=>x.play());const cp=r.cloneNode(!h.gr);if(h.gr)cp.append(r.firstChild.cloneNode(true));x.append(cp);g.append(x);g.id='gh';g.setAttribute('aria-hidden','true');g.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));g.style.cssText=`left:0;width:${b.width}px;transform:translate(${b.left}px,${b.top}px)`;x.style.height=b.height+'px';document.body.append(g);
-  document.documentElement.classList.add('hdg');r.classList.add('slot');g.offsetWidth;g.classList.add('hi');h.fd||bsee();requestAnimationFrame(bstep)};
+  document.documentElement.classList.add('hdg');r.classList.add('slot');g.offsetWidth;g.classList.add('hi');h.fd||bsee();requestAnimationFrame(bstep);TCK?.pick()};
 const bflip=fn=>{const h=hd,l=[...app.querySelectorAll(h.gr?'section.g,#ng':h.fd?'.fo,#hq,.fv,.hs>h2,#hn':'.fg>.fc,.hs .hl>.br,.hs h2,.hs h3,#hn')],a=l.map(x=>x.getBoundingClientRect());h.an?.forEach(x=>x.cancel());fn();bsee();h.an=[];h.px=h.x;h.py=h.y;
   if(!matchMedia('(prefers-reduced-motion:reduce)').matches)l.map((x,i)=>{const z=x.getBoundingClientRect();return[x,a[i].left-z.left,a[i].top-z.top]}).forEach(([x,dx,dy])=>{if(dx||dy)h.an.push(x.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:400,easing:'cubic-bezier(.22,1,.36,1)'}))})};
-const bmoveto=(p,n)=>bflip(()=>p.insertBefore(hd.r,n));
+const bmoveto=(p,n)=>{TCK?.step();bflip(()=>p.insertBefore(hd.r,n))};
 const bstep=t=>{const h=hd;if(!h?.g||h.end)return;htime(h,t);const a=h.ar;
   if(h.fg){const v=hedge(h,h.x,52,innerWidth-52);if(v)h.fg.scrollLeft+=v}else{const v=hedge(h,h.y,a.top+70,a.bottom-90);if(v)app.scrollTop+=v}
   const x=h.x-h.dx,y=h.y-h.dy;
@@ -1087,12 +1150,12 @@ function bord(id,L){const[fo,l]=L.find(x=>x[1].includes(id)),k=l.indexOf(id),old
   if(fo!==old)toast(`Moved ${B.get(id).name} to ${fo||'Other'}`,1)}
 const fold=t=>{const f=t.closest('.fo>h3')?.parentNode;if(f)return f.dataset.fd?f:null;return t.closest('button')||t===document.activeElement?null:t.closest('section[data-g]>.gh')?.parentNode};
 const hnew=(r,x,y)=>hd={h:!!(r.dataset.dr||r.dataset.fd||r.dataset.g),fd:r.dataset.fd||r.dataset.g,gr:!!r.dataset.g,i:r.dataset.dr||r.dataset.row,r,x0:x,y0:y,x,y};
-app.addEventListener('touchstart',ev=>{if(hd)return hend();const t=ev.target,w=t.closest('.go')?.closest('[data-dr]')||fold(t),r=w||t.closest('tr[data-row]');if(ev.touches.length>1||!r||!w&&(!t.closest('.nm,.ck')||t.closest('button,input')))return;const p=ev.touches[0];hnew(r,p.clientX,p.clientY).t=setTimeout(()=>hd&&hlift(),330)},{passive:true});
-app.addEventListener('touchmove',ev=>{if(!hd||hd.end)return;const p=ev.touches[0];hd.x=p.clientX;hd.y=p.clientY;if(!hd.g){if(Math.hypot(p.clientX-hd.x0,hd.y-hd.y0)>9)hend();return}ev.preventDefault();down=true;if(hd.g)hfol(hd)},{passive:false});
-app.addEventListener('touchend',ev=>{if(hd?.g)ev.preventDefault();hend(true)},{passive:false});
-app.addEventListener('touchcancel',()=>hend());
+hear('touchstart',ev=>{if(hd)return hend();const t=ev.target,w=t.closest('.go')?.closest('[data-dr]')||fold(t),r=w||t.closest('tr[data-row]');if(ev.touches.length>1||!r||!w&&(!t.closest('.nm,.ck')||t.closest('button,input')))return;const p=ev.touches[0];hnew(r,p.clientX,p.clientY).t=setTimeout(()=>hd&&hlift(),330)},{passive:true});
+hear('touchmove',ev=>{if(!hd||hd.end)return;const p=ev.touches[0];hd.x=p.clientX;hd.y=p.clientY;if(!hd.g){if(Math.hypot(p.clientX-hd.x0,hd.y-hd.y0)>9)hend();return}TCK?.pass(ev)||ev.preventDefault();down=true;if(hd.g)hfol(hd)},{passive:false});
+hear('touchend',ev=>{if(hd?.g)ev.preventDefault();hend(true)},{passive:false});
+hear('touchcancel',()=>hend());
 app.addEventListener('contextmenu',ev=>{if(hd)ev.preventDefault()});
-app.addEventListener('pointerdown',ev=>{const w=ev.target.closest('.go')?.closest('[data-dr]')||fold(ev.target),r=w||ev.target.closest('.ck')?.closest('tr[data-row]');if(ev.pointerType!=='mouse'||ev.button||!r||hd)return;if(!w)ev.preventDefault();hnew(r,ev.clientX,ev.clientY).m=1});
+app.addEventListener('pointerdown',ev=>{const w=ev.target.closest('.go')?.closest('[data-dr]')||fold(ev.target),r=w||ev.target.closest('.ck')?.closest('tr[data-row]');if(ev.pointerType!=='mouse'||ev.button||!r||hd)return;if(!w)ev.preventDefault();hnew(r,ev.clientX,ev.clientY).m=1},{passive:MBA.tap});
 document.addEventListener('pointermove',ev=>{if(!hd?.m||hd.end)return;hd.x=ev.clientX;hd.y=ev.clientY;if(hd.g)hfol(hd);else if(Math.hypot(ev.clientX-hd.x0,hd.y-hd.y0)>5){hlift();if(hd?.g)hfol(hd)}});
 document.addEventListener('pointerup',()=>{if(!hd?.m)return;if(hd.g){const no=e=>{e.preventDefault();e.stopPropagation()};addEventListener('click',no,{capture:true,once:true});setTimeout(()=>removeEventListener('click',no,true),50)}hend(true)});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&hd?.g){ev.stopPropagation();hend()}},true);
