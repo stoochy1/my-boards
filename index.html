@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>My boards</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AVt+V1UMCPmxktsSwNihpiSakKyy4+pUImLeCit5y0I=' 'sha256-4k3Lkgd7ObtYZKFev/v5Z0D4XfwWLWSewGoSNm5LCJ0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.monday.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9DrRkkaLDyfxUqUmPDFug5zTGqYiuj6rR0mYhP0Dn3I=' 'sha256-qwAfzfXfEa7t964n2fldpjNPZK5TsUmBdQ2YHoWv++0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.monday.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="fonts.css"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="My boards"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#e1e8fa"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#272d61"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#181b34);--card:light-dark(#fff,#262946);--soft:light-dark(#f6f7fb,#20233f);--hov:light-dark(#f0f3ff,#2f3355);--ink:light-dark(#323338,#e6e9ef);--dim:light-dark(#5f6275,#b0b5cc);--line:light-dark(#d0d4e4,#434766);--blue:light-dark(#0073ea,#3b96f5);--sel:light-dark(#cce5ff,#133774);--blank:light-dark(#c4c4c4,#5a5e7c);--sh:0 6px 24px light-dark(#292f4c40,#0009)}
@@ -310,6 +310,8 @@ header:not(.hb){background:linear-gradient(var(--top),var(--bg))}#wrap:has(.wl){
 #wrap:has(.hm)::after{content:"";position:absolute;top:0;left:0;right:0;height:16px;z-index:2;pointer-events:none;background:linear-gradient(var(--top),transparent)}
 /* phone and iPad: no bar on the right while scrolling, the Mac keeps its thin one. "none" switches it off; in the iPhone's engine a later change of the page can switch it on again, so it is see-through as well */
 @media(pointer:coarse){main,#side{scrollbar-width:none;scrollbar-color:#0000 #0000}:is(main,#side)::-webkit-scrollbar{display:none}}
+/* the invisible switch on every favorite that gives the little tap, see extra.js */
+input.hz[type=checkbox]{-webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style></head><body><div id="ts" aria-hidden="true"></div>
 <nav id="nav" aria-label="Boards"></nav><header id="hd"></header>
 <div id="note" role="status"></div>
@@ -362,12 +364,14 @@ const who={},autos=async b=>{let l=[];try{l=(await MBA.api({query:'query($b:[ID!
 const mcp={callTool:async(s,t,i)=>({payload:t==='list_automations'?await autos(i.boardId):await MBA.api({query:i.query,variables:JSON.parse(i.variables||'{}')})})};
 /* only one open window talks to Monday: the one used last */
 let lead=!navigator.locks;const grab=()=>{if(!lead)navigator.locks.request('myboards',{steal:true},()=>{lead=true;return new Promise(()=>{})}).catch(()=>{lead=false})};
-if(navigator.locks){if(document.visibilityState==='visible')grab();addEventListener('focus',grab);addEventListener('pointerdown',grab,true);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')grab()})}
+if(navigator.locks){if(document.visibilityState==='visible')grab();addEventListener('focus',grab);addEventListener('pointerdown',grab,{capture:true,passive:true});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')grab()})}
 const downloads={save:async({filename,data})=>{const b=new Blob([data],{type:'text/csv'}),f=new File([b],filename,{type:'text/csv'});
   if(navigator.maxTouchPoints&&navigator.canShare?.({files:[f]}))return navigator.share({files:[f]}).catch(x=>{if(x?.name!=='AbortError')throw x});
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}};
 window.claude={use:async n=>n==='db'?db:n==='mcp'?mcp:n==='downloads'?downloads:null};
-window.MBA={api,getKey,setKey:k=>{ls(KEY,k);ls(REST,'');blocked=0},rest:()=>Date.now()<+ls(REST),lead:()=>lead,ls,me:b=>who[b]};
+window.MBA={api,getKey,setKey:k=>{ls(KEY,k);ls(REST,'');blocked=0},rest:()=>Date.now()<+ls(REST),lead:()=>lead,ls,me:b=>who[b],
+  /* the little tap while swiping favorites, see extra.js; 'off' once this phone has shown twice that it gets in the way */
+  tap:'switch'in HTMLInputElement.prototype&&/iPhone/.test(navigator.userAgent)&&ls('myboards-tap')!=='off'};
 navigator.storage?.persist?.().catch(()=>{});
 })();
 </script>
@@ -527,7 +531,7 @@ const nvc=()=>{if(!WIDE.matches&&(nm?nm.to!==0:nopen()))ngo(false)};WIDE.addEven
 /* two fingers sideways on the trackpad; a table that can still scroll that way keeps the swipe */
 const nblk=(el,d)=>{for(;el&&el!==document.body;el=el.parentElement)if(el.scrollWidth>el.clientWidth+1&&/auto|scroll/.test(getComputedStyle(el).overflowX)&&(d>0?el.scrollLeft>1:el.scrollLeft+el.clientWidth<el.scrollWidth-1))return true};
 /* the tail of a closing swipe must not scroll the board underneath */
-let nwt;const nwk=()=>{clearTimeout(nwt);nwt=setTimeout(()=>BC.remove('nvw'),130)};addEventListener('pointerdown',()=>BC.remove('nvw'),true);
+let nwt;const nwk=()=>{clearTimeout(nwt);nwt=setTimeout(()=>BC.remove('nvw'),130)};addEventListener('pointerdown',()=>BC.remove('nvw'),{capture:true,passive:true});
 const nrel=still=>{const g=wg;if(!g||g.m!=='go')return;g.m='done';clearTimeout(g.tm);if(!nm)return nwk();const m=nm.p-g.p0,v=still?0:g.v||0,o=Math.abs(m)>.1&&Math.abs(v)>.8?v>0:Math.abs(m)>.35?m>0:g.p0>.5;nwk();ngo(o,Math.max(-9,Math.min(9,v)))};
 document.addEventListener('wheel',ev=>{if(!FINE.matches||ev.ctrlKey||ev.shiftKey||ev.deltaMode)return;const t=ev.timeStamp,d=-ev.deltaX,ad=Math.abs(d),ay=Math.abs(ev.deltaY);
   if(!wg||t-wg.t>110&&wg.m!=='go'||wg.m==='done'&&d*wg.s<0&&ad>6&&ad>2*ay)wg={t:t-12,x:0,y:0,k:0,m:''};const g=wg,dt=Math.max(4,Math.min(60,t-g.t))/1000;g.t=t;if(g.m!=='go'&&BC.contains('nvw')){if(ay>4&&ay>2*ad){BC.remove('nvw');g.m='no'}else nwk()}if(g.m==='no'||g.m==='done')return;
@@ -535,7 +539,7 @@ document.addEventListener('wheel',ev=>{if(!FINE.matches||ev.ctrlKey||ev.shiftKey
   if(!nm)return g.m='done';
   const W=nW();g.s=Math.sign(d)||g.s;g.v=(g.v??d/W/dt)*.6+d/W/dt*.4;g.k=Math.max(g.k,ad);nset(Math.max(0,Math.min(1,nm.p+d/W)));clearTimeout(g.tm);g.tm=setTimeout(nrel,90,true);
   if(g.k>10&&ad<.5*g.k||nm.p===0&&d<0||nm.p===1&&d>0)nrel()},{passive:true});
-document.addEventListener('pointerdown',ev=>{if(!ev.target.closest('#nav,#pop,#nvs'))nvc()},true);document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&pop.hidden&&document.body.classList.contains('nvo')){nvc();$('nvs')?.focus({preventScroll:true})}},true);
+document.addEventListener('pointerdown',ev=>{if(!ev.target.closest('#nav,#pop,#nvs'))nvc()},{capture:true,passive:true});document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&pop.hidden&&document.body.classList.contains('nvo')){nvc();$('nvs')?.focus({preventScroll:true})}},true);
 const nsave=()=>{try{localStorage.boards_nav=J(NV)}catch{}};
 function nav(){document.body.classList.toggle('nvoff',!!NV.off&&!nm);const n=$('nav'),b=(i,t,x)=>mi('go',i,t,`data-b="${x}" id="nv-${x}"`,S.b===x?'on':'');
   const h=`<div class="nt"><span>Boards</span><button class="ic" id="nvh" data-a="navt" aria-label="Hide sidebar" title="Hide sidebar">${NI}</button></div><div class="nl">${b(ic.home,'Home','home')+b(ic.work,'My work','work')}${allF().map(([k,l],i)=>`<button class="fh fn" style="--k:${fcol(k)}" id="nf-${i}" data-a="nfold" data-f="${e(k)}" aria-expanded="${!NV.shut[k]}">${ic.down.replace('<svg','<svg class="cv"')}${FI}<span>${e(k||'Other')}</span><small>${l.length}</small></button>${NV.shut[k]?'':`<div class="fk" style="--k:${fcol(k)}">${l.map(([id,x])=>b(bico(x,'sm'),x.name,e(id))).join('')}</div>`}`).join('')}</div><div class="nb">${mi('newboard',ic.plus,'New board','id="nv+"')+(nar()?mi('arcs',ic.box,`Archived (${nar()})`,'id="nva"'):'')}</div>`;
@@ -549,7 +553,7 @@ function home(){const q=(S.hq||'').trim().toLowerCase(),all=sorted(),live=all.fi
   let h=`<div class="hm"><h2 class="tp">${q?'':'All boards'}</h2>`;
   if(q){const bs=all.filter(([,b])=>b.name.toLowerCase().includes(q)),is=all.flatMap(([id,b])=>b.tpl?[]:b.items.filter(i=>i.name.toLowerCase().includes(q)||(i.subs||[]).some(s=>s.name.toLowerCase().includes(q))).map(i=>[id,b,i]));
     return h+(bs.length?`<section class="hs"><h2>Boards</h2><div class="hl">${bs.map(x=>brow(x,x[1].tpl?'Template':x[1].arch?'Archived':'')).join('')}</div></section>`:'')+(is.length?`<section class="hs"><h2>Items</h2><div class="hl">${is.slice(0,40).map(([id,b,i])=>`<div class="br"><button class="go" data-a="hit" data-b="${e(id)}" data-i="${e(i.id)}"><span><b>${e(i.name)}</b><small>${e(b.name)}${b.arch?' (archived)':''}</small></span></button></div>`).join('')}</div></section>`:'')+(bs.length||is.length?'':`<p style="color:var(--dim)">Nothing matches “${e(S.hq)}”.</p>`)+'</div>'}
-  h+=`<section class="fv" aria-label="My favorites">${F.length?`<div class="fg" data-s="favs">${F.map(([id,b])=>{const c=b.cols.find(c=>c.type==='status');const p=b.items.slice(0,40).sort((x,y)=>(x.v[c?.id]?0:1)-(y.v[c?.id]?0:1)).slice(0,3);while(p.length<3)p.push(null);return`<div class="fc" data-dr="${e(id)}"><button class="go" data-a="go" data-b="${e(id)}"><i aria-hidden="true">${p.map((i,k)=>`<u style="--k:${hex((b.groups.find(g=>g.id===i?.g)||b.groups[k])?.color)};--s:${hex(opt(c,i?.v[c?.id])?.color,'#dcdfec')}"></u>`).join('')}</i><span><b>${e(b.name)}</b></span></button>${heart(id,b).replace('hf-','hg-')}</div>`}).join('')}</div>${F.length>1?`<div class="fd" aria-hidden="true">${F.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>`:''}`:'<p>Tap the heart on any board to keep it here.</p>'}</section>`;
+  h+=`<section class="fv" aria-label="My favorites">${F.length?`<div class="fg" data-s="favs">${F.map(([id,b])=>{const c=b.cols.find(c=>c.type==='status');const p=b.items.slice(0,40).sort((x,y)=>(x.v[c?.id]?0:1)-(y.v[c?.id]?0:1)).slice(0,3);while(p.length<3)p.push(null);return`<div class="fc" data-dr="${e(id)}"><button class="go" data-a="go" data-b="${e(id)}"><i aria-hidden="true">${p.map((i,k)=>`<u style="--k:${hex((b.groups.find(g=>g.id===i?.g)||b.groups[k])?.color)};--s:${hex(opt(c,i?.v[c?.id])?.color,'#dcdfec')}"></u>`).join('')}</i><span><b>${e(b.name)}</b></span></button>${MBA.tap?`<input type="checkbox" class="go hz" data-a="go" data-b="${e(id)}" tabindex="-1" aria-hidden="true">`:''}${heart(id,b).replace('hf-','hg-')}</div>`}).join('')}</div>${F.length>1?`<div class="fd" aria-hidden="true">${F.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>`:''}`:'<p>Tap the heart on any board to keep it here.</p>'}</section>`;
   h+=`<section class="hs">${byF(live).map(([k,l])=>`<div class="fo" data-fd="${e(k)}">${fhd(k,k||'Other',`<small>${l.length} board${l.length===1?'':'s'}</small>`)}<div class="hl" data-fo="${e(k)}">${l.map(x=>brow(x)).join('')}</div></div>`).join('')}<button class="sec" data-a="newboard" id="hn" style="margin-top:16px">+ New board</button></section>`;
   return h+'</div>'}
 
@@ -607,7 +611,7 @@ function draw(force){
 let drawing=false;
 
 /* popover */
-let anchor=null,rect=null,kb=false,pup=false;pop.tabIndex=-1;document.addEventListener('keydown',()=>kb=true,true);document.addEventListener('pointerdown',()=>kb=false,true);
+let anchor=null,rect=null,kb=false,pup=false;pop.tabIndex=-1;document.addEventListener('keydown',()=>kb=true,true);document.addEventListener('pointerdown',()=>kb=false,{capture:true,passive:true});
 /* menus grow out of their button and shrink back into it; the closing one is a picture of the menu, so the app never waits for it */
 let pgh=null;const CALM=matchMedia('(prefers-reduced-motion:reduce)'),pst=x=>{const c=getComputedStyle(x);return{opacity:c.opacity,transform:c.transform==='none'?'scale(1)':c.transform}};
 function pin(){const x=rect.left+rect.width/2-pop.offsetLeft,y=rect.top+rect.height/2-pop.offsetTop;pop.style.transformOrigin=Math.max(0,Math.min(pop.offsetWidth,x))+'px '+Math.max(0,Math.min(pop.offsetHeight,y))+'px';
@@ -987,7 +991,7 @@ function flush(){const a=document.activeElement;if(pop.contains(a)&&'value'in a&
 let shut='';
 document.addEventListener('click',ev=>{const el=ev.target.closest('[data-a]'),was=shut;shut='';if(el){if(was&&el.id===was)return;const f=A[el.dataset.a];f&&f({...el.dataset},el)}});
 document.addEventListener('keydown',()=>{shut=''},true);
-document.addEventListener('pointerdown',ev=>{down=true;shut='';if(!pop.hidden&&!pop.contains(ev.target)){const o=ev.target.closest('[data-a]')?.id;if(o&&o===anchor)shut=o;hide()}},true);
+document.addEventListener('pointerdown',ev=>{down=true;shut='';if(!pop.hidden&&!pop.contains(ev.target)){const o=ev.target.closest('[data-a]')?.id;if(o&&o===anchor)shut=o;hide()}},{capture:true,passive:true});
 const rel=()=>setTimeout(()=>{down=false;if(want)draw()},0);
 for(const x of['pointerup','pointercancel','dragend'])document.addEventListener(x,rel,true);
 document.addEventListener('focusout',()=>{if(!drawing)setTimeout(()=>{if(!want||down)return;draw(true)},0)});
@@ -1092,7 +1096,7 @@ app.addEventListener('touchmove',ev=>{if(!hd||hd.end)return;const p=ev.touches[0
 app.addEventListener('touchend',ev=>{if(hd?.g)ev.preventDefault();hend(true)},{passive:false});
 app.addEventListener('touchcancel',()=>hend());
 app.addEventListener('contextmenu',ev=>{if(hd)ev.preventDefault()});
-app.addEventListener('pointerdown',ev=>{const w=ev.target.closest('.go')?.closest('[data-dr]')||fold(ev.target),r=w||ev.target.closest('.ck')?.closest('tr[data-row]');if(ev.pointerType!=='mouse'||ev.button||!r||hd)return;if(!w)ev.preventDefault();hnew(r,ev.clientX,ev.clientY).m=1});
+app.addEventListener('pointerdown',ev=>{const w=ev.target.closest('.go')?.closest('[data-dr]')||fold(ev.target),r=w||ev.target.closest('.ck')?.closest('tr[data-row]');if(ev.pointerType!=='mouse'||ev.button||!r||hd)return;if(!w)ev.preventDefault();hnew(r,ev.clientX,ev.clientY).m=1},{passive:MBA.tap});
 document.addEventListener('pointermove',ev=>{if(!hd?.m||hd.end)return;hd.x=ev.clientX;hd.y=ev.clientY;if(hd.g)hfol(hd);else if(Math.hypot(ev.clientX-hd.x0,hd.y-hd.y0)>5){hlift();if(hd?.g)hfol(hd)}});
 document.addEventListener('pointerup',()=>{if(!hd?.m)return;if(hd.g){const no=e=>{e.preventDefault();e.stopPropagation()};addEventListener('click',no,{capture:true,once:true});setTimeout(()=>removeEventListener('click',no,true),50)}hend(true)});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&hd?.g){ev.stopPropagation();hend()}},true);
@@ -1138,7 +1142,7 @@ A.mpaste=async()=>{try{const t=(await navigator.clipboard.readText()).trim();$('
 document.addEventListener('submit',async ev=>{if(!('key'in ev.target.dataset))return;ev.preventDefault();ev.stopImmediatePropagation();const f=ev.target,k=$('mtk').value.trim().replace(/^Bearer\s+/i,'').replace(/\s+/g,''),m=$('mke'),b=f.querySelector('.pri');if(!k)return $('mtk').focus();m.textContent='Connecting…';b.disabled=true;
   try{const w=await MBA.api({query:'{me{id account{slug}}}'},k);MBA.setKey(k);MBA.ls('myboards-acc',w.me?.account?.slug||'');kerr='';mstate='';if(pop.contains(f))hide();document.activeElement?.blur?.();if(!B.size){copying={n:0,of:0};draw(true)}else{mnote();toast('Connected to Monday')}tp=-1e9;mimport()}
   catch(x){if(!x?.code)throw x;b.disabled=false;m.textContent=x.code==='offline'?'Could not reach Monday. Check your signal and try again.':x.code==='daily'?'Monday answers no more questions today. Try again tomorrow.':'Monday did not accept that token. Copy it again, all of it.'}},true);
-A.mkey=(d,el)=>show(pop.hidden?el||$('nt')||$('hd'):null,`<div class="kp"><h3>${MBA.getKey()&&mstate!=='key'?'Monday is connected':'Connect Monday'}</h3>${MBA.getKey()&&mstate!=='key'?mi('mimp',ic.undo,'Look for new boards')+'<hr><p class="mp">To use another token, paste it here.</p>':keyHow()}${keyIn()}${MBA.getKey()?mi('mkeyoff',ic.x,'Forget the token'):''}<p class="mp"><small>Version of 26 Dec 2026</small></p></div>`);
+A.mkey=(d,el)=>show(pop.hidden?el||$('nt')||$('hd'):null,`<div class="kp"><h3>${MBA.getKey()&&mstate!=='key'?'Monday is connected':'Connect Monday'}</h3>${MBA.getKey()&&mstate!=='key'?mi('mimp',ic.undo,'Look for new boards')+'<hr><p class="mp">To use another token, paste it here.</p>':keyHow()}${keyIn()}${MBA.getKey()?mi('mkeyoff',ic.x,'Forget the token'):''}<p class="mp"><small>Version of 26 Dec 2026${taps()}</small></p></div>`);
 A.mkeyoff=()=>{MBA.setKey('');mstate='';hide();mnote();toast('This device no longer talks to Monday')};
 A.mimp=()=>{hide();kerr='';if(!B.size){copying={n:0,of:0};draw(true)}else toast('Looking for new boards…');mimport(true)};
 A.mset=()=>{const b=B.get(T),x=D({b:T}),n=[...MF.values()].filter(q=>q.bid===T).length;show(null,`<h3>${e(b.name)}</h3><p class="mp">What you change here changes on Monday too, and the other way around.${mgood?` Last checked at ${e(mgood)}.`:''}</p>`+(n?mi('mretry',ic.undo,`Send ${n} that did not go`):'')+mi('mnow',ic.undo,'Check Monday now',x)+mi('mcmp',ic.find,'Compare with Monday',x))};
@@ -1277,6 +1281,52 @@ async function beat(){if(tk||document.visibilityState==='hidden'||!mcp||!ready||
   finally{tk=0}}
 setInterval(()=>{if(ready)thl();kagain();beat()},1500);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){ta=performance.now();if(mstate==='key')mstate='';/* whatever is still waiting goes at once */tp=tl=mrs=-1e9;swup()}else{if(!moff()&&MQ.size){clearTimeout(mtm);mflush()}swap()}});
+
+/* ---- a little tap in the finger when a favorite goes by, as in Monday's own app (iPhone only: an iPad or a Mac has nothing to tap with) ----
+   A web page can't ask for one. The only thing in a page that gives it is a real switch whose middle the finger crosses, so every favorite carries an invisible one (.hz): a plain checkbox while nobody touches it, a switch while a finger is on it. Once the iPhone moves the strip, that switch is made 4000 wide with the finger left of its middle, and for every favorite that comes in it jumps, so that the finger is on the other side.
+   The iPhone follows a switch from 0.2 seconds after the finger came down, so a very quick flick stays silent.
+   Swiping, scrolling, tapping and dragging have to stay the iPhone's own:
+   - nothing may make it wait when a finger lands: on the iPhone every pointerdown listener is passive (see build.py)
+   - a switch that is followed before the page has begun to move would stop the movement, so without movement it goes back to sleep just before that
+   - should a phone hold back a swipe or a tap all the same, the app does that one itself, and after the second time the switches are gone for good */
+if(MBA.tap){let h=null,late=0,last=-1e9;const K='myboards-tap',NAP=190,
+  /* setting it by hand makes every version of the iPhone's engine let go of the finger */
+  doze=()=>{if(!h?.on)return;h.on=0;const i=h.i;i.checked=true;i.checked=false;i.removeAttribute('switch');i.removeAttribute('style')},
+  aim=()=>{h.i.style.cssText=`left:${h.px-h.i.parentNode.getBoundingClientRect().left-(h.c&1?2700:1300)}px;right:auto;bottom:auto;width:4000px;height:8px`;h.i.offsetWidth},
+  /* from here on the iPhone moves the page, nothing can stop it any more */
+  begin=()=>{h.pan=1;h.x1=h.px;if(MBA.ls(K))MBA.ls(K,'');way()},
+  way=()=>{const a=Math.abs(h.px-h.x),b=Math.abs(h.py-h.y);if(!h.on||Math.max(a,b)<4)return;h.side=a>b;h.side?aim():doze()},
+  mine=ev=>Array.from(ev.touches).find(p=>p.identifier===h.id),
+  /* they stay where they are until the page is drawn again: taken out under a finger, the rest of the app would never hear that finger leave */
+  bye=()=>{MBA.tap=false;document.querySelectorAll('.hz').forEach(x=>x.style.pointerEvents='none')},
+  held=()=>{if(!MBA.ls(K))return MBA.ls(K,'1');MBA.ls(K,'off');bye()},
+  /* the finger has clearly moved, there is somewhere to go, and still the iPhone does not move the page (from the edge of the screen it has gestures of its own) */
+  stuck=(t,dx,dy)=>{const a=Math.abs(dx),b=Math.abs(dy),f=h.f,[z,p,m]=a>b?[dx,f.scrollLeft,f.scrollWidth-f.clientWidth]:[dy,app.scrollTop,app.scrollHeight-app.clientHeight];
+    if(hd?.g||!h.calm||Math.min(h.x,innerWidth-h.x,innerHeight-h.y)<28||Math.max(a,b)<16||Math.min(a,b)*1.5>Math.max(a,b)||(z<0?p>=m-1:p<=1))return h.far=0;
+    h.far||=t;if(t-h.far<120)return;h.own=a>b?1:2;h.x1=h.px;h.y1=h.py;doze();f.style.scrollSnapType='none'},
+  up=ev=>{if(!h||mine(ev))return;const b=h,f=b.f,dx=b.px-b.x;doze();h=null;
+    if(b.own){if(b.own===1)f.scrollTo({left:b.w*Math.max(0,Math.min(b.n-1,b.s+(dx<0?1:-1))),behavior:'smooth'});setTimeout(()=>{f.style.scrollSnapType=''},600);held()}
+    else if(b.pan){if(b.side&&Math.abs(dx)>20&&(dx<0?b.s<b.n-1:b.s>0))MBA.ls(K+'s',(MBA.ls(K+'s')+(b.k?1:0)).slice(-20))}
+    else if(ev.type==='touchend'&&b.calm&&!hd?.g&&performance.now()-b.t<300&&Math.hypot(dx,b.py-b.y)<10)late=setTimeout(()=>{if(!b.i.isConnected)return;held();A.go(b.i.dataset)},700)},
+  on=(n,f,passive=true)=>addEventListener(n,ev=>{try{f(ev)}catch(x){/* better no tap than a card that hangs */const i=h?.i;h=null;i?.removeAttribute('switch');i?.removeAttribute('style');bye();console.error(x)}},{capture:true,passive});
+  on('touchstart',ev=>{doze();h=null;clearTimeout(late);const i=ev.target,p=ev.touches[0];if(!MBA.tap||ev.touches.length>1||!i.classList?.contains('hz'))return;
+    const f=i.closest('.fg'),l=f.children,w=l[1]?l[1].offsetLeft-l[0].offsetLeft:1,s=f.scrollLeft/w,t=performance.now(),x=p.clientX,y=p.clientY;
+    h={i,f,w,n:l.length,s:Math.round(s),o:s-Math.round(s),l0:f.scrollLeft,t0:app.scrollTop,id:p.identifier,t,x,y,px:x,py:y,q:[[t,x]],calm:t-last>200,c:0,d:0,e:0,on:1};i.setAttribute('switch','');const g=h;setTimeout(()=>{if(h===g&&!g.pan)doze()},NAP)});
+  on('touchmove',ev=>{const p=h&&mine(ev);if(!p)return;const t=performance.now(),x=h.px=p.clientX;h.py=p.clientY;
+    if(h.own){if(h.own===1)h.f.scrollLeft=h.l0-x+h.x1;else app.scrollTop=h.t0-h.py+h.y1;return}
+    h.q.push([t,x]);while(t-h.q[0][0]>90)h.q.shift();
+    if(!h.pan){if(t-h.t>=NAP)doze();return stuck(t,x-h.x,h.py-h.y)}
+    if(h.on&&h.side==null)way();if(!h.on||!h.side)return;
+    /* u: how many favorites the strip has gone by, c: how many have been tapped for. A quick finger gets its tap early, a slow one halfway */
+    const a=h.q[0],v=(a[1]-x)/Math.max(8,t-a[0]),k=Math.sign(v),m=Math.abs(v)>.3?.12:Math.abs(v)>.12?.25:.5,u=h.o+(h.x1-x)/h.w,g=h.s+h.c+k;
+    if(k&&(u-h.c)*k>=m&&g>=0&&g<h.n&&(h.d!==-k||(u-h.e)*k>=.06)&&Math.abs(h.f.scrollLeft-h.l0)>3){h.c+=k;h.d=k;h.e=u;aim()}else if((u-h.e)*h.d>0)h.e=u;
+    if(t-h.t>=205&&(h.c&1)!==(h.z||0)){h.z=h.c&1;h.k=1}});
+  on('touchend',up);on('touchcancel',up);
+  on('pointercancel',()=>{if(!h||h.pan)return;if(h.own){h.own=0;h.f.style.scrollSnapType=''}begin()});
+  on('scroll',ev=>{last=performance.now();const f=ev.target;if(h&&!h.pan&&!h.own&&h.calm&&(f===h.f?Math.abs(f.scrollLeft-h.l0)>2:f===app&&Math.abs(f.scrollTop-h.t0)>2))begin()});
+  on('click',ev=>{clearTimeout(late);if(!ev.target.classList?.contains('hz'))return;if(MBA.ls(K))MBA.ls(K,'');ev.preventDefault()},false)}
+/* in the Monday menu, so a picture of it tells how it goes on that phone */
+const taps=()=>{const s=MBA.ls('myboards-taps');return MBA.ls('myboards-tap')==='off'?'<br>Tap while swiping: off, this iPhone holds it back':s?`<br>Tap while swiping: ${s.replace(/0/g,'').length} of the last ${s.length}`:''};
 
 /* ---- a newer version is fetched quietly and shown the next time nothing is being done ---- */
 let fresh=false,swt=0,swr=null;const swap=()=>{if(fresh&&(document.visibilityState==='hidden'||performance.now()-ta>9e4)&&!typing()&&pop.hidden&&!hd&&!dirty.size&&!busy.size&&!mrun&&!copying&&!making&&!syncing){fresh=false;away=true;location.reload()}},swup=()=>{if(swr&&!off()&&Date.now()-swt>9e5){swt=Date.now();swr.update().catch(()=>{})}};
