@@ -1,5 +1,5 @@
 /* keeps the app itself on the device, so it opens with no signal */
-const V='myboards-e21c84b1de',F=["./", "f0.woff2", "f1.woff2", "f2.woff2", "f3.woff2", "f4.woff2", "f5.woff2", "fonts.css", "icon-180.png", "icon-192.png", "icon-512.png", "manifest.webmanifest"],PAGE='bd8921263812c40b9d818cd3e82df195fda8bfff43c49d4203a7f2c963ead9e0';
+const V='myboards-f8a01195b4',F=["./", "f0.woff2", "f1.woff2", "f2.woff2", "f3.woff2", "f4.woff2", "f5.woff2", "fonts.css", "icon-180.png", "icon-192.png", "icon-512.png", "manifest.webmanifest"],PAGE='b94b214a9bbda51ee5e6fe4a56143f9e91cd1775ce2a9da31d99b77e795f1731';
 const sha=async r=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',await r.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('');
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(V),got=await Promise.all(F.map(async f=>{const r=await fetch(new Request(f,{cache:'reload'}));if(!r.ok)throw Error(f);return[f,r]}));
   /* right after an update the web address can still hand out the previous page for a moment: then this version waits for the next look */

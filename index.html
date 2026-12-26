@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>My boards</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tLR3BJSZC7IOyHLgCryHHo7Iao7BYXz+IOpTC6AyOIQ=' 'sha256-yxCoHQT69gjevZBcakOeTdEwq1wh//86uPtZ+pta3Rk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.monday.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tLR3BJSZC7IOyHLgCryHHo7Iao7BYXz+IOpTC6AyOIQ=' 'sha256-mJVz3uVYFBeVKgDZejxtujndr2jk2IHPrva5jQKzO/s='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.monday.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="fonts.css"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="My boards"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#e1e8fa"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#272d61"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#181b34);--card:light-dark(#fff,#262946);--soft:light-dark(#f6f7fb,#20233f);--hov:light-dark(#f0f3ff,#2f3355);--ink:light-dark(#323338,#e6e9ef);--dim:light-dark(#5f6275,#b0b5cc);--line:light-dark(#d0d4e4,#434766);--blue:light-dark(#0073ea,#3b96f5);--sel:light-dark(#cce5ff,#133774);--blank:light-dark(#c4c4c4,#5a5e7c);--sh:0 6px 24px light-dark(#292f4c40,#0009)}
@@ -310,7 +310,8 @@ header:not(.hb){background:linear-gradient(var(--top),var(--bg))}#wrap:has(.wl){
 #wrap:has(.hm)::after{content:"";position:absolute;top:0;left:0;right:0;height:16px;z-index:2;pointer-events:none;background:linear-gradient(var(--top),transparent)}
 /* phone and iPad: no bar on the right while scrolling, the Mac keeps its thin one. "none" switches it off; in the iPhone's engine a later change of the page can switch it on again, so it is see-through as well */
 @media(pointer:coarse){main,#side{scrollbar-width:none;scrollbar-color:#0000 #0000}:is(main,#side)::-webkit-scrollbar{display:none}}
-#clk{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;pointer-events:none}#clk>input{-webkit-appearance:none;appearance:none;position:absolute;top:0;left:-1500px;width:8000px;height:8px;margin:0;padding:0;border:0;opacity:0}#clk>input.r{left:-5000px}.cap{position:absolute;inset:0}.tap :is(.br>.go,.fn,.gn,tr[data-row]>.nm>div){position:relative}.tap :is(.gn,tr[data-row]>.nm>div){z-index:0}:is(.gn,.nm>div)>.cap{z-index:-1}.tap .nm>div>.cap{left:-8px}.tap section[data-g]>.gh>small{align-self:stretch;display:flex;align-items:center}
+#clk{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;pointer-events:none}#clk>input{-webkit-appearance:none;appearance:none;position:absolute;top:0;left:-1500px;width:8000px;height:8px;margin:0;padding:0;border:0;opacity:0}#clk>input.r{left:-5000px}
+#clk>input[type=range]{-webkit-appearance:auto;appearance:auto;left:0;width:129px;height:16px}.cap{position:absolute;inset:0}.cap.all{display:none}@media(max-width:720px){.cap.all{display:block;right:auto;width:calc(100% + var(--n)*256px - 258px)}}.tap :is(.br>.go,.fn,.gn,tr[data-row]>.nm>div){position:relative}.tap :is(.gn,tr[data-row]>.nm>div){z-index:0}:is(.gn,.nm>div)>.cap{z-index:-1}.tap .nm>div>.cap{left:-8px}.tap section[data-g]>.gh>small{align-self:stretch;display:flex;align-items:center}
 </style></head><body><div id="ts" aria-hidden="true"></div>
 <nav id="nav" aria-label="Boards"></nav><header id="hd"></header>
 <div id="note" role="status"></div>
@@ -546,14 +547,14 @@ function nav(){document.body.classList.toggle('nvoff',!!NV.off&&!nm);const n=$('
   if(h===nwas)return;nwas=h;const y=n.querySelector('.nl')?.scrollTop||0;n.innerHTML=h;n.querySelector('.nl').scrollTop=y}
 const NI=I('M5 4h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2zM9 4v16');
 const PH=matchMedia('(max-width:600px)');PH.addEventListener?.('change',()=>draw(true));
-const dots=()=>{const f=document.querySelector('.fg'),d=document.querySelector('.fd');if(!f||!d)return;const m=f.scrollLeft+f.clientWidth/2,x=[...f.children].map(c=>Math.abs(c.offsetLeft-f.offsetLeft+c.offsetWidth/2-m)),k=x.indexOf(Math.min(...x));[...d.children].forEach((e,i)=>e.classList.toggle('on',i===k))};
+const dots=()=>{const f=document.querySelector('.fg'),d=document.querySelector('.fd');if(!f||!d)return;const m=f.scrollLeft+f.clientWidth/2,x=[...f.querySelectorAll('.fc')].map(c=>Math.abs(c.offsetLeft-f.offsetLeft+c.offsetWidth/2-m)),k=x.indexOf(Math.min(...x));[...d.children].forEach((e,i)=>e.classList.toggle('on',i===k))};
 document.addEventListener('scroll',ev=>{if(ev.target.classList?.contains('fg'))dots();if(ev.target===app)app.style.setProperty('--f',Math.min(1,Math.max(0,app.scrollTop/28)).toFixed(2))},{capture:true,passive:true});
 const hqi=()=>`<input id="hq" type="search" placeholder="Find a board or item" aria-label="Find a board or item" value="${e(S.hq||'')}">`;
 function home(){const q=(S.hq||'').trim().toLowerCase(),all=sorted(),live=all.filter(x=>act(x[1])&&!x[1].nohome),F=favs();
   let h=`<div class="hm"><h2 class="tp">${q?'':'All boards'}</h2>`;
   if(q){const bs=all.filter(([,b])=>b.name.toLowerCase().includes(q)),is=all.flatMap(([id,b])=>b.tpl?[]:b.items.filter(i=>i.name.toLowerCase().includes(q)||(i.subs||[]).some(s=>s.name.toLowerCase().includes(q))).map(i=>[id,b,i]));
     return h+(bs.length?`<section class="hs"><h2>Boards</h2><div class="hl">${bs.map(x=>brow(x,x[1].tpl?'Template':x[1].arch?'Archived':'')).join('')}</div></section>`:'')+(is.length?`<section class="hs"><h2>Items</h2><div class="hl">${is.slice(0,40).map(([id,b,i])=>`<div class="br"><button class="go" data-a="hit" data-b="${e(id)}" data-i="${e(i.id)}"><span><b>${e(i.name)}</b><small>${e(b.name)}${b.arch?' (archived)':''}</small></span></button></div>`).join('')}</div></section>`:'')+(bs.length||is.length?'':`<p style="color:var(--dim)">Nothing matches “${e(S.hq)}”.</p>`)+'</div>'}
-  h+=`<section class="fv" aria-label="My favorites">${F.length?`<div class="fg" data-s="favs">${F.map(([id,b])=>{const c=b.cols.find(c=>c.type==='status');const p=b.items.slice(0,40).sort((x,y)=>(x.v[c?.id]?0:1)-(y.v[c?.id]?0:1)).slice(0,3);while(p.length<3)p.push(null);return`<div class="fc" data-dr="${e(id)}"><button class="go" data-a="go" data-b="${e(id)}"><i aria-hidden="true">${p.map((i,k)=>`<u style="--k:${hex((b.groups.find(g=>g.id===i?.g)||b.groups[k])?.color)};--s:${hex(opt(c,i?.v[c?.id])?.color,'#dcdfec')}"></u>`).join('')}</i><span><b>${e(b.name)}</b></span>${CAP}</button>${heart(id,b).replace('hf-','hg-')}</div>`}).join('')}</div>${F.length>1?`<div class="fd" aria-hidden="true">${F.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>`:''}`:'<p>Tap the heart on any board to keep it here.</p>'}</section>`;
+  h+=`<section class="fv" aria-label="My favorites">${F.length?`<div class="fg" data-s="favs">${CAP&&`<em class="cap all" style="--n:${F.length}"></em>`}${F.map(([id,b])=>{const c=b.cols.find(c=>c.type==='status');const p=b.items.slice(0,40).sort((x,y)=>(x.v[c?.id]?0:1)-(y.v[c?.id]?0:1)).slice(0,3);while(p.length<3)p.push(null);return`<div class="fc" data-dr="${e(id)}"><button class="go" data-a="go" data-b="${e(id)}"><i aria-hidden="true">${p.map((i,k)=>`<u style="--k:${hex((b.groups.find(g=>g.id===i?.g)||b.groups[k])?.color)};--s:${hex(opt(c,i?.v[c?.id])?.color,'#dcdfec')}"></u>`).join('')}</i><span><b>${e(b.name)}</b></span>${CAP}</button>${heart(id,b).replace('hf-','hg-').replace('</button>',CAP+'</button>')}</div>`}).join('')}</div>${F.length>1?`<div class="fd" aria-hidden="true">${F.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>`:''}`:'<p>Tap the heart on any board to keep it here.</p>'}</section>`;
   h+=`<section class="hs">${byF(live).map(([k,l])=>`<div class="fo" data-fd="${e(k)}">${fhd(k,k||'Other',`<small>${l.length} board${l.length===1?'':'s'}</small>`)}<div class="hl" data-fo="${e(k)}">${l.map(x=>brow(x)).join('')}</div></div>`).join('')}<button class="sec" data-a="newboard" id="hn" style="margin-top:16px">+ New board</button></section>`;
   return h+'</div>'}
 
@@ -991,8 +992,10 @@ function flush(){const a=document.activeElement;if(pop.contains(a)&&'value'in a&
 let shut='';
 document.addEventListener('click',ev=>{const el=ev.target.closest('[data-a]'),was=shut;shut='';if(el){if(was&&el.id===was)return;const f=A[el.dataset.a];f&&f({...el.dataset},el)}});
 document.addEventListener('keydown',()=>{shut=''},true);
-document.addEventListener('pointerdown',ev=>{down=true;shut='';if(!pop.hidden&&!pop.contains(ev.target)){const o=ev.target.closest('[data-a]')?.id;if(o&&o===anchor)shut=o;hide()}},{capture:true,passive:true});
-const rel=()=>setTimeout(()=>{down=false;if(want)draw()},0);
+document.addEventListener('pointerdown',ev=>{down=true;clearTimeout(rt);shut='';if(!pop.hidden&&!pop.contains(ev.target)){const o=ev.target.closest('[data-a]')?.id;if(o&&o===anchor)shut=o;hide()}},{capture:true,passive:true});
+let rt=0;const relax=()=>{down=false;if(want)draw()},rel=ev=>{clearTimeout(rt);rt=setTimeout(relax,ev?.type==='dragend'||ev?.pointerType==='mouse'?0:ev?.type==='pointercancel'?4000:600)};
+for(const x of['touchend','touchcancel'])document.addEventListener(x,ev=>{if(!ev.touches.length)rel()},{capture:true,passive:true});
+document.addEventListener('click',()=>{down=false},true);
 for(const x of['pointerup','pointercancel','dragend'])document.addEventListener(x,rel,true);
 document.addEventListener('focusout',()=>{if(!drawing)setTimeout(()=>{if(!want||down)return;draw(true)},0)});
 document.addEventListener('change',ev=>{const t=ev.target,d=t.dataset;
@@ -1032,59 +1035,86 @@ function dropOn(z,id){
    that switch follows the finger, and later fingers too. One single move is then sent through it, with the switch turned to its other half: that is the click.
    For that moment the touched thing lies inside the switch. On all that can be swiped or moved that is an empty layer (.cap), so nothing of it can be seen. It is never a button or a field,
    nor anything around one: when one of those comes up anew under a finger, the iPhone takes the tap for a mere hover, and nothing would happen.
-   A switch that has just begun to follow also takes the next taps. When the other one lets go, the taps are free again and the first one goes on following. */
+   A switch that begins to follow also takes all taps. A hidden slider gives them back: pressed by the page it takes them over, and made unusable it lets them go, while the switch goes on following.
+   Every touch that goes through the switch lets it begin anew after its 200 ms, so whatever may have gone wrong, the next one clicks again.
+   The switch sleeps while it is not drawn: no touch reaches it then, and its 200 ms run out for nothing, but it keeps following. It must stay a switch, though: the newest iPhones forget it all otherwise. */
 const TCK=MBA.tap?(()=>{
   /* a swipe is over in a tenth of a second, so the click waits a little, until the next card is sliding in */
-  const LATE=150,A=document.createElement('input'),Z=document.createElement('input'),box=document.createElement('div'),F=new Set,now=()=>performance.now();
-  let holds=null,t=null,arm=null,due=false,dead=false;
-  for(const i of[A,Z]){i.type='checkbox';i.tabIndex=-1;i.side=0}box.id='clk';box.setAttribute('aria-hidden','true');box.append(A,Z);document.body.append(box);
-  const awake=i=>{i.setAttribute('switch','');i.offsetWidth},asleep=i=>i.removeAttribute('switch'),turn=(i,s)=>{i.side=s;i.classList.toggle('r',!!s);i.offsetWidth};
+  const LATE=150,ONE=[LATE],
+  /* the click is light, and the phone may still be waking up for it. So there is a stronger one, of three that follow each other closely.
+     For now a swipe forward brings the single one and a swipe back the stronger one, to find out which of them is felt best */
+  MORE=[0,95,LATE],S=document.createElement('input'),R=document.createElement('input'),box=document.createElement('div'),now=()=>performance.now(),since=g=>now()-g.at,how={},note=k=>{how[k]=(how[k]||0)+1};
+  /* live: the switch follows. may: it may hold the taps. stuck: the slider is of no use on this phone */
+  let live=false,may=false,stuck=false,side=0,t=null,arm=null,tapped=null,due=false,mine=false,dead=false;
+  S.type='checkbox';S.setAttribute('switch','');S.style.display='none';R.type='range';R.min=R.max=0;R.disabled=true;S.tabIndex=R.tabIndex=-1;box.id='clk';box.setAttribute('aria-hidden','true');box.append(S,R);document.body.append(box);
+  const dsp=x=>{if(S.style.display!==x){S.style.display=x;S.offsetWidth}},awake=()=>dsp(''),asleep=()=>dsp('none'),turn=s=>{side=s;S.classList.toggle('r',!!s);S.offsetWidth};
   /* a switch that is set by the page lets go of the finger, and of the taps */
-  const drop=i=>{awake(i);i.checked=!i.checked;i.checked=false;asleep(i);turn(i,0);F.delete(i);holds=null};
-  const back=g=>{if(g.c){g.c.replaceWith(g.T);g.c=null}else if(g.T.parentNode===g.s)g.home.insertBefore(g.T,g.next?.parentNode===g.home?g.next:null)};
+  const drop=()=>{S.checked=true;S.checked=false;asleep();turn(0);live=may=false};
+  const free=()=>{if(!may||stuck)return;may=false;mine=true;try{R.disabled=false;R.offsetWidth;R.dispatchEvent(new MouseEvent('mousedown',{button:0}));R.disabled=true}finally{mine=false}};
+  const back=g=>{if(g.c){g.c.replaceWith(g.T);g.c=null}else if(g.T?.parentNode===S)g.home.insertBefore(g.T,g.next?.parentNode===g.home?g.next:null)};
   const finger=e=>Array.from(e.touches).find(p=>p.identifier===t.id),near=g=>{const x=g.f.scrollLeft;return g.mid.reduce((a,m,k)=>Math.abs(m-x)<Math.abs(g.mid[a]-x)?k:a,0)};
   /* should anything ever go wrong in here, the clicks end and the app goes on as if they had never been there */
-  const safe=f=>(...a)=>{if(dead)return;try{return f(...a)}catch(x){dead=true;try{if(t?.T)back(t);clearTimeout(arm?.w);drop(A);drop(Z)}catch{}t=null;box.remove();setTimeout(()=>{throw x})}};
-  const on=(n,f,o)=>addEventListener(n,safe(f),{capture:true,passive:true,...o}),calm=()=>{if(arm){clearTimeout(arm.w);asleep(arm.s);arm=null}};
+  const safe=f=>(...a)=>{if(dead)return;try{return f(...a)}catch(x){dead=true;try{if(t)back(t);clearTimeout(arm?.w);drop();free()}catch{}t=null;box.remove();setTimeout(()=>{throw x})}};
+  const on=(n,f,o)=>addEventListener(n,safe(f),{capture:true,passive:true,...o});
+  /* the switch has begun to follow, on its first half */
+  const follows=g=>{arm=null;live=true;g.fresh=false;turn(0)};
+  const begin=(g,ms)=>{clearTimeout(arm?.w);arm=g;may=true;g.w=setTimeout(safe(()=>{if(g.in){g.in=false;clearTimeout(g.v);back(g)}follows(g);asleep();free();if(t===g)look(g)}),ms)};
+  /* the wait is cut short. Were its 200 ms over? */
+  const settle=()=>{const g=arm;if(!g)return;clearTimeout(g.w);arm=null;if(since(g)>=203)follows(g)};
   const BIG='main,section,table,thead,tbody,tr,.tw,.fg,.hs,.hl,.fv,.fo',CTL='button,input,select,textarea,label,a,iframe,img,video,audio',NO=BIG+','+CTL,MOVES='tr[data-row],[data-dr],.fo>h3,section[data-g]>.gh';
-  on('pointerdown',e=>{if(!e.isPrimary)return;if(t?.T&&t.s){back(t);asleep(t.s)}t=null;calm();if(e.pointerType!=='touch')return;
-    const T=e.target,cap=T.nodeType===1&&T.matches('.cap'),ok=T.nodeType===1&&app.contains(T)&&(cap||!T.closest(CTL)&&!T.matches(BIG)&&!T.querySelector(NO))&&!document.activeElement?.matches('input,textarea,[contenteditable]'),f=ok&&cap&&T.closest('.fg')||null,g=t={at:now(),x:e.clientX,y:e.clientY,top:app.scrollTop,left:app.scrollLeft};
-    if(!ok||!f&&F.size&&!holds&&!T.closest(MOVES))return;
-    g.T=T;g.f=f;g.s=f&&F.size?[...F][0]:F.has(A)?Z:A;g.fresh=!F.has(g.s);g.home=T.parentNode;g.next=T.nextSibling;
-    if(f){g.mid=[...f.children].map(c=>c.offsetLeft+c.offsetWidth/2-f.clientWidth/2);g.k=g.n=near(g);g.l0=f.scrollLeft}
-    awake(g.s);g.s.append(T)},{capture:false});
-  on('touchstart',e=>{const g=t;if(!g)return;if(g.id!==undefined){g.two=true;return}g.id=e.changedTouches[0].identifier;if(!g.s)return;const s=g.s;back(g);
-    if(!g.fresh)return void setTimeout(safe(()=>{if(!g.in&&!g.hook)asleep(s)}));
-    arm=g;g.w=setTimeout(safe(()=>{arm=null;g.fresh=false;F.add(s);holds=s;turn(s,0);const o=s===A?Z:A;if(F.has(o))drop(o);if(g.up||g.pan)asleep(s)}),216)});
+  on('pointerdown',e=>{if(!e.isPrimary)return;if(t)back(t);t=tapped=null;if(e.pointerType!=='touch')return;
+    const T=e.target,cap=T.nodeType===1&&T.matches('.cap'),ok=T.nodeType===1&&app.contains(T)&&(cap||!T.closest(CTL)&&!T.matches(BIG)&&!T.querySelector(NO))&&!document.activeElement?.matches('input,textarea,[contenteditable]'),s=ok&&cap&&T.closest('.fg'),f=s&&s.scrollWidth>s.clientWidth+9?s:null,g=t={at:now(),x:e.clientX,y:e.clientY,px:e.clientX,py:e.clientY,h:[[0,e.clientX]],top:app.scrollTop,left:app.scrollLeft};
+    if(!ok||live&&!f&&!T.closest(MOVES))return;
+    settle();g.s=true;g.T=T;g.f=f;g.fresh=!live;g.home=T.parentNode;g.next=T.nextSibling;
+    if(f){g.mid=[...f.querySelectorAll('.fc')].map(c=>c.offsetLeft+c.offsetWidth/2-f.clientWidth/2);g.k=g.n=near(g);g.l0=f.scrollLeft}
+    awake();S.append(T)},{capture:false});
+  on('touchstart',e=>{const g=t;if(!g)return;if(g.id!==undefined){g.two=true;return}g.id=e.changedTouches[0].identifier;if(!g.s)return;back(g);begin(g,216)});
+  /* Will the next card come? Yes, once the iPhone scrolls and the finger is quick. When it is slow, the click comes when another card has become the nearest to the middle.
+     The touched layer then goes into the switch, and the next move brings the click. Not while the switch is about to begin anew */
+  const look=g=>{const a=since(g);if(!g.f||g.fresh||g.in||g.two||g.up||g.hook||hd?.g||a<20||arm&&a>180||Math.abs(app.scrollTop-g.top)>12||!(g.pan||g.nc||Math.abs(g.f.scrollLeft-g.l0)>2))return;
+    const n=near(g),dx=g.px-g.x,h=g.h,z=h.at(-1),y=h.find(q=>q!==z&&z[0]-q[0]<=45)||h.at(-2)||z,v=(z[1]-y[1])/Math.max(1,z[0]-y[0]),was=[g.k,g.n,g.done];let q=g.k;
+    if(n!==g.n)q=g.n=n;else if(!g.done&&Math.abs(dx)>=8&&Math.abs(dx)>Math.abs(g.py-g.y)&&Math.abs(v)>=.25&&v<0===dx<0)q+=dx<0?1:-1;
+    if(q===g.k)return;if(q<0||q>=g.mid.length)return void(g.end=true);
+    g.plan=[...q<g.k?MORE:ONE];g.on=0;g.was=was;g.k=q;g.done=true;turn(side^1);awake();S.append(g.T);g.in=true;rest(g)};
+  /* the finger rests: nothing may lie in the switch when it lifts */
+  const rest=g=>{clearTimeout(g.v);g.v=setTimeout(safe(()=>{if(!g.in||g.up)return;g.in=false;back(g);if(!g.on){turn(side^1);[g.k,g.n,g.done]=g.was}if(!arm)asleep()}),arm?Math.min(40,Math.max(0,195-since(g))):40)};
   /* the iPhone scrolls: no tap will come of this finger */
-  on('pointercancel',e=>{if(!t||!e.isPrimary)return;t.pan=true;if(arm===t&&F.size&&!holds)calm()});
-  on('touchmove',e=>{const g=t;if(!g?.s||g.id===undefined||g.hook)return;const p=finger(e);if(!p)return;const s=g.s,a=now()-g.at,dx=p.clientX-g.x;
-    if(g.in){/* this move clicks as soon as this function is over. The cards slide on meanwhile: the iPhone does that by itself */
-      g.in=false;back(g);if(a<LATE)while(now()-g.at<LATE);
-      return void setTimeout(safe(()=>{asleep(s);if(a<200&&now()-g.at>=199){turn(s,0);holds=s}}))}
-    if(!g.f||g.fresh||g.two||hd?.g||a>=165&&a<=222||!(g.pan||!e.cancelable||Math.abs(g.f.scrollLeft-g.l0)>2))return;
-    let go=false;const n=near(g),q=g.k+(dx<0?1:-1);
-    if(a<165){/* not sooner, so the page is held up as briefly as possible */if(a>=36&&g.k===g.n&&q>=0&&q<g.mid.length&&Math.abs(dx)>=6&&Math.abs(dx)>Math.abs(p.clientY-g.y)&&Math.abs(dx)>a*.3){g.k=q;go=true}}
-    else if(n!==g.n){g.n=n;if(n!==g.k){g.k=n;go=true}}
-    if(go){turn(s,s.side^1);awake(s);s.append(g.T);g.in=true}});
+  on('pointercancel',e=>{const g=t;if(!g||!e.isPrimary)return;g.pan=true;look(g)});
+  on('scroll',e=>{if(t?.f&&e.target===t.f)look(t)});
+  on('touchmove',e=>{const g=t;if(!g?.s||g.id===undefined||g.hook)return;const p=finger(e);if(!p)return;g.px=p.clientX;g.py=p.clientY;if(!e.cancelable)g.nc=true;g.h.push([since(g),g.px]);if(g.h.length>9)g.h.shift();
+    if(!g.in||!e.composedPath().includes(S))return look(g);
+    /* this move clicks as soon as this function is over. The cards slide on meanwhile: the iPhone does that by itself */
+    const at=Math.max(g.plan.shift(),g.on?g.last+45:0);clearTimeout(g.v);if(g.on++)turn(side^1);if(!g.plan.length){g.in=false;back(g)}
+    while(since(g)<at);g.last=since(g);g.hit=true;if(g.in)rest(g);else if(!arm)setTimeout(safe(()=>{if(!arm&&!g.in&&!t?.hook)asleep()}))});
   const lift=e=>{if(!e.touches.length)rel();const g=t;if(!g||g.id===undefined||finger(e))return;g.up=true;const c=Array.from(e.changedTouches).find(p=>p.identifier===g.id);
     /* the iPhone does not always say that it has begun to scroll */
     if(c&&Math.max(Math.abs(c.clientX-g.x),Math.abs(c.clientY-g.y))>45||app.scrollTop!==g.top||app.scrollLeft!==g.left||g.f&&Math.abs(g.f.scrollLeft-g.l0)>2)g.pan=true;
-    if(g.hook){g.gone=e.type==='touchcancel';return}t=null;const s=g.s,h=holds;
-    if(g.in){/* the finger was faster than the next move: this switch lets go */back(g);asleep(s);F.delete(s);holds=null;return void turn(s,0)}
-    if(!g.pan){/* a tap may come now, and it has to reach what was tapped */if(arm===g){clearTimeout(g.w);arm=null;now()-g.at>185?drop(s):asleep(s)}else if(s)asleep(s);if(h)drop(h)}
-    else if(s&&arm!==g)asleep(s)};
-  on('touchend',lift);on('touchcancel',lift);
-  /* should a tap ever land on a hidden switch all the same, it is passed on to what lies under the finger */
-  on('click',e=>{const s=e.target;if(s!==A&&s!==Z)return;e.preventDefault();e.stopImmediatePropagation();F.delete(s);holds=null;setTimeout(safe(()=>{drop(s);const q=document.elementFromPoint(e.clientX,e.clientY);q?.closest('input,textarea')?.focus();q?.click?.()}))},{passive:false});
+    if(g.hook){g.gone=e.type==='touchcancel';return}t=null;clearTimeout(g.v);const dx=Math.abs(g.px-g.x);
+    /* counted for the Monday menu, so that a picture of it tells why a swipe stayed silent */
+    if(g.f&&g.pan&&dx>18&&dx>Math.abs(g.py-g.y))note(g.hit?'clicked':g.fresh?'first':g.in?'short':g.end?'at the end':'slow');
+    if(g.in){/* the finger was faster than the next move. The switch lets go now, but its 200 ms are still running */
+      g.in=false;back(g);settle();asleep();live=false;turn(0);if(since(g)<186)setTimeout(safe(()=>{if(t||arm)return;awake();begin(g,216-since(g))}));return}
+    if(g.pan)return;
+    /* a tap may come now, and it has to reach what was tapped */
+    settle();asleep();stuck&&may?drop():free();if(g.s&&!live&&since(g)<180)tapped=g};
+  /* the iPhone waits for the end of a touch before it taps, so the taps are always free in time */
+  on('touchend',lift,{passive:false});on('touchcancel',lift);
+  /* every tap begins with a mere move. Should that still reach the switch or the slider, the slider is of no use here: from now on the switch lets go before every tap, and before the rest of this one */
+  for(const n of['mouseover','mousemove','mousedown'])on(n,e=>{if(mine||e.target!==S&&e.target!==R)return;stuck=true;R.remove();drop()});
+  on('click',e=>{const g=tapped;tapped=null;
+    /* the tap has arrived. The 200 ms since the finger landed are still running, so the switch can begin to follow now */
+    if(e.target!==S&&e.target!==R){if(g&&!t&&!arm&&!live&&since(g)<186){awake();begin(g,216-since(g))}return}
+    /* should even the end of a tap land here, it is passed on to what lies under the finger */
+    e.preventDefault();e.stopImmediatePropagation();setTimeout(safe(()=>{drop();const q=document.elementFromPoint(e.clientX,e.clientY);q?.closest('input,textarea')?.focus();q?.click?.()}))},{passive:false});
   return{box,
     /* something has been lifted: it stays with the switch until it is put down */
-    pick:safe(()=>{const g=t;if(!g?.s||g.id===undefined||g.in||!F.has(g.s)||!g.T.isConnected)return;g.hook=true;g.c=g.T.cloneNode(true);g.T.replaceWith(g.c);g.s.append(g.T);awake(g.s);due=true}),
+    pick:safe(()=>{const g=t;settle();if(!g?.s||g.id===undefined||g.in||!live||!g.T.isConnected)return;g.hook=true;g.c=g.T.cloneNode(true);g.T.replaceWith(g.c);S.append(g.T);awake();due=true}),
     step:()=>{due=true},
     /* a move that brings a click is left to the switch. Every other one is kept from the page, and the first one always is, so the iPhone does not begin to scroll */
-    pass:safe(e=>{const g=t;if(!g?.hook||!e.composedPath().includes(g.s))return false;if(!g.first){g.first=true;return false}if(!due)return false;due=false;turn(g.s,g.s.side^1);return true}),
-    put:safe(()=>{due=false;const g=t;if(!g?.hook)return;g.hook=false;back(g);asleep(g.s);if(g.gone){F.delete(g.s);holds=null}if(g.up)t=null;else{g.s=null;g.pan=true}}),
-    get state(){return{f:F.size,holds:!!holds,dead,open:!!t}}}})():null;
+    pass:safe(e=>{const g=t;if(!g?.hook||!e.composedPath().includes(S))return false;if(!g.first){g.first=true;return false}if(!due)return false;due=false;turn(side^1);return true}),
+    put:safe(()=>{due=false;const g=t;if(!g?.hook)return;g.hook=false;back(g);asleep();if(g.gone)live=false;if(g.up)t=null;else{g.s=null;g.pan=true}}),
+    get log(){const{clicked:n=0,...o}=how,l=Object.entries(o),m=l.reduce((a,x)=>a+x[1],0);return n+m?`${n} clicked, ${m} silent${m?` (${l.map(([k,v])=>v+' '+k).join(', ')})`:''}`:''},
+    get state(){return{live,may,stuck,dead,arm:!!arm,open:!!t}}}})():null;
 const hear=(n,f,o)=>{app.addEventListener(n,f,o);TCK?.box.addEventListener(n,f,o)};
 /* one drag for fingers and mouse: the row lifts, the others slide apart, and it settles into the dotted slot */
 let hd=null;
@@ -1130,7 +1160,7 @@ const bstep=t=>{const h=hd;if(!h?.g||h.end)return;htime(h,t);const a=h.ar;
     else if(!t){const c=h.L.find(o=>o.el.dataset.fo!=null&&inn(o.b))?.el;const z=c&&h.L.filter(o=>o.el.dataset.dr&&o.el.parentNode===c).at(-1)?.b;/* the gap between two boards is not the end of the list */if(c&&c.lastChild!==h.r&&(!z||cy>z.bottom||cy>=z.top&&cx>z.right))bmoveto(c,null)}}
   requestAnimationFrame(bstep)};
 const bend=ok=>{const h=hd,r=h.r;r.classList.add('bye');if(!ok&&(r.parentNode!==h.from[0]||r.nextSibling!==h.from[1]))bmoveto(...h.from);const b0=h.L.find(o=>o.el===r).b,b={left:b0.left-(h.fg?h.fg.scrollLeft-h.sx:0),top:b0.top-app.scrollTop+h.sy};h.g.classList.add('set');h.g.classList.remove('hi');h.g.style.transform=`translate(${b.left}px,${b.top}px)`;
-  setTimeout(()=>{const moved=r.parentNode!==h.from[0]||r.nextSibling!==h.from[1],ids=l=>[...l.children].map(x=>x.dataset.dr),L=h.fg?null:[...app.querySelectorAll('.hl[data-fo]')].map(x=>[x.dataset.fo,ids(x)]).filter(x=>x[1].length),F=h.fg&&ids(h.fg);
+  setTimeout(()=>{const moved=r.parentNode!==h.from[0]||r.nextSibling!==h.from[1],ids=l=>[...l.children].map(x=>x.dataset.dr).filter(Boolean),L=h.fg?null:[...app.querySelectorAll('.hl[data-fo]')].map(x=>[x.dataset.fo,ids(x)]).filter(x=>x[1].length),F=h.fg&&ids(h.fg);
     document.documentElement.classList.remove('hdg');hd=null;down=false;const K=h.gr&&[...app.querySelectorAll('section.g')].map(x=>x.dataset.g);const FX=()=>[...app.querySelectorAll('.fo,section.g,#hq,.fv,.hs>h2,#hn,#ng')].map(x=>[x.dataset.fd||x.dataset.g||x.id||x.className+x.textContent.slice(0,12),x]),f0=h.fd&&new Map(FX().map(([k,x])=>[k,x.getBoundingClientRect().top]));app.classList.remove('fcol','gcol');app.style.paddingTop=app.style.paddingBottom='';if(moved&&ok)h.gr?bgrp(h.fd,K):h.fd?bfold(h.fd,fulll(L)):B.has(h.i)&&(F?bfav(F):bord(h.i,fulll(L)));was=[];draw(true);if(h.fd){if(h.gr){app.scrollLeft=h.sc[0];h.sc[1].forEach(([k,v])=>{const w=v&&[...app.querySelectorAll('.tw')].find(x=>x.dataset.s===k);if(w)w.scrollLeft=v})}const f=[...app.querySelectorAll('.fo,section.g')].find(x=>(x.dataset.fd||x.dataset.g)===h.fd);if(f)app.scrollTop+=f.getBoundingClientRect().top-b.top;app.querySelectorAll('.fo>.hl,section.g>.tw').forEach(x=>x.animate([{opacity:0},{opacity:1}],{duration:320}));FX().map(([k,x])=>[x,f0.has(k)?f0.get(k)-x.getBoundingClientRect().top:0]).forEach(([x,d])=>{if(Math.abs(d)>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)x.animate([{transform:`translateY(${Math.max(-innerHeight,Math.min(innerHeight,d))}px)`},{transform:'none'}],{duration:400,easing:'cubic-bezier(.22,1,.36,1)'})})}h.g.remove()},300)};
 /* several boards can change in one move; one Undo takes them all back */
 const many=l=>{const k=uid();for(const[id,f]of l){edit(id,f,1);past.at(-1)[2]=k}};
@@ -1201,7 +1231,7 @@ A.mpaste=async()=>{try{const t=(await navigator.clipboard.readText()).trim();$('
 document.addEventListener('submit',async ev=>{if(!('key'in ev.target.dataset))return;ev.preventDefault();ev.stopImmediatePropagation();const f=ev.target,k=$('mtk').value.trim().replace(/^Bearer\s+/i,'').replace(/\s+/g,''),m=$('mke'),b=f.querySelector('.pri');if(!k)return $('mtk').focus();m.textContent='Connecting…';b.disabled=true;
   try{const w=await MBA.api({query:'{me{id account{slug}}}'},k);MBA.setKey(k);MBA.ls('myboards-acc',w.me?.account?.slug||'');kerr='';mstate='';if(pop.contains(f))hide();document.activeElement?.blur?.();if(!B.size){copying={n:0,of:0};draw(true)}else{mnote();toast('Connected to Monday')}tp=-1e9;mimport()}
   catch(x){if(!x?.code)throw x;b.disabled=false;m.textContent=x.code==='offline'?'Could not reach Monday. Check your signal and try again.':x.code==='daily'?'Monday answers no more questions today. Try again tomorrow.':'Monday did not accept that token. Copy it again, all of it.'}},true);
-A.mkey=(d,el)=>show(pop.hidden?el||$('nt')||$('hd'):null,`<div class="kp"><h3>${MBA.getKey()&&mstate!=='key'?'Monday is connected':'Connect Monday'}</h3>${MBA.getKey()&&mstate!=='key'?mi('mimp',ic.undo,'Look for new boards')+'<hr><p class="mp">To use another token, paste it here.</p>':keyHow()}${keyIn()}${MBA.getKey()?mi('mkeyoff',ic.x,'Forget the token'):''}<p class="mp"><small>Version of 26 Dec 2026</small></p></div>`);
+A.mkey=(d,el)=>show(pop.hidden?el||$('nt')||$('hd'):null,`<div class="kp"><h3>${MBA.getKey()&&mstate!=='key'?'Monday is connected':'Connect Monday'}</h3>${MBA.getKey()&&mstate!=='key'?mi('mimp',ic.undo,'Look for new boards')+'<hr><p class="mp">To use another token, paste it here.</p>':keyHow()}${keyIn()}${MBA.getKey()?mi('mkeyoff',ic.x,'Forget the token'):''}<p class="mp"><small>Version of 26 Dec 2026${TCK?.log?`. Swipes: ${TCK.log}`:''}</small></p></div>`);
 A.mkeyoff=()=>{MBA.setKey('');mstate='';hide();mnote();toast('This device no longer talks to Monday')};
 A.mimp=()=>{hide();kerr='';if(!B.size){copying={n:0,of:0};draw(true)}else toast('Looking for new boards…');mimport(true)};
 A.mset=()=>{const b=B.get(T),x=D({b:T}),n=[...MF.values()].filter(q=>q.bid===T).length;show(null,`<h3>${e(b.name)}</h3><p class="mp">What you change here changes on Monday too, and the other way around.${mgood?` Last checked at ${e(mgood)}.`:''}</p>`+(n?mi('mretry',ic.undo,`Send ${n} that did not go`):'')+mi('mnow',ic.undo,'Check Monday now',x)+mi('mcmp',ic.find,'Compare with Monday',x))};
