@@ -308,6 +308,8 @@ body:has(.wl) :is(#hd,#nav){display:none!important}body:has(.wl){padding-left:0!
 header:not(.hb){background:linear-gradient(var(--top),var(--bg))}#wrap:has(.wl){isolation:isolate}
 #nav::before,#wrap:has(.wl)::before{content:"";position:absolute;top:0;left:0;right:0;height:120px;z-index:-1;pointer-events:none;background:linear-gradient(var(--top),transparent)}
 #wrap:has(.hm)::after{content:"";position:absolute;top:0;left:0;right:0;height:16px;z-index:2;pointer-events:none;background:linear-gradient(var(--top),transparent)}
+/* phone and iPad: no bar on the right while scrolling, the Mac keeps its thin one. "none" switches it off; in the iPhone's engine a later change of the page can switch it on again, so it is see-through as well */
+@media(pointer:coarse){main,#side{scrollbar-width:none;scrollbar-color:#0000 #0000}:is(main,#side)::-webkit-scrollbar{display:none}}
 </style></head><body><div id="ts" aria-hidden="true"></div>
 <nav id="nav" aria-label="Boards"></nav><header id="hd"></header>
 <div id="note" role="status"></div>
