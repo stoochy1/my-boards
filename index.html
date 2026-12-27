@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>My boards</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-h+lBTZX4nxSaolrf1/Jk9MCkTf7th+yqSw/cS0R3pro=' 'sha256-xsU4I0UspkZmPuZVb6Xtb9JN+v5fIy79y9MxJ9G6kns='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.monday.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-h+lBTZX4nxSaolrf1/Jk9MCkTf7th+yqSw/cS0R3pro=' 'sha256-EevZ2stEQoTOfxIWOvMQxKl8XCw5vcMf2pEVHT4md+4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.monday.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="fonts.css"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="My boards"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#e1e8fa"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#272d61"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#181b34);--card:light-dark(#fff,#262946);--soft:light-dark(#f6f7fb,#20233f);--hov:light-dark(#f0f3ff,#2f3355);--ink:light-dark(#323338,#e6e9ef);--dim:light-dark(#5f6275,#b0b5cc);--line:light-dark(#d0d4e4,#434766);--blue:light-dark(#0073ea,#3b96f5);--sel:light-dark(#cce5ff,#133774);--blank:light-dark(#c4c4c4,#5a5e7c);--sh:0 6px 24px light-dark(#292f4c40,#0009)}
@@ -326,6 +326,7 @@ header:not(.hb){background:linear-gradient(var(--top),var(--bg))}#wrap:has(.wl){
 /* phone and iPad: no bar on the right while scrolling, the Mac keeps its thin one. "none" switches it off; in the iPhone's engine a later change of the page can switch it on again, so it is see-through as well */
 @media(pointer:coarse){main,#side{scrollbar-width:none;scrollbar-color:#0000 #0000}:is(main,#side)::-webkit-scrollbar{display:none}}
 #clk{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;pointer-events:none}#clk>input{-webkit-appearance:none;appearance:none;position:absolute;top:0;left:-1500px;width:8000px;height:8px;margin:0;padding:0;border:0;opacity:0}#clk>input.r{left:-5000px}.cap{position:absolute;inset:0}.tap :is(.br>.go,.fn,.gn,tr[data-row]>.nm>div,tr[data-row] :is(.x,.mr,.cell),.gh>button){position:relative}.gh>.cap{z-index:-1}.tap :is(.gn,tr[data-row]>.nm>div){z-index:0}:is(.gn,.nm>div)>.cap{z-index:-1}.tap .nm>div>.cap{left:-8px}.tap section[data-g]>.gh>small{align-self:stretch;display:flex;align-items:center}
+#toast a{flex:none;display:flex;align-items:center;color:#9cc8ff;font-weight:600;white-space:nowrap;height:36px;padding:0 10px;border-radius:8px;text-decoration:none}#toast a,#pth{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}#pth{display:flex;align-items:center;justify-content:center;color:inherit;text-decoration:none}
 </style></head><body><div id="ts" aria-hidden="true"></div>
 <nav id="nav" aria-label="Boards"></nav><header id="hd"></header>
 <div id="note" role="status"></div>
@@ -738,7 +739,7 @@ const A={
   cell(d,el){popCell(el,d)},
   setst(d){hide(true);set(d,d.o)},setd(d){pop.querySelectorAll('input').forEach(x=>x.dataset.off=1);set(d,d.o);hide(true)},
   tog(d){const v=item(B.get(d.b),d.i).v[d.c]||[],on=!v.includes(d.o);set(d,on?[...v,d.o]:v.filter(x=>x!==d.o));popCell(null,d);
-    const n=opt(col(B.get(d.b),d.c),d.o)?.name;if(on&&TH&&!B.get(d.b).tpl&&!subOf(B.get(d.b),d.i)&&n&&n.trim().toLowerCase()===TH.label.trim().toLowerCase()){const mb=B.get(d.b).mon;if(mb?.on&&mb.th&&mb.tv)return toast('Monday will send this one to Things');const it=item(B.get(d.b),d.i);it.th?.s==='ok'?toast('Already sent to Things',again(d)):things(d.b,d.i)}},
+    const n=opt(col(B.get(d.b),d.c),d.o)?.name;if(on&&TH&&!B.get(d.b).tpl&&!subOf(B.get(d.b),d.i)&&n&&n.trim().toLowerCase()===TH.label.trim().toLowerCase()){const mb=B.get(d.b).mon;const it=item(B.get(d.b),d.i);it.th?.s==='ok'?toast('Already sent to Things',again(d)):things(d.b,d.i)}},
   tsend(d){$('toast').hidden=true;things(d.b,d.i)},
   mset(){const b=B.get(T),x=D({b:T}),n=[...MF.values()].filter(q=>q.bid===T).length;show(null,b.mon?.on?`<h3>Monday is on for ${e(b.name)}</h3><p class="mp">Changes go both ways. Monday is checked every few seconds while this board is open${mgood?`, last at ${e(mgood)}`:''}.</p><p class="mp">Everything is included: projects, tasks, subtasks, columns, updates, deletes, and the order of projects and tasks.</p>`+(n?mi('mretry',ic.undo,`Send ${n} that did not go`):'')+mi('mnow',ic.undo,'Check Monday now',x)+mi('mcmp',ic.find,'Compare with Monday',x)+mi('moff',ic.x,'Turn off',x):`<h3>Connect to Monday?</h3><p class="mp">Changes you make to ${e(b.name)} here will also be made on the real Monday board, where your team can see them. Changes made on Monday will show up here. Monday's own automations will run.</p><p class="mp">That includes deletes: delete something in one and it is deleted in the other. Monday keeps deleted items in its trash for 30 days.</p><button class="pri" data-a="mon" ${x}>Turn on</button> <button class="sec" data-a="monall">Turn on for every board</button>`)},
   async mon(d){hide();toast('Connecting to Monday…');try{const m=await msetup(d.b);edit(d.b,b=>{b.mon=m},0,1);mfor='';let l=[];try{l=await mcompare(d.b)}catch{}T=d.b;toast(l.length?`Monday is on. ${l.length} thing${l.length===1?' is':'s are'} already different`:'Monday is on, and both match',l.length?`<button data-a="mcmp" ${D({b:d.b})}>See</button>`:'')}catch(x){toast('Monday is still off: '+(x?.code==='none'?'Monday is not available here':ME[x?.code]||(x?.code==='gone'?'that board was not found':'Monday did not answer')))}},
@@ -1020,7 +1021,7 @@ addEventListener('offline',()=>{hold();offnote()});
 addEventListener('online',()=>{if(loc){hold();if(dbno)return recon('You are back online. Reconnect to save your changes.');return offnote()}if(dead)return nolink();mstate='';mnote();for(const id of[...dirty])pump(id);setTimeout(mflush,1500);tp=tl=-1e9});
 /* Things: one email per item, only when the person assigns it or presses Send */
 let TH=null,mcp=null,dbno=false;const going=new Set();
-const again=d=>`<button data-a="tsend" ${D({b:d.b,i:d.i})}>Send again</button>`;
+const again=d=>tha(d,'Send again');
 const TE={needs_reauth:'Gmail needs reconnecting in Claude settings, under Connectors',server_not_connected:'Gmail is not connected in Claude settings, under Connectors',not_in_manifest:'This app is not allowed to use Gmail',consent_required:'This app is not allowed to use Gmail',blocked_by_policy:'Sending from Gmail is turned off in your connector settings',approval_required:'Gmail needs your OK to send',selection_required:'Choose which Gmail to use, then try again',tool_error:'Gmail refused the email'};
 async function things(bid,iid){
   const k=bid+iid,b=B.get(bid),it=item(b,iid),d={b:bid,i:iid};if(!it||!TH||going.has(k))return;
@@ -1034,7 +1035,7 @@ async function things(bid,iid){
   catch(x){if(TE[x?.code]){s='no';m='Not sent to Things: '+TE[x.code]}else{s='maybe';m='Gmail did not answer. Check Things before sending again'}}
   going.delete(k);mark(s);draw();toast(m,s==='ok'?'':again(d))}
 function thRow(bid,it){if(!TH||B.get(bid)?.tpl)return'';const s=it.th?.s,go=going.has(bid+it.id),w=s?new Date(it.th.at).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';
-  return`<dt>Things</dt><dd><button class="cell" id="pth" data-a="tsend" ${D({b:bid,i:it.id})} ${go?'disabled':''}>${go?'Sending…':s==='ok'?`Sent ${w} · Send again`:s==='maybe'?'May have sent · Send again':s==='no'?'Not sent · Try again':'Send to Things'}</button></dd>`}
+  return`<dt>Things</dt><dd><a class="cell" id="pth" data-a="tsend" draggable="false" href="${e(thurl(bid,it.id))}" ${D({b:bid,i:it.id})}>${go?'Sending…':s==='ok'?`Sent ${w} · Send again`:s==='maybe'?'May have sent · Send again':s==='no'?'Not sent · Try again':'Send to Things'}</a></dd>`}
 /* field saving */
 function save(t){const d=t.dataset;if(d.off)return;
   if(d.f){let v=t.value;if(d.f==='name'){v=v.replace(/\n/g,' ').trim();if(!v){t.value=item(B.get(d.b),d.i)?.name||'';return}if(v!==item(B.get(d.b),d.i)?.name)edit(d.b,b=>{item(b,d.i).name=v},1)}
@@ -1317,7 +1318,7 @@ A.mpaste=async()=>{try{const t=(await navigator.clipboard.readText()).trim();$('
 document.addEventListener('submit',async ev=>{if(!('key'in ev.target.dataset))return;ev.preventDefault();ev.stopImmediatePropagation();const f=ev.target,k=$('mtk').value.trim().replace(/^Bearer\s+/i,'').replace(/\s+/g,''),m=$('mke'),b=f.querySelector('.pri');if(!k)return $('mtk').focus();m.textContent='Connecting…';b.disabled=true;
   try{const w=await MBA.api({query:'{me{id account{slug}}}'},k);MBA.setKey(k);MBA.ls('myboards-acc',w.me?.account?.slug||'');kerr='';mstate='';if(pop.contains(f))hide();document.activeElement?.blur?.();if(!B.size){copying={n:0,of:0};draw(true)}else{mnote();toast('Connected to Monday')}tp=-1e9;mimport()}
   catch(x){if(!x?.code)throw x;b.disabled=false;m.textContent=x.code==='offline'?'Could not reach Monday. Check your signal and try again.':x.code==='daily'?'Monday answers no more questions today. Try again tomorrow.':'Monday did not accept that token. Copy it again, all of it.'}},true);
-A.mkey=(d,el)=>show(pop.hidden?el||$('nt')||$('hd'):null,`<div class="kp"><h3>${MBA.getKey()&&mstate!=='key'?'Monday is connected':'Connect Monday'}</h3>${MBA.getKey()&&mstate!=='key'?mi('mimp',ic.undo,'Look for new boards')+'<hr><p class="mp">To use another token, paste it here.</p>':keyHow()}${keyIn()}${MBA.getKey()?mi('mkeyoff',ic.x,'Forget the token'):''}<p class="mp"><small>Version of ${new Date(1798376658e3).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small></p></div>`);
+A.mkey=(d,el)=>show(pop.hidden?el||$('nt')||$('hd'):null,`<div class="kp"><h3>${MBA.getKey()&&mstate!=='key'?'Monday is connected':'Connect Monday'}</h3>${MBA.getKey()&&mstate!=='key'?mi('mimp',ic.undo,'Look for new boards')+'<hr><p class="mp">To use another token, paste it here.</p>':keyHow()}${keyIn()}${MBA.getKey()?mi('mkeyoff',ic.x,'Forget the token'):''}<p class="mp"><small>Version of ${new Date(1798379206e3).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small></p></div>`);
 A.mkeyoff=()=>{MBA.setKey('');mstate='';hide();mnote();toast('This device no longer talks to Monday')};
 A.mimp=()=>{hide();kerr='';if(!B.size){copying={n:0,of:0};draw(true)}else toast('Looking for new boards…');mimport(true)};
 A.mset=()=>{const b=B.get(T),x=D({b:T}),n=[...MF.values()].filter(q=>q.bid===T).length;show(null,`<h3>${e(b.name)}</h3><p class="mp">What you change here changes on Monday too, and the other way around.${mgood?` Last checked at ${e(mgood)}.`:''}</p>`+(n?mi('mretry',ic.undo,`Send ${n} that did not go`):'')+mi('mnow',ic.undo,'Check Monday now',x)+mi('mcmp',ic.find,'Compare with Monday',x))};
@@ -1399,22 +1400,30 @@ async function mcreate(){const x=!making&&[...B].find(([,b])=>!b.arch&&!b.mon?.o
   catch(x){if(!x?.code)throw x;if(!/^(offline|daily|needs_reauth)$/.test(x.code)){hold1=performance.now()+6e5;toast(`${B.get(id)?.name||'The new board'} is not on Monday yet. It will be tried again`)}}
   finally{making=0}}
 
-/* ---- Things: Monday sends an item to Things from the boards that have that automation. On other boards one tap adds it to Things here, which works with no signal too ---- */
+/* ---- Things: one tap puts a task into Today, straight from here, with no signal too. Some boards on Monday also send an email to Things ---- */
 const msetup0=msetup;msetup=async function(bid,st){const m=await msetup0(bid,st),l=MBA.me(bid);if(l)m.me=l;if(!MBA.nob?.has(bid))m.tv=1;return m};
 const thl=q=>{const b=[...B.values()].find(b=>b.mon?.me);if(b&&TH?.label!==b.mon.me){TH={to:'',label:b.mon.me};if(!q)draw()}};
 /* also right after opening */
 const tog0=A.tog;A.tog=function(d,el){thl(1);return tog0.call(A,d,el)};
-/* tv = checked that the automation there can really send. Without that the answer is asked for on the spot, but never waited for long */
-things=async function(bid,iid){const m=B.get(bid)?.mon;if(m?.on&&!m.tv&&!moff())try{const a=await Promise.race([mcall('list_automations',{boardId:bid}),nap(2500)]);if(a&&!a.bad&&B.get(bid)?.mon){const th=thmail(a);edit(bid,b=>{b.mon={...b.mon,th,tv:1}},1,1);if(th)return toast('Monday will send this one to Things')}}catch(x){if(!x?.code)throw x}
-  toast('Add to Today in Things?',`<button data-a="tsend" ${D({b:bid,i:iid})}>Add</button>`);clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,20000)};
+/* the button is there on every board. It is a real link under the finger: an iPhone may ignore one that the page presses by itself */
+const thurl=(bid,iid)=>{const b=B.get(bid),i=b&&item(b,iid);if(!i)return'';const n=b.cols.find(c=>c.type==='text'&&/note/i.test(c.name)),w=MBA.ls('myboards-acc'),m=mid(i),q={title:i.name.replace(/\s+/g,' ').trim(),notes:[n&&i.v[n.id],w&&m&&b.mon?.on&&`https://${w}.monday.com/boards/${bid}/pulses/${m}`].filter(Boolean).join('\n'),when:'today',list:b.folder||'',reveal:'true'};
+  return'things:///add?'+Object.entries(q).filter(x=>x[1]).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&')};
+function tha(d,t){return`<a data-a="tsend" draggable="false" href="${e(thurl(d.b,d.i))}" ${D({b:d.b,i:d.i})}>${t}</a>`}
+things=async function(bid,iid){toast('Add to Today in Things?',tha({b:bid,i:iid},'Add'));clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,20000)};
+/* sent = this app made way for Things. Otherwise it says so */
+let thw=null;
+A.tsend=(d,el)=>{const u=thurl(d.b,d.i),a=el?.tagName==='A'?el:null;$('toast').hidden=true;if(!u){a?.removeAttribute('href');return}thw?.();
+  const mark=s=>{edit(d.b,b=>{const x=item(b,d.i);if(x)x.th={s,at:Date.now()}},1,1);draw()},tch=TCH.matches;let late=0;
+  const went=()=>{if(tch&&document.visibilityState!=='hidden')return;end();mark(late?'maybe':'ok')},end=()=>{thw=null;clearTimeout(t1);clearTimeout(t2);document.removeEventListener('visibilitychange',went);removeEventListener('blur',went)};
+  const t1=setTimeout(()=>{if(!tch){end();return mark('maybe')}late=1;mark('no');toast('Things did not open',tha(d,'Try again'));clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,20000)},tch?8000:4000),t2=setTimeout(end,60000);thw=end;
+  document.addEventListener('visibilitychange',went);if(!tch)addEventListener('blur',went);
+  if(a)a.href=u;else{const x=document.createElement('a');x.href=u;x.click()}};
 /* which boards Monday sends from is looked at once a day, for all of them in one question, and at once for a board that was never checked */
 const TK='myboards-things',thon=()=>[...B].filter(([id,b])=>/^\d+$/.test(id)&&b.mon?.on&&!b.arch);let tkn=0;
 const thneed=()=>Date.now()>tkn&&(l=>l.length&&(Date.now()-(LSJ(TK)||0)>864e5||l.some(([,b])=>!b.mon.tv)))(thon());
 async function thlook(){const l=thon().map(x=>x[0]);tkn=Date.now()+6e5;let a={};try{a=await mcall('list_automations',{boardIds:l})}catch(x){if(x?.code!=='tool_error'){tkn=Date.now()+15000;throw x}for(const id of l)a[id]=await mcall('list_automations',{boardId:id})}
   for(const id of l){const m=B.get(id)?.mon,w=a[id];if(!m?.on||!w||w.bad)continue;const th=thmail(w),me=MBA.me(id)||m.me;if(!m.tv||!!m.th!==th||me&&me!==m.me)edit(id,b=>{b.mon={...b.mon,th,tv:1,...(me?{me}:{})}},1,1)}
   LSJ(TK,Date.now())}
-A.tsend=d=>{$('toast').hidden=true;const b=B.get(d.b),i=item(b,d.i);if(!i)return;const n=b.cols.find(c=>c.type==='text'&&/note/i.test(c.name)),w=MBA.ls('myboards-acc'),m=mid(i),q={title:i.name.replace(/\s+/g,' ').trim(),notes:[n&&i.v[n.id],w&&m&&b.mon?.on&&`https://${w}.monday.com/boards/${d.b}/pulses/${m}`].filter(Boolean).join('\n'),when:'today',list:b.folder||''};
-  const a=document.createElement('a');a.href='things:///add?'+Object.entries(q).filter(x=>x[1]).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');a.click();edit(d.b,b=>{const x=item(b,d.i);if(x)x.th={s:'ok',at:Date.now()}},1,1);draw()};
 
 /* ---- favorites, order, folders, archive and templates: Monday has no place for these, so one small private board there keeps them the same on every device ---- */
 const Z0={d:'',p:'',o:0,f:0,h:0,a:0,t:0,x:0};
