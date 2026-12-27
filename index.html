@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>My boards</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tLR3BJSZC7IOyHLgCryHHo7Iao7BYXz+IOpTC6AyOIQ=' 'sha256-JrWJFVMvIkf3d64nIsqhPyg8tL0t8t/S0U06dtiJLAI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.monday.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tLR3BJSZC7IOyHLgCryHHo7Iao7BYXz+IOpTC6AyOIQ=' 'sha256-mtmq7gQnWaH7dtc4It97Rj10pTdStc44Bd/+najMkaU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.monday.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="fonts.css"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="My boards"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#e1e8fa"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#272d61"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#181b34);--card:light-dark(#fff,#262946);--soft:light-dark(#f6f7fb,#20233f);--hov:light-dark(#f0f3ff,#2f3355);--ink:light-dark(#323338,#e6e9ef);--dim:light-dark(#5f6275,#b0b5cc);--line:light-dark(#d0d4e4,#434766);--blue:light-dark(#0073ea,#3b96f5);--sel:light-dark(#cce5ff,#133774);--blank:light-dark(#c4c4c4,#5a5e7c);--sh:0 6px 24px light-dark(#292f4c40,#0009)}
@@ -300,6 +300,8 @@ html,body{overscroll-behavior-x:none}.nvm #nav{will-change:transform}body.nvw #w
 .si input:not([type=checkbox]){min-width:0;text-overflow:ellipsis}.si .lab.none>i{font-style:normal;color:var(--dim)}.si .lab.none[id]:hover::before{content:none}
 @media(max-width:600px){.si{gap:2px}.si .cell{width:auto;max-width:116px;padding:0 6px}section.g:not([data-g])>.gh{padding-left:14px}section.g:not([data-g]) th:first-child{text-align:left;padding-left:8px}}
 @media(max-width:860px){.kan{margin-inline:-16px;padding-inline:16px}}
+/* back a level with a finger: the page above goes with it, Home lies below it */
+#un{position:fixed;top:0;left:0;z-index:0;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);pointer-events:none}#us{position:fixed;inset:0;z-index:1;background:var(--bg);pointer-events:none}#us>b{position:absolute;inset:0;box-shadow:0 0 28px light-dark(#292f4c47,#000a)}body.bkg>#wrap{z-index:2}.bkd{position:absolute;inset:0;z-index:8;background:light-dark(#292f4c1f,#0000004d);pointer-events:none}#un .lit{position:relative}#un .lit>em{position:absolute;inset:0;border-radius:inherit;background:light-dark(#292f4c1a,#ffffff24)}
 html{background:var(--bg)}body{padding-top:env(safe-area-inset-top)}main{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}#side{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}#bar,#toast{bottom:max(24px,calc(12px + env(safe-area-inset-bottom,0px)))}@media(orientation:landscape) and (max-height:500px){body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}
 body:has(.wl) :is(#hd,#nav){display:none!important}body:has(.wl){padding-left:0!important}
 .wl{max-width:430px;margin:0 auto;padding:max(5vh,20px) 8px 40px;text-align:center;color:var(--ink)}.wl img{border-radius:17px;box-shadow:0 8px 24px light-dark(#292f4c33,#0008);margin-bottom:18px}.wl h2{font-size:22px;margin-bottom:8px;text-wrap:balance}.wl p{color:var(--dim);margin:8px 0 0}.wl ol,.kp ol{list-style:none;counter-reset:s;margin:18px 0;padding:0;text-align:left}.wl li,.kp li{counter-increment:s;position:relative;padding:9px 0 9px 42px;font-size:16px;line-height:1.4}.wl li::before,.kp li::before{content:counter(s);position:absolute;left:0;top:7px;width:27px;height:27px;border-radius:50%;background:var(--sel);color:light-dark(#0060b9,#cfe4ff);font-weight:600;font-size:14px;line-height:27px;text-align:center}.kp{max-width:320px}.kp li{font-size:15px;padding-block:6px}.kp li::before{top:4px}.kp ol{margin:6px 0 10px}
@@ -435,8 +437,8 @@ function undo(){const p=past.pop();if(!p)return toast('Nothing to undo');const m
 /* t: the small words in the header, m: what a tap (and a screen reader) tells, a: what a tap does instead, k: its color */
 let NT=null;const note=(t,m,k,a)=>{NT=t?{t,m,k,a}:null;const l=$('note');if(l.textContent!==(m||''))l.textContent=m||'';nts()};
 const ntn=()=>NT||(board()?.tpl?{t:'Template',m:'This is a template. New boards start as a copy of it.',u:`<button data-a="nbname" ${D({b:S.b})}>Use it</button>`}:null);
-function nts(){const h=$('hd'),N=ntn();let b=$('nt');if(!N){b?.remove();return h.style.removeProperty('--nt')}
-  if(!b){const p=h.querySelector('.pill');b=document.createElement('button');b.id='nt';b.dataset.a='net';(p||h).insertBefore(b,p?$('nvs').nextSibling:h.querySelector('#q,.tl2,#nw'))}
+function nts(h=$('hd'),N=ntn()){let b=h.querySelector('#nt');if(!N){b?.remove();return h.style.removeProperty('--nt')}
+  if(!b){const p=h.querySelector('.pill');b=document.createElement('button');b.id='nt';b.dataset.a='net';(p||h).insertBefore(b,p?p.querySelector('#nvs').nextSibling:h.querySelector('#q,.tl2,#nw'))}
   b.className=N.k||'';b.textContent=N.t;b.title=N.m;h.style.setProperty('--nt',b.offsetWidth+'px')}
 let tt;function toast(t,u){$('toast').innerHTML=`<span>${e(t)}</span>`+(u===1?'<button data-a="undo">Undo</button>':u||'');$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,7000)}
 const sorted=()=>[...B].sort((a,b)=>(a[1].order??0)-(b[1].order??0)||String(a[1].name).localeCompare(b[1].name));
@@ -574,10 +576,11 @@ ${(it.ups||[]).slice().reverse().map(u=>`<div class="up"><small><span>${e(new Da
 
 /* the search has closed: the room it took goes softly, the buttons to its right and left stay where they are seen */
 const hclose=d=>{if(d<4)return;const s=document.createElement('i');s.style.marginRight='-2px';$('hs').before(s);s.animate([{width:d+'px'},{width:'0px'}],{...SOFT,duration:400}).onfinish=()=>s.remove()};
+const nvb=()=>`<button class="ic" id="nvs" data-a="navt" aria-label="Show sidebar" title="Show sidebar">${NI}</button>`,hpill=q=>`<div class="pill">${nvb()}${q?hqi()+`<button class="ic" id="hx" data-a="hsx" aria-label="Close search" title="Close search">${ic.x}</button>`:`<button class="ic" id="hs" data-a="hsrch" aria-label="Find a board or item" title="Find a board or item">${ic.find}</button>`}<button class="ic" id="mk" data-a="switch" aria-haspopup="true" aria-label="Menu" title="Menu">${ic.dots}</button></div>`;
 function head(){const b=board(),w=S.b==='work',hm=S.b==='home',f=S.flt[S.b]||{},fn=Object.values(f).some(x=>x===true||x?.length);
-  nav();const nb=`<button class="ic" id="nvs" data-a="navt" aria-label="Show sidebar" title="Show sidebar">${NI}</button>`,hb=hm;$('hd').className=hb?'hb':'';
+  nav();const nb=nvb(),hb=hm;$('hd').className=hb?'hb':'';
   if(hb&&$('hq')&&$('hq')===document.activeElement&&(S.hs||S.hq))return;
-  const w0=hb&&$('hx')?.parentNode.offsetWidth;if(hb)return void($('hd').innerHTML=`<div class="pill">${nb}${S.hs||S.hq?hqi()+`<button class="ic" id="hx" data-a="hsx" aria-label="Close search" title="Close search">${ic.x}</button>`:`<button class="ic" id="hs" data-a="hsrch" aria-label="Find a board or item" title="Find a board or item">${ic.find}</button>`}<button class="ic" id="mk" data-a="switch" aria-haspopup="true" aria-label="Menu" title="Menu">${ic.dots}</button></div>`,nts(),w0&&$('hs')&&!CALM.matches&&hclose(w0-$('hs').parentNode.offsetWidth));
+  const w0=hb&&$('hx')?.parentNode.offsetWidth;if(hb)return void($('hd').innerHTML=hpill(S.hs||S.hq),nts(),w0&&$('hs')&&!CALM.matches&&hclose(w0-$('hs').parentNode.offsetWidth));
   $('hd').innerHTML=nb+(hm?'':`<button class="ic" id="hh" data-a="go" data-b="home" aria-label="Home" title="Home">${ic.home}</button>`)+`<button id="sw" data-a="switch" aria-haspopup="true"><span>${e(hm?'Home':w?'My work':b?.name||'My boards')}</span>${ic.down}</button>${b&&!PH.matches?`<div class="tabs">${[['table','Table'],['kanban','Kanban'],['calendar','Calendar']].map(([k,n])=>`<button class="tab" id="tb-${k}" data-a="tab" data-t="${k}" aria-pressed="${S.tab===k}">${n}</button>`).join('')}</div>`:''}<span class="sp"></span><span class="sp b" style="${b?'':'display:none'}"></span>${PH.matches&&b&&!(S.find||S.q)?'':'<span class="brk"></span>'}${b||w?(S.find||S.q?`<input id="q" type="search" placeholder="Search" aria-label="Search" value="${e(S.q)}">`:PH.matches&&b?'':`<button class="ic tl2" id="fi" data-a="find" aria-label="Search" title="Search">${ic.find}</button>`):''}${b?`${PH.matches&&!fn?'':`<button class="ic tl2 ${fn?'on':''}" id="fb" data-a="filter" aria-label="Filter" title="Filter">${ic.flt}</button>`}<button class="ic tl2" id="bm" data-a="bmenu" aria-label="Board menu" title="Board menu">${ic.dots}</button>${S.tab==='table'?'':'<button class="pri" id="nw" data-a="newitem">New item</button>'}`:''}`;nts()}
 
 let want=false,down=false;
@@ -657,16 +660,16 @@ const newIt=(g,name,v={})=>({id:uid(),g,name,v,subs:[],ups:[]});
 const dupIt=(i,g)=>({...structuredClone(i),th:null,m:null,id:uid(),g:g||i.g,subs:(i.subs||[]).map(s=>({...s,m:null,id:uid()})),ups:[]});
 const groupsMenu=(a,x)=>`<h3>Move to group</h3>`+board4(x).groups.map(g=>mi(a,`<span class="dot" style="--k:${hex(g.color)}"></span>`,g.name,D({...x,g:g.id}))).join('');
 const board4=x=>B.get(x.b||S.b);
-const go=id=>{S.b=id;S.sel.clear();S.q='';S.find=false;S.mo=null;S.open=null;app.scrollTop=app.scrollLeft=0;draw(true)};
+let HY=0;const go=id=>{if(S.b==='home'&&id!=='home')HY=app.querySelector('.fv')?app.scrollTop:0;S.b=id;S.sel.clear();S.q='';S.find=false;S.mo=null;S.open=null;app.scrollTop=app.scrollLeft=0;draw(true)};
 const A={
   net(){const N=ntn();N?.a?A[N.a]():N&&toast(N.m,N.u||(N.k==='bad'?'<button data-a="retry">Try again</button>':''))},retry(){$('toast').hidden=true;failed=false;note('');[...dirty].forEach(x=>pump(x))},reconnect(){hold();away=true;location.reload()},undo,hide(){hide(true)},
   switch(d,el){const F=allF();
     show(el,'<div class="ls">'+mi('go',ic.home,'Home','data-b="home"',S.b==='home'?'on':'')+mi('go',ic.work,'My work','data-b="work"',S.b==='work'?'on':'')+F.map(([k,l])=>fhd(k,k||'Other')+l.map(([id,b])=>mi('go',bico(b,'sm'),b.name,D({b:id}),S.b===id?'on':'')).join('')).join('')+'</div><div class="ft">'+mi('newboard',ic.plus,'New board')+mi('hpick',ic.home,'Choose boards on Home')+(nar()?mi('arcs',ic.box,`Archived (${nar()})`):'')+mi('mkey',ic.move,'Monday')+(inst?mi('install',ic.out,'Install as app'):'')+'</div>')},
   async install(){hide();try{const r=await inst.request();if(r==='installed'){inst=null;toast('Installing. Look for My boards in your apps')}else if(r!=='cancelled')toast('The app could not be installed here')}catch{toast('The app could not be installed here')}},
-  go(d){hide();nvc();S.hq='';S.hs=false;go(d.b)},
+  go(d,el){bk?.fin();const h=S.b==='home',id=d.b;if(id!=='home')LIT=[id,el?.closest('.fc')?'.fc':'.br'];if(!TCH.matches||h===(id==='home')||!h&&!bkup())return went(d);if(!h){hide();return bkrun('page',1)}const u=[hpill(S.hs||S.hq),home(),app.scrollTop];went(d);bkrun('page',0,u)},
   hsrch(){hide();S.hs=true;draw(true);const q=$('hq');q.focus();if(!CALM.matches)q.animate([{width:'0px',opacity:0},{width:q.offsetWidth+'px',opacity:1}],{...SOFT,duration:400})},
   hsx(){const had=S.hq;S.hs=false;S.hq='';draw(true);if(had&&!CALM.matches)app.firstElementChild?.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out',fill:'backwards'});$('hs')?.focus({preventScroll:true})},
-  hit(d){S.hs=false;S.hq='';go(d.b);S.open={b:d.b,i:d.i};draw(true)},
+  hit(d){bk?.fin();const u=TCH.matches&&S.b==='home'&&[hpill(S.hs||S.hq),home(),app.scrollTop];LIT=null;S.hs=false;S.hq='';go(d.b);S.open={b:d.b,i:d.i};draw(true);if(u)bkrun('page',0,u)},
   fav(d){hide();const b=B.get(d.b);if(!b.fav&&favs().length>=4)return toast('You can keep 4 favorites. Remove one first');if(b.nohome)settle();const F=fids();many([[d.b,x=>{if(b.fav)delete x.fav;else{x.fav=Date.now();delete x.nohome}}]],()=>bfav(b.fav?F.filter(i=>i!==d.b):fnext([d.b],F,fulll())));draw(true);if(b.fav)toast(`Removed ${b.name} from favorites`,1)},
   navt(){hide();const o=!(nm&&nm.to!=null?nm.to:nopen());ngo(o);$(o?'nvh':'nvs')?.focus({preventScroll:true})},
   nfold(d){NV.shut[d.f]?delete NV.shut[d.f]:NV.shut[d.f]=1;nsave();draw(true)},
@@ -693,8 +696,8 @@ const A={
   tplrep(d){hide();tplput(TV,d.b)},
   async csv(){const b=B.get(T),q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v)&&isNaN(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};const t=[['Group','Item',...b.cols.map(c=>c.name),'Subitems'],...b.groups.flatMap(g=>b.items.filter(i=>i.g===g.id).map(i=>[g.name,i.name,...b.cols.map(c=>c.type==='date'?i.v[c.id]:txt(c,i.v[c.id])),(i.subs||[]).map(s=>s.name).join('; ')]))].map(r=>r.map(q).join(',')).join('\r\n');hide();try{await dl.save({filename:b.name.replace(/[^\w -]+/g,'')+'.csv',data:'\ufeff'+t})}catch{toast('The file was not saved')}},
   newitem(){const b=board(),g=b.groups[0];if(!g)return A.newgroup();const it=newIt(g.id,'New item');delete S.shut[g.id];S.q='';edit(S.b,b=>{b.items.splice(Math.max(0,b.items.findIndex(x=>x.g===g.id)),0,it)});if(S.tab==='table'&&$('n-'+it.id)){app.scrollTop=0;$('n-'+it.id).focus();$('n-'+it.id).select()}else A.open({b:S.b,i:it.id})},
-  open(d){hide();S.open={b:d.b,i:d.i};draw(true);side.scrollTop=0;$('pcl')?.focus()},
-  close(){const i=S.open?.i;S.open=null;draw(true);($('op-'+i)||$('kd-'+i)||$('w-'+i))?.focus({preventScroll:true})},
+  open(d){bk?.fin();const n=!S.open;hide();S.open={b:d.b,i:d.i};draw(true);side.scrollTop=0;$('pcl')?.focus();if(n&&TCH.matches&&!side.hidden)bkrun('item',0)},
+  close(){bk?.fin();if(!S.open)return;TCH.matches&&!side.hidden?bkrun('item',1):shutit()},
   shut(d){S.shut[d.g]?delete S.shut[d.g]:S.shut[d.g]=1;draw(true)},
   namein(d){const n=$(d.n);if(!n||n===document.activeElement)return;n.focus({preventScroll:true});try{n.setSelectionRange(9999,9999)}catch{}},
   exp(d){S.exp[d.i]?delete S.exp[d.i]:S.exp[d.i]=1;draw(true)},
@@ -1061,7 +1064,7 @@ const TCK=MBA.tap?(()=>{
   const safe=f=>(...a)=>{if(dead)return;try{return f(...a)}catch(x){dead=true;try{if(t)back(t);drop()}catch{}t=null;box.remove();setTimeout(()=>{throw x})}};
   const hark=(n,f,o)=>addEventListener(n,safe(f),{capture:true,passive:true,...o});
   const BIG='main,section,table,thead,tbody,tr,.tw,.fg,.hs,.hl,.fv,.fo',CTL='button,input,select,textarea,label,a,iframe,img,video,audio',NO=BIG+','+CTL,MOVES='tr[data-row]>:is(.nm,.ck),[data-dr],.fo>h3,section[data-g]>.gh';
-  hark('pointerdown',e=>{if(!e.isPrimary)return;if(t)back(t);t=null;if(on)drop();if(e.pointerType!=='touch')return;
+  hark('pointerdown',e=>{if(!e.isPrimary)return;if(t)back(t);t=null;if(on)drop();if(e.pointerType!=='touch'||bkat(e.clientX))return;
     const T=e.target;if(T.nodeType!==1||!app.contains(T)||!T.closest(MOVES)||!T.matches('.cap')&&(T.closest(CTL)||T.matches(BIG)||T.querySelector(NO))||document.activeElement?.matches('input,textarea,[contenteditable]'))return;
     t={T,at:now(),home:T.parentNode,next:T.nextSibling};awake();S.append(T)},{capture:false});
   hark('touchstart',e=>{if(!t||t.id!==undefined)return;t.id=e.changedTouches[0].identifier;back(t)});
@@ -1183,6 +1186,33 @@ hear('touchmove',ev=>{if(!hd||hd.end)return;const p=ev.touches[0];hd.x=p.clientX
 hear('touchend',ev=>{if(hd?.g)ev.preventDefault();hend(true)},{passive:false});
 hear('touchcancel',()=>hend());
 app.addEventListener('contextmenu',ev=>{if(hd)ev.preventDefault()});
+/* levels: Home, a board or My work, an item. On a touch screen the next level slides in over the one before, and a finger from the left edge takes you back: what is on top goes with it, what is below is there from the start.
+   bk: t what goes, W how far it can go, x how far it is, l what moves along and how (n: 0 all here, 1 gone), p the last places of the finger, u the picture of Home. LIT: the board that was tapped */
+let bk=null,LIT=null;const TCH=matchMedia('(pointer:coarse)'),EDGE=30,WR=$('wrap'),bkup=()=>S.open&&!side.hidden?'item':S.b==='work'||S.b!=='home'&&board()?'page':'',bkat=x=>x<=EDGE&&!!bkup();
+const went=d=>{hide();nvc();S.hq='';S.hs=false;go(d.b)},shutit=()=>{const i=S.open?.i;S.open=null;draw(true);($('op-'+i)||$('kd-'+i)||$('w-'+i))?.focus({preventScroll:true})};
+const bkput=k=>k.l.forEach(([x,f])=>Object.assign(x.style,f(k.x/k.W)));
+const bkon=k=>{hend();k.on=true;const mv=x=>[x,n=>({transform:`translateX(${n*k.W}px)`})],fade=(t,c)=>{const i=document.createElement(t);i.className=c;k.l.push([i,n=>({opacity:1-n})]);return i};k.rm=[];
+  if(k.t==='item'){k.W=side.offsetWidth;k.l=[mv(side)];if(k.W>=app.offsetWidth-1){const i=fade('i','bkd');k.rm.push(i);side.before(i)}}
+  else{const B=document.body,u=document.createElement('div'),s=document.createElement('div'),[a,b,y]=k.u||[hpill(),home(),HY];k.W=innerWidth;u.id='un';s.id='us';u.inert=true;u.setAttribute('aria-hidden','true');u.style.cssText=`width:${B.offsetWidth}px;height:${B.offsetHeight}px;padding:${getComputedStyle(B).padding}`;u.innerHTML=`<header class="hb">${a}</header><div id="wrap"><main>${b}</main></div>`;
+    k.l=[mv($('hd')),mv(WR),mv(s),[u,n=>({transform:`translateX(${(n-1)*Math.round(.3*k.W)}px)`})]];const r=LIT&&[...u.querySelectorAll(LIT[1])].find(x=>x.dataset.dr===LIT[0]);if(r){r.classList.add('lit');r.append(fade('em',''))}
+    u.append(fade('i','bkd'));s.append(fade('b',''));B.append(u,s);B.classList.add('bkg');k.rm.push(u,s);nts(u.firstChild,NT);const m=u.querySelector('main');m.scrollTop=y;k.y=m.scrollTop;m.style.setProperty('--f',Math.min(1,k.y/28).toFixed(2))}
+  for(const[x]of k.l)x.style.willChange='transform,opacity'};
+/* the rest of the way on its own: to n, and at 1 the level below is the real one */
+const bkto=(k,n,q)=>{k.end=true;const l=k.l.map(([x,f])=>x.animate([f(k.x/k.W),f(n)],{...q,fill:'both'}));
+  k.fin=()=>{if(bk!==k)return;clearTimeout(k.tm);bk=null;if(n){const f=document.activeElement;if(f&&f!==document.body)f.blur();if(k.t==='item')shutit();else{went({b:'home'});app.scrollTop=k.y;app.style.setProperty('--f',Math.min(1,k.y/28).toFixed(2))}}
+    l.forEach(x=>x.cancel());for(const[x]of k.l)x.style.transform=x.style.opacity=x.style.willChange='';if(k.sc)k.sc.style.overflow='';k.rm.forEach(x=>x.remove());document.body.classList.remove('bkg')};l[0].onfinish=k.fin;k.tm=setTimeout(k.fin,q.duration+250)};
+const bkrun=(t,n,u)=>{const k=bk={t,u,x:0,p:[],fin(){bkend(false);k.fin()}};bkon(k);k.x=n?0:k.W;bkput(k);bkto(k,n,{duration:CALM.matches?1:283,easing:'cubic-bezier(.29,.4,.1,1)'})};
+/* let go: on with the speed the finger had, over to the level below or back to where it was */
+const bkend=(ok,at)=>{const k=bk;if(!k||k.end)return;if(!k.on)return void(bk=null);const z=k.p.at(-1),a=k.p.find(p=>z[0]-p[0]<=90),v=at-z[0]>90||z[0]===a[0]?0:(z[1]-a[1])/(z[0]-a[0]),on=ok&&(v>.28||k.x>k.W*.4&&v>-.15),far=on?k.W-k.x:k.x,w=Math.max(0,on?v:-v),d=CALM.matches||far<1?1:Math.min(360,Math.max(180,2.2*far/Math.max(w,.9)));
+  bkto(k,on?1:0,{duration:d,easing:`cubic-bezier(.3,${Math.min(1,Math.max(.2,.3*w*d/Math.max(far,1))).toFixed(3)},.2,1)`})};
+for(const x of[$('hd'),WR]){
+  x.addEventListener('touchstart',ev=>{if(bk){if(!bk.end)return bkend(false);bk.fin()}const p=ev.touches[0];if(ev.touches.length>1||pgh||hd?.g||!bkat(p.clientX))return;bk={t:bkup(),x0:p.clientX,y0:p.clientY,x:0,p:[],fin(){bk===this&&(this.on?(bkend(false),this.fin()):bk=null)}}},{passive:true});
+  /* the very first move decides, later the iPhone no longer lets itself be stopped from scrolling */
+  x.addEventListener('touchmove',ev=>{const k=bk;if(!k||k.end)return;if(hd?.g)return void(k.on||(bk=null));const p=ev.touches[0],dx=p.clientX-k.x0,dy=Math.abs(p.clientY-k.y0);
+    if(!k.on){if(dx<=0||dx<=dy*1.2){if(Math.hypot(dx,dy)>10)bk=null;return}if(ev.cancelable)ev.preventDefault();else k.late=true;if(dx<6)return void k.p.push([ev.timeStamp,0]);bkon(k);k.x0=p.clientX;if(k.late){k.sc=k.t==='item'?side:app;k.sc.style.overflow='hidden'}}
+    if(ev.cancelable)ev.preventDefault();down=true;k.x=Math.max(0,Math.min(k.W,p.clientX-k.x0));k.p.push([ev.timeStamp,k.x]);if(k.p.length>16)k.p.shift();bkput(k)},{passive:false});
+  x.addEventListener('touchend',ev=>{if(bk?.on&&!bk.end&&ev.cancelable)ev.preventDefault();bkend(true,ev.timeStamp)},{passive:false});
+  x.addEventListener('touchcancel',ev=>bkend(false,ev.timeStamp))}
 app.addEventListener('pointerdown',ev=>{const w=ev.target.closest('.go')?.closest('[data-dr]')||fold(ev.target),r=w||ev.target.closest('.ck')?.closest('tr[data-row]');if(ev.pointerType!=='mouse'||ev.button||!r||hd)return;if(!w)ev.preventDefault();hnew(r,ev.clientX,ev.clientY).m=1},{passive:MBA.tap});
 document.addEventListener('pointermove',ev=>{if(!hd?.m||hd.end)return;hd.x=ev.clientX;hd.y=ev.clientY;if(hd.g)hfol(hd);else if(Math.hypot(ev.clientX-hd.x0,hd.y-hd.y0)>5){hlift();if(hd?.g)hfol(hd)}});
 document.addEventListener('pointerup',()=>{if(!hd?.m)return;if(hd.g){const no=e=>{e.preventDefault();e.stopPropagation()};addEventListener('click',no,{capture:true,once:true});setTimeout(()=>removeEventListener('click',no,true),50)}hend(true)});
@@ -1229,7 +1259,7 @@ A.mpaste=async()=>{try{const t=(await navigator.clipboard.readText()).trim();$('
 document.addEventListener('submit',async ev=>{if(!('key'in ev.target.dataset))return;ev.preventDefault();ev.stopImmediatePropagation();const f=ev.target,k=$('mtk').value.trim().replace(/^Bearer\s+/i,'').replace(/\s+/g,''),m=$('mke'),b=f.querySelector('.pri');if(!k)return $('mtk').focus();m.textContent='Connecting…';b.disabled=true;
   try{const w=await MBA.api({query:'{me{id account{slug}}}'},k);MBA.setKey(k);MBA.ls('myboards-acc',w.me?.account?.slug||'');kerr='';mstate='';if(pop.contains(f))hide();document.activeElement?.blur?.();if(!B.size){copying={n:0,of:0};draw(true)}else{mnote();toast('Connected to Monday')}tp=-1e9;mimport()}
   catch(x){if(!x?.code)throw x;b.disabled=false;m.textContent=x.code==='offline'?'Could not reach Monday. Check your signal and try again.':x.code==='daily'?'Monday answers no more questions today. Try again tomorrow.':'Monday did not accept that token. Copy it again, all of it.'}},true);
-A.mkey=(d,el)=>show(pop.hidden?el||$('nt')||$('hd'):null,`<div class="kp"><h3>${MBA.getKey()&&mstate!=='key'?'Monday is connected':'Connect Monday'}</h3>${MBA.getKey()&&mstate!=='key'?mi('mimp',ic.undo,'Look for new boards')+'<hr><p class="mp">To use another token, paste it here.</p>':keyHow()}${keyIn()}${MBA.getKey()?mi('mkeyoff',ic.x,'Forget the token'):''}<p class="mp"><small>Version of ${new Date(1798328324e3).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small></p></div>`);
+A.mkey=(d,el)=>show(pop.hidden?el||$('nt')||$('hd'):null,`<div class="kp"><h3>${MBA.getKey()&&mstate!=='key'?'Monday is connected':'Connect Monday'}</h3>${MBA.getKey()&&mstate!=='key'?mi('mimp',ic.undo,'Look for new boards')+'<hr><p class="mp">To use another token, paste it here.</p>':keyHow()}${keyIn()}${MBA.getKey()?mi('mkeyoff',ic.x,'Forget the token'):''}<p class="mp"><small>Version of ${new Date(1798349332e3).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small></p></div>`);
 A.mkeyoff=()=>{MBA.setKey('');mstate='';hide();mnote();toast('This device no longer talks to Monday')};
 A.mimp=()=>{hide();kerr='';if(!B.size){copying={n:0,of:0};draw(true)}else toast('Looking for new boards…');mimport(true)};
 A.mset=()=>{const b=B.get(T),x=D({b:T}),n=[...MF.values()].filter(q=>q.bid===T).length;show(null,`<h3>${e(b.name)}</h3><p class="mp">What you change here changes on Monday too, and the other way around.${mgood?` Last checked at ${e(mgood)}.`:''}</p>`+(n?mi('mretry',ic.undo,`Send ${n} that did not go`):'')+mi('mnow',ic.undo,'Check Monday now',x)+mi('mcmp',ic.find,'Compare with Monday',x))};
