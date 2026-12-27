@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>My boards</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uJ47GMhGnb7NsHR+e+hU33q5aW/Yn0pLpjgH2P2IAzQ=' 'sha256-HIkNzK74ds82muwJGFnzivP4S+0EVB5km3pil3NeRAw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.monday.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-h+lBTZX4nxSaolrf1/Jk9MCkTf7th+yqSw/cS0R3pro=' 'sha256-xsU4I0UspkZmPuZVb6Xtb9JN+v5fIy79y9MxJ9G6kns='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.monday.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="fonts.css"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="My boards"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#e1e8fa"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#272d61"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#181b34);--card:light-dark(#fff,#262946);--soft:light-dark(#f6f7fb,#20233f);--hov:light-dark(#f0f3ff,#2f3355);--ink:light-dark(#323338,#e6e9ef);--dim:light-dark(#5f6275,#b0b5cc);--line:light-dark(#d0d4e4,#434766);--blue:light-dark(#0073ea,#3b96f5);--sel:light-dark(#cce5ff,#133774);--blank:light-dark(#c4c4c4,#5a5e7c);--sh:0 6px 24px light-dark(#292f4c40,#0009)}
@@ -373,7 +373,7 @@ async function api(body,test,again=0){const key=test||getKey();
   if(er)throw{code:'tool_error',message:er.message||'',data:j?.data};
   if(!r.ok||!j?.data)throw{code:'offline'};return modern?older(j.data):j.data}
 /* which boards have the Things automation on Monday, and whose name sets it off */
-const who={},AI='board_automations(board_ids:$b,limit:100){items{id active workflow_variables workflow_blocks}}',js=v=>{if(typeof v==='string')try{return JSON.parse(v)}catch{}return v},autos=async b=>{let l=[];try{l=(await MBA.api({query:`query($b:[ID!]){${AI}}`,variables:{b:[b]}})).board_automations?.items||[]}catch(x){if(x?.code!=='tool_error')throw x}return awk(b,l)},
+const who={},nob=new Set(),AI='board_automations(board_ids:$b,limit:100){items{id active workflow_variables workflow_blocks}}',js=v=>{if(typeof v==='string')try{return JSON.parse(v)}catch{}return v},autos=async b=>{let l=[],bad=false;try{l=(await MBA.api({query:`query($b:[ID!]){${AI}}`,variables:{b:[b]}})).board_automations?.items||[]}catch(x){if(x?.code!=='tool_error')throw x;bad=true}nob[bad?'add':'delete'](b);return{...awk(b,l),bad}},
   /* every board in one question */
   automs=async l=>{const d=await MBA.api({query:`query(${l.map((b,n)=>`$b${n}:[ID!]`).join(',')}){${l.map((b,n)=>`a${n}:${AI.replace('$b','$b'+n)}`).join(' ')}}`,variables:Object.fromEntries(l.map((b,n)=>['b'+n,[b]]))});return Object.fromEntries(l.map((b,n)=>[b,awk(b,d['a'+n]?.items||[])]))},
   awk=(b,l)=>({workflows:l.map(w=>{const v=js(w.workflow_variables),go=o=>{if(!o||typeof o!=='object')return;const c=o.config;if(typeof c?.value==='number'&&c.title&&!/@/.test(c.title)&&w.active!==false&&/things\.email/i.test(JSON.stringify(v)))who[b]??=String(c.title);for(const k in o)go(o[k])};go(v);const k=js(w.workflow_blocks);return{is_active:w.active!==false,v,workflow_blocks:Array.isArray(k)?k:[]}})});
@@ -385,7 +385,7 @@ const downloads={save:async({filename,data})=>{const b=new Blob([data],{type:'te
   if(navigator.maxTouchPoints&&navigator.canShare?.({files:[f]}))return navigator.share({files:[f]}).catch(x=>{if(x?.name!=='AbortError')throw x});
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}};
 window.claude={use:async n=>n==='db'?db:n==='mcp'?mcp:n==='downloads'?downloads:null};
-window.MBA={api,getKey,setKey:k=>{ls(KEY,k);ls(REST,'');blocked=0},rest:()=>Date.now()<+ls(REST),lead:()=>lead,ls,me:b=>who[b],
+window.MBA={api,getKey,setKey:k=>{ls(KEY,k);ls(REST,'');blocked=0},rest:()=>Date.now()<+ls(REST),lead:()=>lead,ls,me:b=>who[b],nob,
   /* the iPhone's little click, see clicks.js */
   tap:'switch'in HTMLInputElement.prototype&&/iPhone/.test(navigator.userAgent)};
 if(MBA.tap)document.documentElement.classList.add('tap');ls('myboards-tap','');ls('myboards-taps','');
@@ -738,7 +738,7 @@ const A={
   cell(d,el){popCell(el,d)},
   setst(d){hide(true);set(d,d.o)},setd(d){pop.querySelectorAll('input').forEach(x=>x.dataset.off=1);set(d,d.o);hide(true)},
   tog(d){const v=item(B.get(d.b),d.i).v[d.c]||[],on=!v.includes(d.o);set(d,on?[...v,d.o]:v.filter(x=>x!==d.o));popCell(null,d);
-    const n=opt(col(B.get(d.b),d.c),d.o)?.name;if(on&&TH&&!B.get(d.b).tpl&&!subOf(B.get(d.b),d.i)&&n&&n.trim().toLowerCase()===TH.label.trim().toLowerCase()){const mb=B.get(d.b).mon;if(mb?.on&&mb.th)return toast('Monday will send this one to Things');const it=item(B.get(d.b),d.i);it.th?.s==='ok'?toast('Already sent to Things',again(d)):things(d.b,d.i)}},
+    const n=opt(col(B.get(d.b),d.c),d.o)?.name;if(on&&TH&&!B.get(d.b).tpl&&!subOf(B.get(d.b),d.i)&&n&&n.trim().toLowerCase()===TH.label.trim().toLowerCase()){const mb=B.get(d.b).mon;if(mb?.on&&mb.th&&mb.tv)return toast('Monday will send this one to Things');const it=item(B.get(d.b),d.i);it.th?.s==='ok'?toast('Already sent to Things',again(d)):things(d.b,d.i)}},
   tsend(d){$('toast').hidden=true;things(d.b,d.i)},
   mset(){const b=B.get(T),x=D({b:T}),n=[...MF.values()].filter(q=>q.bid===T).length;show(null,b.mon?.on?`<h3>Monday is on for ${e(b.name)}</h3><p class="mp">Changes go both ways. Monday is checked every few seconds while this board is open${mgood?`, last at ${e(mgood)}`:''}.</p><p class="mp">Everything is included: projects, tasks, subtasks, columns, updates, deletes, and the order of projects and tasks.</p>`+(n?mi('mretry',ic.undo,`Send ${n} that did not go`):'')+mi('mnow',ic.undo,'Check Monday now',x)+mi('mcmp',ic.find,'Compare with Monday',x)+mi('moff',ic.x,'Turn off',x):`<h3>Connect to Monday?</h3><p class="mp">Changes you make to ${e(b.name)} here will also be made on the real Monday board, where your team can see them. Changes made on Monday will show up here. Monday's own automations will run.</p><p class="mp">That includes deletes: delete something in one and it is deleted in the other. Monday keeps deleted items in its trash for 30 days.</p><button class="pri" data-a="mon" ${x}>Turn on</button> <button class="sec" data-a="monall">Turn on for every board</button>`)},
   async mon(d){hide();toast('Connecting to Monday…');try{const m=await msetup(d.b);edit(d.b,b=>{b.mon=m},0,1);mfor='';let l=[];try{l=await mcompare(d.b)}catch{}T=d.b;toast(l.length?`Monday is on. ${l.length} thing${l.length===1?' is':'s are'} already different`:'Monday is on, and both match',l.length?`<button data-a="mcmp" ${D({b:d.b})}>See</button>`:'')}catch(x){toast('Monday is still off: '+(x?.code==='none'?'Monday is not available here':ME[x?.code]||(x?.code==='gone'?'that board was not found':'Monday did not answer')))}},
@@ -1317,7 +1317,7 @@ A.mpaste=async()=>{try{const t=(await navigator.clipboard.readText()).trim();$('
 document.addEventListener('submit',async ev=>{if(!('key'in ev.target.dataset))return;ev.preventDefault();ev.stopImmediatePropagation();const f=ev.target,k=$('mtk').value.trim().replace(/^Bearer\s+/i,'').replace(/\s+/g,''),m=$('mke'),b=f.querySelector('.pri');if(!k)return $('mtk').focus();m.textContent='Connecting…';b.disabled=true;
   try{const w=await MBA.api({query:'{me{id account{slug}}}'},k);MBA.setKey(k);MBA.ls('myboards-acc',w.me?.account?.slug||'');kerr='';mstate='';if(pop.contains(f))hide();document.activeElement?.blur?.();if(!B.size){copying={n:0,of:0};draw(true)}else{mnote();toast('Connected to Monday')}tp=-1e9;mimport()}
   catch(x){if(!x?.code)throw x;b.disabled=false;m.textContent=x.code==='offline'?'Could not reach Monday. Check your signal and try again.':x.code==='daily'?'Monday answers no more questions today. Try again tomorrow.':'Monday did not accept that token. Copy it again, all of it.'}},true);
-A.mkey=(d,el)=>show(pop.hidden?el||$('nt')||$('hd'):null,`<div class="kp"><h3>${MBA.getKey()&&mstate!=='key'?'Monday is connected':'Connect Monday'}</h3>${MBA.getKey()&&mstate!=='key'?mi('mimp',ic.undo,'Look for new boards')+'<hr><p class="mp">To use another token, paste it here.</p>':keyHow()}${keyIn()}${MBA.getKey()?mi('mkeyoff',ic.x,'Forget the token'):''}<p class="mp"><small>Version of ${new Date(1798370728e3).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small></p></div>`);
+A.mkey=(d,el)=>show(pop.hidden?el||$('nt')||$('hd'):null,`<div class="kp"><h3>${MBA.getKey()&&mstate!=='key'?'Monday is connected':'Connect Monday'}</h3>${MBA.getKey()&&mstate!=='key'?mi('mimp',ic.undo,'Look for new boards')+'<hr><p class="mp">To use another token, paste it here.</p>':keyHow()}${keyIn()}${MBA.getKey()?mi('mkeyoff',ic.x,'Forget the token'):''}<p class="mp"><small>Version of ${new Date(1798376658e3).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small></p></div>`);
 A.mkeyoff=()=>{MBA.setKey('');mstate='';hide();mnote();toast('This device no longer talks to Monday')};
 A.mimp=()=>{hide();kerr='';if(!B.size){copying={n:0,of:0};draw(true)}else toast('Looking for new boards…');mimport(true)};
 A.mset=()=>{const b=B.get(T),x=D({b:T}),n=[...MF.values()].filter(q=>q.bid===T).length;show(null,`<h3>${e(b.name)}</h3><p class="mp">What you change here changes on Monday too, and the other way around.${mgood?` Last checked at ${e(mgood)}.`:''}</p>`+(n?mi('mretry',ic.undo,`Send ${n} that did not go`):'')+mi('mnow',ic.undo,'Check Monday now',x)+mi('mcmp',ic.find,'Compare with Monday',x))};
@@ -1400,13 +1400,19 @@ async function mcreate(){const x=!making&&[...B].find(([,b])=>!b.arch&&!b.mon?.o
   finally{making=0}}
 
 /* ---- Things: Monday sends an item to Things from the boards that have that automation. On other boards one tap adds it to Things here, which works with no signal too ---- */
-const msetup0=msetup;msetup=async function(bid,st){const m=await msetup0(bid,st),l=MBA.me(bid);if(l)m.me=l;return m};
-const thl=()=>{const b=[...B.values()].find(b=>b.mon?.me);if(b&&TH?.label!==b.mon.me){TH={to:'',label:b.mon.me};draw()}};
-things=async function(bid,iid){const b=B.get(bid);if(b?.mon?.on&&!moff())try{const a=await mcall('list_automations',{boardId:bid});if(thmail(a)){edit(bid,b=>{b.mon={...b.mon,th:true}},1,1);return toast('Monday will send this one to Things')}}catch(x){if(!x?.code)throw x}
+const msetup0=msetup;msetup=async function(bid,st){const m=await msetup0(bid,st),l=MBA.me(bid);if(l)m.me=l;if(!MBA.nob?.has(bid))m.tv=1;return m};
+const thl=q=>{const b=[...B.values()].find(b=>b.mon?.me);if(b&&TH?.label!==b.mon.me){TH={to:'',label:b.mon.me};if(!q)draw()}};
+/* also right after opening */
+const tog0=A.tog;A.tog=function(d,el){thl(1);return tog0.call(A,d,el)};
+/* tv = checked that the automation there can really send. Without that the answer is asked for on the spot, but never waited for long */
+things=async function(bid,iid){const m=B.get(bid)?.mon;if(m?.on&&!m.tv&&!moff())try{const a=await Promise.race([mcall('list_automations',{boardId:bid}),nap(2500)]);if(a&&!a.bad&&B.get(bid)?.mon){const th=thmail(a);edit(bid,b=>{b.mon={...b.mon,th,tv:1}},1,1);if(th)return toast('Monday will send this one to Things')}}catch(x){if(!x?.code)throw x}
   toast('Add to Today in Things?',`<button data-a="tsend" ${D({b:bid,i:iid})}>Add</button>`);clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,20000)};
-/* which boards Monday sends from is looked at once a day, for all of them in one question */
-const TK='myboards-things';async function thlook(){const l=[...B].filter(([id,b])=>/^\d+$/.test(id)&&b.mon?.on&&!b.arch).map(x=>x[0]);if(!l.length)return;LSJ(TK,Date.now());let a;try{a=await mcall('list_automations',{boardIds:l})}catch(x){if(x?.code!=='tool_error'){LSJ(TK,0);throw x}a={};for(const id of l)a[id]=await mcall('list_automations',{boardId:id})}
-  for(const id of l){const m=B.get(id)?.mon,th=thmail(a[id]),me=MBA.me(id)||m?.me;if(m?.on&&(!!m.th!==th||me&&me!==m.me))edit(id,b=>{b.mon={...b.mon,th,...(me?{me}:{})}},1,1)}}
+/* which boards Monday sends from is looked at once a day, for all of them in one question, and at once for a board that was never checked */
+const TK='myboards-things',thon=()=>[...B].filter(([id,b])=>/^\d+$/.test(id)&&b.mon?.on&&!b.arch);let tkn=0;
+const thneed=()=>Date.now()>tkn&&(l=>l.length&&(Date.now()-(LSJ(TK)||0)>864e5||l.some(([,b])=>!b.mon.tv)))(thon());
+async function thlook(){const l=thon().map(x=>x[0]);tkn=Date.now()+6e5;let a={};try{a=await mcall('list_automations',{boardIds:l})}catch(x){if(x?.code!=='tool_error'){tkn=Date.now()+15000;throw x}for(const id of l)a[id]=await mcall('list_automations',{boardId:id})}
+  for(const id of l){const m=B.get(id)?.mon,w=a[id];if(!m?.on||!w||w.bad)continue;const th=thmail(w),me=MBA.me(id)||m.me;if(!m.tv||!!m.th!==th||me&&me!==m.me)edit(id,b=>{b.mon={...b.mon,th,tv:1,...(me?{me}:{})}},1,1)}
+  LSJ(TK,Date.now())}
 A.tsend=d=>{$('toast').hidden=true;const b=B.get(d.b),i=item(b,d.i);if(!i)return;const n=b.cols.find(c=>c.type==='text'&&/note/i.test(c.name)),w=MBA.ls('myboards-acc'),m=mid(i),q={title:i.name.replace(/\s+/g,' ').trim(),notes:[n&&i.v[n.id],w&&m&&b.mon?.on&&`https://${w}.monday.com/boards/${d.b}/pulses/${m}`].filter(Boolean).join('\n'),when:'today',list:b.folder||''};
   const a=document.createElement('a');a.href='things:///add?'+Object.entries(q).filter(x=>x[1]).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');a.click();edit(d.b,b=>{const x=item(b,d.i);if(x)x.th={s:'ok',at:Date.now()}},1,1);draw()};
 
@@ -1451,10 +1457,11 @@ async function peek(){const on=[...B].filter(([,b])=>b.mon?.on),ids=on.flatMap((
   for(const[id,b]of on.sort((x,y)=>(y[0]===S.b)-(x[0]===S.b))){const u=at[id],v=at[b.mon.sub?.b],s=u+'|'+(v||''),old=MA.has(id)&&performance.now()-MA.get(id)>(S.b===id?3e5:36e5);if(!u){tl=Math.min(tl,performance.now()-24e4);continue}if(SEEN[id]===s&&!old)continue;const o=await mpull(id);if(!o)return;keep(id,s,u,...(v?[v]:[]));if(S.b===id)mtell(o)}}
 async function beat(){if(tk||document.visibilityState==='hidden'||!mcp||!ready||loc||moff())return;tk=1;const t=performance.now();
   try{if(mfst||t-mrs>30000)mresume();if(MQ.size||mrun)return;
+    if(!copying&&!mbusy()&&thneed()){await thlook();return}
     if(!copying&&(t-tl>3e5||!B.size&&t-tl>15000)&&!typing()&&!down&&pop.hidden){tl=t;await mimport();return}
     if(copying)return;await mbdel();if(t>hold1&&!mbusy())mcreate();if(MQ.size||mrun)return;
     if(sdiff()){if(!td)td=t;else if(t-td>2500&&!down&&!hd){const g=ssig();if(g!==sls||t>ts){td=0;sls=g;await ssync();/* the same difference is still there: do not keep asking */sbk=sdiff()&&ssig()===g?Math.min(sbk+1,6):0;ts=performance.now()+(sbk?3e4*2**sbk:0)}}}else{td=0;sbk=0}
-    if(t-tp>=pace()&&!mbusy()){tp=t;await peek();if(!mbusy()&&Date.now()-(LSJ(TK)||0)>864e5)await thlook()}}
+    if(t-tp>=pace()&&!mbusy()){tp=t;await peek()}}
   catch(x){if(!x?.code)throw x;tp=performance.now()}
   finally{tk=0}}
 setInterval(()=>{if(ready)thl();kagain();beat()},1500);
