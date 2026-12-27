@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>My boards</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-h+lBTZX4nxSaolrf1/Jk9MCkTf7th+yqSw/cS0R3pro=' 'sha256-EevZ2stEQoTOfxIWOvMQxKl8XCw5vcMf2pEVHT4md+4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.monday.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-h+lBTZX4nxSaolrf1/Jk9MCkTf7th+yqSw/cS0R3pro=' 'sha256-NKHuVWuxx6KQ27ZncoLbKsMUAe6hkv6bi0A3gwZZRl4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.monday.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="fonts.css"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="My boards"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#e1e8fa"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#272d61"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#181b34);--card:light-dark(#fff,#262946);--soft:light-dark(#f6f7fb,#20233f);--hov:light-dark(#f0f3ff,#2f3355);--ink:light-dark(#323338,#e6e9ef);--dim:light-dark(#5f6275,#b0b5cc);--line:light-dark(#d0d4e4,#434766);--blue:light-dark(#0073ea,#3b96f5);--sel:light-dark(#cce5ff,#133774);--blank:light-dark(#c4c4c4,#5a5e7c);--sh:0 6px 24px light-dark(#292f4c40,#0009)}
@@ -327,6 +327,7 @@ header:not(.hb){background:linear-gradient(var(--top),var(--bg))}#wrap:has(.wl){
 @media(pointer:coarse){main,#side{scrollbar-width:none;scrollbar-color:#0000 #0000}:is(main,#side)::-webkit-scrollbar{display:none}}
 #clk{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;pointer-events:none}#clk>input{-webkit-appearance:none;appearance:none;position:absolute;top:0;left:-1500px;width:8000px;height:8px;margin:0;padding:0;border:0;opacity:0}#clk>input.r{left:-5000px}.cap{position:absolute;inset:0}.tap :is(.br>.go,.fn,.gn,tr[data-row]>.nm>div,tr[data-row] :is(.x,.mr,.cell),.gh>button){position:relative}.gh>.cap{z-index:-1}.tap :is(.gn,tr[data-row]>.nm>div){z-index:0}:is(.gn,.nm>div)>.cap{z-index:-1}.tap .nm>div>.cap{left:-8px}.tap section[data-g]>.gh>small{align-self:stretch;display:flex;align-items:center}
 #toast a{flex:none;display:flex;align-items:center;color:#9cc8ff;font-weight:600;white-space:nowrap;height:36px;padding:0 10px;border-radius:8px;text-decoration:none}#toast a,#pth{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}#pth{display:flex;align-items:center;justify-content:center;color:inherit;text-decoration:none}
+:is(#pop,.pg) a.mi{color:inherit;text-decoration:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;cursor:pointer}
 </style></head><body><div id="ts" aria-hidden="true"></div>
 <nav id="nav" aria-label="Boards"></nav><header id="hd"></header>
 <div id="note" role="status"></div>
@@ -681,7 +682,7 @@ const dkey=n=>{const a=document.activeElement,c=pop.querySelector('.dps'),x=c?.c
 pop.addEventListener('keydown',ev=>{if(!pop.querySelector('.dp')||ev.metaKey||ev.ctrlKey||ev.altKey)return;const n={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[ev.key],m={PageUp:-1,PageDown:1}[ev.key];if(!n&&!m)return;ev.preventDefault();ev.stopPropagation();n?dkey(n):dgo((performance.now()-DP.tt<700?DP.to:DP.k)+m,1)});
 function popCell(el,d){const b=B.get(d.b),it=item(b,d.i),c=col(b,d.c);if(!c)return;const x=D({b:d.b,i:d.i,c:d.c}),v=it.v[c.id];
   if(c.type==='status')show(el,labs(c.opts,'setst',x)+'<hr>'+mi('labels',ic.pen,'Edit labels',D({b:d.b,c:d.c})));
-  if(c.type==='tags')show(el,c.opts.map(o=>mi('tog',(v||[]).includes(o.id)?ic.chk:'<svg></svg>',o.name,x+` data-o="${e(o.id)}"`,(v||[]).includes(o.id)?'on':'')).join('')+'<hr>'+mi('labels',ic.pen,'Edit options',D({b:d.b,c:d.c})));
+  if(c.type==='tags')show(el,c.opts.map(o=>thmi(mi('tog',(v||[]).includes(o.id)?ic.chk:'<svg></svg>',o.name,x+` data-o="${e(o.id)}"`,(v||[]).includes(o.id)?'on':''),d.b,it,o,(v||[]).includes(o.id))).join('')+'<hr>'+mi('labels',ic.pen,'Edit options',D({b:d.b,c:d.c})));
   if(c.type==='time')show(el,`<input type="time" id="pv" autofocus data-pv ${x} aria-label="${e(c.name)}" value="${e(v)}">`+mi('setd',ic.x,'Clear',x+' data-o=""'));
   if(c.type==='date'||c.type==='timeline')dpick(el,{b:d.b,i:d.i,c:d.c},c.type==='timeline',c.name);
   if(c.type==='text'){const l=String(v||'').match(/https?:\/\/[^\s"<>]+/g)||[];show(el,`<textarea class="ta" id="pv" autofocus data-pv ${x} aria-label="${e(c.name)}">${e(v)}</textarea><div class="links">${l.filter(u=>u.startsWith('https://')).map(u=>`<a href="${e(u)}" target="_blank" rel="noopener">${e(u)}</a>`).join('')}</div>`);const t=$('pv');t.setSelectionRange(t.value.length,t.value.length)}}
@@ -1075,7 +1076,7 @@ document.addEventListener('keydown',ev=>{const t=ev.target,d=t.dataset||{};
     if('pv'in d&&t.tagName==='INPUT')return hide(true);
     if('pv'in d&&(ev.metaKey||ev.ctrlKey))return hide(true);
     if(t.id==='pup'&&(ev.metaKey||ev.ctrlKey))return $('ppo').click()}
-  if(!pop.hidden&&(ev.key==='ArrowDown'||ev.key==='ArrowUp')&&(t.tagName==='BUTTON'||t===pop)){ev.preventDefault();const l=[...pop.querySelectorAll('button')];l[(l.indexOf(t)+(ev.key==='ArrowDown'?1:-1)+l.length)%l.length].focus()}});
+  if(!pop.hidden&&(ev.key==='ArrowDown'||ev.key==='ArrowUp')&&(t.tagName==='BUTTON'||t.matches('a.mi')||t===pop)){ev.preventDefault();const l=[...pop.querySelectorAll('button,a.mi')];l[(l.indexOf(t)+(ev.key==='ArrowDown'?1:-1)+l.length)%l.length].focus()}});
 document.addEventListener('focusout',ev=>{if(ev.target.id==='hq'&&!drawing)setTimeout(()=>{if(S.hs&&!S.hq&&document.activeElement?.id!=='hq'){S.hs=false;draw()}},250)},true);
 document.addEventListener('focusout',ev=>{const t=ev.target;if(!drawing&&t.dataset?.add&&t.value.trim()&&t.dataset.add==='item'){const v=t.value.trim(),g=t.dataset.g;t.value='';edit(S.b,b=>{b.items.push(newIt(g,v))},1);want=true}},true);
 /* drag */
@@ -1318,7 +1319,7 @@ A.mpaste=async()=>{try{const t=(await navigator.clipboard.readText()).trim();$('
 document.addEventListener('submit',async ev=>{if(!('key'in ev.target.dataset))return;ev.preventDefault();ev.stopImmediatePropagation();const f=ev.target,k=$('mtk').value.trim().replace(/^Bearer\s+/i,'').replace(/\s+/g,''),m=$('mke'),b=f.querySelector('.pri');if(!k)return $('mtk').focus();m.textContent='Connecting…';b.disabled=true;
   try{const w=await MBA.api({query:'{me{id account{slug}}}'},k);MBA.setKey(k);MBA.ls('myboards-acc',w.me?.account?.slug||'');kerr='';mstate='';if(pop.contains(f))hide();document.activeElement?.blur?.();if(!B.size){copying={n:0,of:0};draw(true)}else{mnote();toast('Connected to Monday')}tp=-1e9;mimport()}
   catch(x){if(!x?.code)throw x;b.disabled=false;m.textContent=x.code==='offline'?'Could not reach Monday. Check your signal and try again.':x.code==='daily'?'Monday answers no more questions today. Try again tomorrow.':'Monday did not accept that token. Copy it again, all of it.'}},true);
-A.mkey=(d,el)=>show(pop.hidden?el||$('nt')||$('hd'):null,`<div class="kp"><h3>${MBA.getKey()&&mstate!=='key'?'Monday is connected':'Connect Monday'}</h3>${MBA.getKey()&&mstate!=='key'?mi('mimp',ic.undo,'Look for new boards')+'<hr><p class="mp">To use another token, paste it here.</p>':keyHow()}${keyIn()}${MBA.getKey()?mi('mkeyoff',ic.x,'Forget the token'):''}<p class="mp"><small>Version of ${new Date(1798379206e3).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small></p></div>`);
+A.mkey=(d,el)=>show(pop.hidden?el||$('nt')||$('hd'):null,`<div class="kp"><h3>${MBA.getKey()&&mstate!=='key'?'Monday is connected':'Connect Monday'}</h3>${MBA.getKey()&&mstate!=='key'?mi('mimp',ic.undo,'Look for new boards')+mi('thst',straight()?ic.chk:'<svg></svg>','Open Things straight away','',straight()?'on':'')+'<hr><p class="mp">To use another token, paste it here.</p>':keyHow()}${keyIn()}${MBA.getKey()?mi('mkeyoff',ic.x,'Forget the token'):''}<p class="mp"><small>Version of ${new Date(1798391102e3).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small></p></div>`);
 A.mkeyoff=()=>{MBA.setKey('');mstate='';hide();mnote();toast('This device no longer talks to Monday')};
 A.mimp=()=>{hide();kerr='';if(!B.size){copying={n:0,of:0};draw(true)}else toast('Looking for new boards…');mimport(true)};
 A.mset=()=>{const b=B.get(T),x=D({b:T}),n=[...MF.values()].filter(q=>q.bid===T).length;show(null,`<h3>${e(b.name)}</h3><p class="mp">What you change here changes on Monday too, and the other way around.${mgood?` Last checked at ${e(mgood)}.`:''}</p>`+(n?mi('mretry',ic.undo,`Send ${n} that did not go`):'')+mi('mnow',ic.undo,'Check Monday now',x)+mi('mcmp',ic.find,'Compare with Monday',x))};
@@ -1404,20 +1405,25 @@ async function mcreate(){const x=!making&&[...B].find(([,b])=>!b.arch&&!b.mon?.o
 const msetup0=msetup;msetup=async function(bid,st){const m=await msetup0(bid,st),l=MBA.me(bid);if(l)m.me=l;if(!MBA.nob?.has(bid))m.tv=1;return m};
 const thl=q=>{const b=[...B.values()].find(b=>b.mon?.me);if(b&&TH?.label!==b.mon.me){TH={to:'',label:b.mon.me};if(!q)draw()}};
 /* also right after opening */
-const tog0=A.tog;A.tog=function(d,el){thl(1);return tog0.call(A,d,el)};
+/* straight = picking your own name is the tap that opens Things: the name in the menu is then the link itself */
+const TS='myboards-straight',straight=()=>MBA.ls(TS)!=='0';let thel=null;
+const tog0=A.tog;A.tog=function(d,el){thl(1);thel=el?.tagName==='A'&&el.hasAttribute('href')?el:null;try{return tog0.call(A,d,el)}finally{if(thel){thel.removeAttribute('href');thel=null}}};
+function thmi(h,bid,it,o,on){const b=B.get(bid);if(on||!straight()||b.tpl||subOf(b,it.id))return h;thl(1);if(!TH||it.th?.s==='ok'||o.name.trim().toLowerCase()!==TH.label.trim().toLowerCase())return h;return h.replace(/^<button/,()=>`<a draggable="false" href="${e(thurl(bid,it.id))}"`).replace(/<\/button>$/,'</a>')}
+A.thst=()=>{MBA.ls(TS,straight()?'0':'1');A.mkey({},null)};
 /* the button is there on every board. It is a real link under the finger: an iPhone may ignore one that the page presses by itself */
 const thurl=(bid,iid)=>{const b=B.get(bid),i=b&&item(b,iid);if(!i)return'';const n=b.cols.find(c=>c.type==='text'&&/note/i.test(c.name)),w=MBA.ls('myboards-acc'),m=mid(i),q={title:i.name.replace(/\s+/g,' ').trim(),notes:[n&&i.v[n.id],w&&m&&b.mon?.on&&`https://${w}.monday.com/boards/${bid}/pulses/${m}`].filter(Boolean).join('\n'),when:'today',list:b.folder||'',reveal:'true'};
   return'things:///add?'+Object.entries(q).filter(x=>x[1]).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&')};
 function tha(d,t){return`<a data-a="tsend" draggable="false" href="${e(thurl(d.b,d.i))}" ${D({b:d.b,i:d.i})}>${t}</a>`}
-things=async function(bid,iid){toast('Add to Today in Things?',tha({b:bid,i:iid},'Add'));clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,20000)};
+things=async function(bid,iid){if(thel){const a=thel;thel=null;return thgo({b:bid,i:iid},a,1)}toast('Add to Today in Things?',tha({b:bid,i:iid},'Add'));clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,20000)};
 /* sent = this app made way for Things. Otherwise it says so */
 let thw=null;
-A.tsend=(d,el)=>{const u=thurl(d.b,d.i),a=el?.tagName==='A'?el:null;$('toast').hidden=true;if(!u){a?.removeAttribute('href');return}thw?.();
+A.tsend=(d,el)=>thgo(d,el);
+function thgo(d,el,st){const u=thurl(d.b,d.i),a=el?.tagName==='A'?el:null;$('toast').hidden=true;if(!u){a?.removeAttribute('href');return}thw?.();
   const mark=s=>{edit(d.b,b=>{const x=item(b,d.i);if(x)x.th={s,at:Date.now()}},1,1);draw()},tch=TCH.matches;let late=0;
-  const went=()=>{if(tch&&document.visibilityState!=='hidden')return;end();mark(late?'maybe':'ok')},end=()=>{thw=null;clearTimeout(t1);clearTimeout(t2);document.removeEventListener('visibilitychange',went);removeEventListener('blur',went)};
+  const went=()=>{if(tch&&document.visibilityState!=='hidden')return;end();if(st)hide();mark(late?'maybe':'ok')},end=()=>{thw=null;clearTimeout(t1);clearTimeout(t2);document.removeEventListener('visibilitychange',went);removeEventListener('blur',went)};
   const t1=setTimeout(()=>{if(!tch){end();return mark('maybe')}late=1;mark('no');toast('Things did not open',tha(d,'Try again'));clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,20000)},tch?8000:4000),t2=setTimeout(end,60000);thw=end;
   document.addEventListener('visibilitychange',went);if(!tch)addEventListener('blur',went);
-  if(a)a.href=u;else{const x=document.createElement('a');x.href=u;x.click()}};
+  if(a)a.href=u;else{const x=document.createElement('a');x.href=u;x.click()}}
 /* which boards Monday sends from is looked at once a day, for all of them in one question, and at once for a board that was never checked */
 const TK='myboards-things',thon=()=>[...B].filter(([id,b])=>/^\d+$/.test(id)&&b.mon?.on&&!b.arch);let tkn=0;
 const thneed=()=>Date.now()>tkn&&(l=>l.length&&(Date.now()-(LSJ(TK)||0)>864e5||l.some(([,b])=>!b.mon.tv)))(thon());
