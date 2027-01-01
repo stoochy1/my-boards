@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>My boards</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YHt9a2256VVFMT80MxmIOS8vtWZP/kYT4uAjvsKfkRM=' 'sha256-h+lBTZX4nxSaolrf1/Jk9MCkTf7th+yqSw/cS0R3pro=' 'sha256-+REBvRi/jtPiPC9XrsfCTtgwyniORiSthz3PlYIF/tY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.monday.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YHt9a2256VVFMT80MxmIOS8vtWZP/kYT4uAjvsKfkRM=' 'sha256-/MGt8EsPjR5TpAZuHVQT5k6kNd0edyyAnAb28DhPVFs=' 'sha256-Ip1ieeblMn+iecGbhtJRqsTioV14kW/aWaXh2nuopgs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.monday.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="fonts.css"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="My boards"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#e1e8fa"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#272d61"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#181b34);--card:light-dark(#fff,#262946);--soft:light-dark(#f6f7fb,#20233f);--hov:light-dark(#f0f3ff,#2f3355);--ink:light-dark(#323338,#e6e9ef);--dim:light-dark(#5f6275,#b0b5cc);--line:light-dark(#d0d4e4,#434766);--blue:light-dark(#3f7cc8,#86aee8);--sel:light-dark(#cce5ff,#133774);--blank:light-dark(#c4c4c4,#5a5e7c);--sh:0 6px 24px light-dark(#292f4c40,#0009)}
@@ -117,7 +117,7 @@ dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 10px;margin:0 
 .fv{color:#fff;border-radius:20px;padding:18px 20px 20px;margin-bottom:28px}.fv h2,.hs h2{font-size:18px;margin-bottom:12px}.fv p{margin:0;font-size:15px}
 .ht{width:44px;height:44px;display:grid;place-items:center;flex:none;color:var(--dim)}.ht svg{width:21px;height:21px}.ht.on{color:#ff5a7a}.ht.on svg{fill:currentColor}
 #hq{width:100%;height:46px;border:1px solid var(--line);border-radius:10px;background:var(--soft);padding:0 14px;font-size:16px;margin-bottom:20px}
-.hm{max-width:1000px;margin:0 auto}.hs{margin-bottom:26px}.hs h3{font:500 14px Figtree,sans-serif;color:var(--dim);margin:14px 0 4px}
+.hm{max-width:1000px;margin:0 auto}.hs{margin-bottom:26px}:is(.hs,.pr) h3{font:500 14px Figtree,sans-serif;color:var(--dim);margin:14px 0 4px}
 .hl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
 .br{display:flex;align-items:center;border-bottom:1px solid var(--line)}.br>.go{flex:1;display:flex;align-items:center;gap:12px;min-height:58px;padding:6px 4px}.br>.go:hover b{color:var(--blue)}.br b{font-weight:500;font-size:16px;display:block;overflow-wrap:anywhere}.br small{color:var(--dim);font-size:13px;display:block}
 .bi{width:38px;height:38px;border-radius:9px;background:var(--soft);border:1px solid var(--line);display:grid;align-content:center;gap:4px;padding:0 7px;flex:none}.bi s{height:5px;border-radius:2px;background:var(--k)}
@@ -406,6 +406,17 @@ button.zc::before{content:"";position:absolute;inset:-13px -9px -13px -20px}butt
 .zl .zg.nt>input{flex:0 1 auto;width:auto;min-width:0}.zl .zg.nt>.zga{display:grid;opacity:1;flex:1 0 44px;justify-content:end;padding-right:12px}@media(pointer:coarse){.zl .zg.nt>button:not(.zga){order:2}.zl .zg.nt:not(:focus-within)>button:not(.zga){display:none}}.zmf{border-radius:0}
 /* two fingers do nothing but scroll; said once more for everything that scrolls by itself, there it starts anew */html,body,main,#side,#nav .nl,.tw,.kan,.dps,:is(#pop,.pg),:is(#pop,.pg) .ls{touch-action:pan-x pan-y}@media(pointer:coarse){.zl .zno,.num,input.sn{font-size:16px!important}}.zt .znt+i svg{left:32px}.zl .zt.z2{padding-right:44px}
 .zx.zq{top:0;left:-16px;right:-12px;overflow:hidden;border-radius:0 0 26px 26px}.zq>i{background:light-dark(#ffffffb8,#ffffff0f);box-shadow:inset 0 0 0 1px light-dark(#292f4c29,#ffffff17),inset 0 1px 0 light-dark(#fff,#ffffff1c)}.zq>b{border-color:light-dark(#292f4c29,#ffffff17)}.zx .zgo{font-style:normal}
+:is(#hq,#q)::placeholder{color:var(--dim);opacity:1}@media(pointer:coarse) and (max-width:600px){section.g>.gh .gn{margin-left:-12px}}
+@property --f{syntax:"<number>";inherits:false;initial-value:0}
+#side{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}#gh>.gb,#gm>div{background:light-dark(#f4f5fff0,#2a2f55f0);-webkit-backdrop-filter:none;backdrop-filter:none}
+#bar:not([hidden],.zq)~#toast{margin-bottom:62px}#toast{background:light-dark(#30344fe0,#30344fb8)}
+.tl,.num,.gh input{text-overflow:ellipsis}.tl{white-space:nowrap}.gh input{color:light-dark(color-mix(in srgb,var(--c) 55%,#000),color-mix(in srgb,var(--c) 70%,#fff))}
+@media(pointer:coarse){header.hb{left:env(safe-area-inset-left);right:env(safe-area-inset-right)}}
+@media(prefers-reduced-transparency:reduce){:is(#pop,.pg),#bar,#bar.zq,#toast,.pill{background:var(--card)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}#toast{color:var(--ink)}}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px;margin:2px 2px 6px;border-radius:12px;background:light-dark(#0000000f,#ffffff14)}.sg button{min-height:38px;border-radius:9px;text-align:center;font-size:14px}.sg .on{background:light-dark(#fff,#ffffff26)}
+@media(pointer:coarse){:is(#pop,.pg) .mi{min-height:46px}}
+.lk .pr .br.btl.tdb{height:auto!important;display:block}.tdb>.go{position:absolute!important;inset:0;height:100%!important;display:flex!important;flex-direction:row!important;align-items:flex-start!important;justify-content:space-between!important;padding:15px 20px!important}.tdb>.go b{font-size:16.5px}.tdb>.go small{font-size:13px;line-height:20px;color:var(--ink);opacity:.7;transition:opacity .16s}.tdb:is(:hover,:focus-within)>.go small{opacity:0}
+.tds{position:relative;pointer-events:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;padding:44px 20px 11px}.td1{display:flex;align-items:center;gap:12px;min-width:0;height:38px;font-size:15px;color:var(--ink)}.td1>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.td1>.zc{margin:0;width:19px;height:19px;border-radius:6px;pointer-events:auto}.td1>.zc:not(.on){border-color:light-dark(#00000073,#ffffff99)}.td1>.zc::before{inset:-10px -10px}.td1>.zc.on::after{left:3px;top:3px}.td1.dn>span{opacity:.5}@container(max-width:640px){.tds{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #zplx{position:absolute;z-index:7;right:34px;bottom:max(38px,calc(26px + env(safe-area-inset-bottom,0px)));width:36px;height:36px;border-radius:50%;display:grid;place-items:center;pointer-events:none;opacity:0;scale:.5;transition:opacity .2s,scale .3s cubic-bezier(.22,1,.36,1);background:light-dark(#ffffffd9,#ffffff1f);box-shadow:inset 0 0 0 1px light-dark(#292f4c24,#ffffff24);color:light-dark(#5d6484,#d5daf2)}#zplx.on{opacity:1;scale:1}#zplx svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 #zplus::before{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(150deg,light-dark(#f08a94,#d9707b),light-dark(#df6a77,#b9525f));opacity:0;transition:opacity .2s}#zplus>svg{position:relative;transition:rotate .3s cubic-bezier(.22,1,.36,1)}#zplus.no::before{opacity:1}#zplus.no>svg{rotate:45deg}
 .zbx{transition:background-color .2s,box-shadow .2s}.zbx.hot{background:light-dark(#fff,#ffffff24)}#zplus,#zplus *{touch-action:none!important}#zplus.pull.no{scale:1.55!important;transition:scale .36s cubic-bezier(.3,2.1,.5,1)!important}#zplus.pull{scale:1.32!important;transition:scale .28s cubic-bezier(.22,1,.36,1);z-index:20;opacity:.94}.zga svg{width:20px;height:20px}@media(pointer:coarse){.zl .zga{display:none}}
@@ -498,11 +509,11 @@ async function api(body,test,again=0){const key=test||getKey();
     if(navigator.onLine===false||x?.name==='AbortError'||!await fetch(URL_,{method:'POST',mode:'no-cors',body:'{}'}).then(()=>1,()=>0)){blocked=0;throw{code:'offline'}}
     if(!blocked++)since=Date.now();throw{code:test||blocked>2&&Date.now()-since>40000?'needs_reauth':'offline'}}
   finally{clearTimeout(t)}
-  blocked=0;if(r.status===401||r.status===403)throw{code:'needs_reauth'};
+  blocked=0;if(r.status===401||r.status===403&&!/user.?unauthorized/i.test(JSON.stringify(j||'')))throw{code:'needs_reauth'};
   const er=j?.errors?.[0]||(j?.error_message||j?.error_code?{message:j.error_message,extensions:{code:j.error_code}}:null),ec=String(er?.extensions?.code||''),say=er?JSON.stringify(j.errors||[j.error_code,j.error_message]):'';
   if(/DAILY_LIMIT|daily limit/i.test(say)){const d=new Date;if(!test)ls(REST,String(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+1,0,2)));throw{code:'daily'}}
   if(r.status===429||/complexity|rate.?limit|concurrency|minute limit/i.test(ec+say)){if(again>3)throw{code:'offline'};await wait(1000*Math.min(60,+(er?.extensions?.retry_in_seconds||r.headers.get('Retry-After'))||8*(again+1)));return api(body,test,again+1)}
-  if(r.status>=500||/internal.?server|service.?unavailable|timeout/i.test(ec))throw{code:'offline'};
+  if(r.status>=500||/internal.?server|service.?unavailable|timeout/i.test(ec))throw{code:'offline',srv:1};
   if(er&&!modern&&/settings_str/.test(er.message||'')){modern=true;return api(body,test,again)}
   if(er)throw{code:'tool_error',message:er.message||'',data:j?.data};
   if(!r.ok||!j?.data)throw{code:'offline'};return modern?older(j.data):j.data}
@@ -530,7 +541,7 @@ navigator.storage?.persist?.().catch(()=>{});
 {
 const $=i=>document.getElementById(i), app=$('app'), side=$('side'), pop=$('pop');
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const uid=()=>Math.random().toString(36).slice(2,10);
+const uid=()=>'u'+Math.random().toString(36).slice(2,10);
 const hex=(c,d='#c4c4c4')=>/^#[0-9a-f]{3,8}$/i.test(c)?c:d;
 const I=p=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
 const ic={down:I('M6 9l6 6 6-6'),right:I('M9 6l6 6-6 6'),left:I('M15 6l-6 6 6 6'),find:I('M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4'),flt:I('M4 5h16l-6 8v6l-4-2v-4z'),dots:I('M5 12h.01M12 12h.01M19 12h.01').replace('<path','<path stroke-width="3.2"'),open:I('M20 14a2 2 0 01-2 2H9l-5 4V6a2 2 0 012-2h12a2 2 0 012 2z'),x:I('M6 6l12 12M18 6L6 18'),plus:I('M12 5v14M5 12h14'),undo:I('M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3'),trash:I('M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13'),copy:I('M9 9h11v11H9zM5 15H4V4h11v1'),pen:I('M4 20l1-5L16 4l4 4L9 19z'),up:I('M12 19V5M6 11l6-6 6 6'),dn:I('M12 5v14M6 13l6 6 6-6'),move:I('M4 12h14M13 7l5 5-5 5'),out:I('M12 4v11M7 10l5 5 5-5M4 20h16'),work:I('M8 7V4h8v3M4 7h16v12H4zM4 12h16'),chk:I('M5 12l5 5L20 7'),home:I('M4 11l8-7 8 7v9h-5v-6H9v6H4z'),heart:I('M12 20S4 15 4 9.2A4.2 4.2 0 0112 7a4.2 4.2 0 018 2.2C20 15 12 20 12 20z'),box:I('M4 5h16v4H4zM6 9v10h12V9M10 13h4'),tpl:I('M4 4h16v5H4zM4 13h7v7H4zM15 13h5v7h-5z')};
@@ -549,17 +560,17 @@ const saveUI=()=>{try{const{b,tab,shut,sort,flt}=S;localStorage.boards_ui=JSON.s
 const pad=n=>String(n).padStart(2,'0'), iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const dt=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)}, today=()=>iso(new Date());
 const plus=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)};
-const fd=s=>{if(!s)return'';const d=dt(s);return d.toLocaleDateString('en-US',{month:'short',day:'numeric',...(d.getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})})};
+const DM=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric'}),DY=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric'}),df=(f,d)=>isNaN(d)?'Invalid Date':f.format(d);const fd=s=>{if(!s)return'';const d=dt(s);return df(d.getFullYear()!==new Date().getFullYear()?DY:DM,d)};
 const ft=s=>{if(!s)return'';const[h,m]=s.split(':').map(Number);return(h%12||12)+':'+pad(m)+(h<12?' AM':' PM')};
-const fr=v=>!v?.s?'':v.s===v.e||!v.e?fd(v.s):v.s.slice(0,4)===v.e.slice(0,4)?dt(v.s).toLocaleDateString('en-US',{month:'short',day:'numeric'})+' - '+(v.s.slice(0,7)===v.e.slice(0,7)?+v.e.slice(8):dt(v.e).toLocaleDateString('en-US',{month:'short',day:'numeric'})):fd(v.s)+' - '+fd(v.e);
+const fr=v=>!v?.s?'':v.s===v.e||!v.e?fd(v.s):v.s.slice(0,4)===v.e.slice(0,4)?df(DM,dt(v.s))+' - '+(v.s.slice(0,7)===v.e.slice(0,7)?+v.e.slice(8):df(DM,dt(v.e))):fd(v.s)+' - '+fd(v.e);
 
 /* model */
 const board=()=>B.get(S.b), subOf=(b,i)=>{for(const x of b?.items||[]){const s=x.subs?.find(s=>s.id===i);if(s){s.v??={};return s}}}, item=(b,i)=>b?.items.find(x=>x.id===i)||subOf(b,i), col=(b,c)=>b?.cols.find(x=>x.id===c)||b?.scols?.find(x=>x.id===c), colsOf=(b,c)=>b.scols?.some(x=>x.id===c)?b.scols:b.cols;
 const opt=(c,v)=>c?.opts?.find(o=>o.id===v);
 const isDone=(b,it)=>it.s==='d'||b.cols.some(c=>c.type==='status'&&opt(c,it.v[c.id])?.done);
 const span=(b,it)=>{for(const c of b.cols){const v=it.v[c.id];if(c.type==='date'&&v)return{s:v,e:v};if(c.type==='timeline'&&v?.s)return{s:v.s,e:v.e||v.s}}};
-const past=[], dirty=new Set(), busy=new Set(); let failed=false;
-function put(id,doc){const o=B.get(id);if(o&&doc?.mon?.on)mpush(id,o,doc);else if(o?.mon&&!doc)for(const l of[MQ,MF])for(const[k,q]of l)if(q.bid===id)l.delete(k);last=null;doc?B.set(id,doc):B.delete(id);dirty.add(id);pump(id)}
+let bv=0,bd=-1;const past=[], dirty=new Set(), busy=new Set(); let failed=false;
+function put(id,doc){const o=B.get(id);if(o&&doc?.mon?.on)mpush(id,o,doc);else if(o?.mon&&!doc)for(const l of[MQ,MF])for(const[k,q]of l)if(q.bid===id)l.delete(k);last=null;bv++;doc?B.set(id,doc):B.delete(id);dirty.add(id);pump(id)}
 async function pump(id){
   if(!db||loc)return hold();if(busy.has(id)||!dirty.has(id))return;
   busy.add(id);let tries=0;
@@ -577,8 +588,9 @@ let dead=false;const notsaved=()=>note('Not saved','Your last change is not save
 setInterval(()=>{if(failed===2&&!dead&&!loc)[...dirty].forEach(x=>pump(x))},15000);
 let CL=new Map(),loc=false,ctm;
 function take(sn){last=sn;const n=new Map(sn.docs.map(d=>[d.id,d.data()]).filter(([,d])=>Array.isArray(d.items)&&Array.isArray(d.cols)&&Array.isArray(d.groups)));
-  CL=new Map(n);if(!sn.metadata?.fromCache){clearTimeout(ctm);ctm=setTimeout(keepcopy,400)}for(const id of [...dirty,...busy])B.has(id)?n.set(id,B.get(id)):n.delete(id);
-  B=n;calm()}
+  for(const d of CL.size?[]:n.values()){const z=new Set;for(const i of d.items)for(const s of i.subs||[])if(s.v){if(z.has(s.v))s.v={...s.v};z.add(s.v)}}
+  CL=new Map(n);if(!sn.metadata?.fromCache){ctm=1}for(const id of [...dirty,...busy])B.has(id)?n.set(id,B.get(id)):n.delete(id);
+  if(n.size!==B.size||[...n].some(([i,d])=>B.get(i)!==d))bv++;B=n;if(bd!==bv)calm()}
 function edit(id,fn,quiet,keep){const old=B.get(id);if(!old)return;const n=structuredClone(old);fn(n);if(!keep)past.push([id,old]);if(past.length>80)past.shift();put(id,n);quiet||draw(true)}
 function undo(){const p=past.pop();if(!p)return toast('Nothing to undo');const more=p[2]&&past.at(-1)?.[2]===p[2];
   if(p[1]&&B.has(p[0])){{const c=B.get(p[0]),all=x=>[...x.groups,...x.cols,...(x.scols||[]),...x.items.flatMap(i=>[i,...(i.subs||[]),...(i.ups||[])])],ms=new Map(all(c).filter(i=>i.m).map(i=>[i.id,i.m]));p[1]=structuredClone(p[1]);if(c.mon)p[1].mon=c.mon;all(p[1]).forEach(i=>{if(ms.has(i.id))i.m=ms.get(i.id)})}const th=new Map(B.get(p[0]).items.filter(i=>i.th).map(i=>[i.id,i.th]));if(th.size){p[1]=structuredClone(p[1]);p[1].items.forEach(i=>{if(th.has(i.id))i.th=th.get(i.id)})}}put(p[0],p[1]);if(more)return undo();$('toast').hidden=true;draw(true)}
@@ -601,7 +613,7 @@ function rows(b,g){
 function txt(c,v){switch(c.type){case'status':return opt(c,v)?.name||'';case'tags':return(v||[]).map(x=>opt(c,x)?.name).filter(Boolean).join(', ');case'date':return fd(v);case'time':return ft(v);case'timeline':return fr(v);case'check':return v?'Yes':'';default:return v==null?'':String(v)}}
 
 /* cells */
-const money=(c,v)=>{if(v==null||v==='')return'';const t=(+v).toLocaleString('en-US',{maximumFractionDigits:10});return!c.u?t:c.u[1]==='l'?(+v<0?'-':'')+c.u[0]+t.replace('-',''):t+c.u[0]};
+const NF=new Intl.NumberFormat('en-US',{maximumFractionDigits:10}),money=(c,v)=>{if(v==null||v==='')return'';const t=NF.format(+v);return!c.u?t:c.u[1]==='l'?(+v<0?'-':'')+c.u[0]+t.replace('-',''):t+c.u[0]};
 function cell(bid,b,it,c,p='c'){
   const v=it.v[c.id],id=`${p}-${it.id}-${c.id}`,d=`data-b="${e(bid)}" data-i="${e(it.id)}" data-c="${e(c.id)}"`,lab=`aria-label="${e(c.name)}: ${e(txt(c,v)||'empty')}"`;
   if(c.type==='check')return`<label><input type="checkbox" id="${e(id)}" ${d} data-chk aria-label="${e(c.name)}" ${v?'checked':''}></label>`;
@@ -652,7 +664,9 @@ function calendar(b){const dc=b.cols.some(c=>c.type==='date'||c.type==='timeline
 /* a template is a board that stays off Home and the lists: it lives under New board, and new boards start as a copy of it */
 const act=b=>!b.arch&&!b.tpl,tpls=()=>[...B].filter(([,b])=>b.tpl).sort((a,b)=>a[1].name.localeCompare(b[1].name)),nar=()=>[...B.values()].filter(b=>b.arch).length;
 /* one order for both: favorites from the same folder always stand as they do in the list */
-const btile=([id,b],k)=>`<div class="br btl" data-dr="${e(id)}" style="${ab(PAIR[fcol(k)]||[fcol(k),fcol(k)])}">${lgh(id,b)}<button class="go" data-a="go" data-b="${e(id)}" id="hb-${e(id)}">${ringt(b)}<span><b>${e(b.name)}</b></span></button>${heart(id,b)}<button class="ht" data-a="bmenu" data-b="${e(id)}" id="hd-${e(id)}" aria-label="Menu for ${e(b.name)}">${ic.dots}</button></div>`;
+const tdbar=(id,b,k)=>{if(!prs(k)||!sim(b))return'';const c=zd(b),op=i=>!fin(i,c),l=b.groups.flatMap(g=>b.items.filter(i=>i.g===g.id&&(op(i)||ZP.has(i.id)))),n=b.items.filter(op).length;if(!l.length)return'';
+  return`<div class="br btl tdb" data-dr="${e(id)}" style="${ab(PAIR[fcol(k)]||[fcol(k),fcol(k)])}"><button class="go" data-a="go" data-b="${e(id)}" id="hb-${e(id)}"><b>${e(b.name)}</b><small>${n>6?`All ${n} tasks`:n===1?'1 task':n+' tasks'} ›</small></button><div class="tds">${l.slice(0,6).map(i=>`<div class="td1${op(i)?'':' dn'}">${zck('ztick',`data-b="${e(id)}" data-i="${e(i.id)}" id="ht-${e(i.id)}"`,!op(i),i.name)}<span>${e(i.name)}</span></div>`).join('')}</div>${heart(id,b)}<button class="ht" data-a="bmenu" data-b="${e(id)}" id="hd-${e(id)}" aria-label="Menu for ${e(b.name)}">${ic.dots}</button></div>`};
+const btile=([id,b],k)=>tdbar(id,b,k)||`<div class="br btl" data-dr="${e(id)}" style="${ab(PAIR[fcol(k)]||[fcol(k),fcol(k)])}">${lgh(id,b)}<button class="go" data-a="go" data-b="${e(id)}" id="hb-${e(id)}">${ringt(b)}<span><b>${e(b.name)}</b></span></button>${heart(id,b)}<button class="ht" data-a="bmenu" data-b="${e(id)}" id="hd-${e(id)}" aria-label="Menu for ${e(b.name)}">${ic.dots}</button></div>`;
 const favs=()=>{const l=sorted().filter(([,b])=>b.fav&&act(b)),q=new Map(byF(l));return[...l].sort((a,b)=>a[1].fav-b[1].fav).map(x=>q.get(x[1].folder||'').shift())};
 const heart=(id,b)=>`<button class="ht ${b.fav?'on':''}" data-a="fav" data-b="${e(id)}" id="hf-${e(id)}" aria-pressed="${!!b.fav}" aria-label="${b.fav?'Remove from':'Add to'} favorites: ${e(b.name)}">${ic.heart}</button>`;
 const byF=l=>{const F=new Map;for(const x of l){const k=x[1].folder||'';F.has(k)||F.set(k,[]);F.get(k).push(x)}return[...F].sort((a,b)=>!a[0]-!b[0]||prs(b[0])-prs(a[0]))},prs=k=>/^personal$/i.test(k.trim());
@@ -732,7 +746,7 @@ function nav(){document.body.classList.toggle('nvoff',!nm?.sl&&!!NV.off);const n
 const NI=I('M5 4h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2zM9 4v16');
 /* PP: a phone or a tablet in the hand. There Home is made of soft cards with thin lines */
 const PP=matchMedia('(pointer:coarse)'),PH=matchMedia('(max-width:600px)');PH.addEventListener?.('change',()=>draw(true));
-let hf=false;document.addEventListener('scroll',ev=>{if(ev.target!==app)return;const y=app.scrollTop;app.style.setProperty('--f',Math.min(1,Math.max(0,y/28)).toFixed(2));if(hf!==y>0){hf=y>0;const H=$('hd');if(H.className)H.classList.toggle('f0',!hf)}},{capture:true,passive:true});
+let hf=false;document.addEventListener('scroll',ev=>{if(ev.target!==app||PP.matches)return;const y=app.scrollTop;app.style.setProperty('--f',Math.min(1,Math.max(0,y/28)).toFixed(2));if(hf!==y>0){hf=y>0;const H=$('hd');if(H.className)H.classList.toggle('f0',!hf)}},{capture:true,passive:true});
 const hqi=()=>`<input id="hq" type="search" placeholder="Find a board or task" aria-label="Find a board or task" value="${e(S.hq||'')}">`;
 /* how far along a board is, as one bar: what is done first, then the other statuses. A board with a checkbox instead counts the ticks, and one with neither shows its groups */
 const dcol=b=>{const S=b.cols.filter(c=>c.type==='status');return S.find(c=>c.opts.some(o=>o.done))||S[0]||b.cols.find(c=>c.type==='check')},fin=(i,c)=>!!c&&!!(c.type==='check'?i.v[c.id]:opt(c,i.v[c.id])?.done);
@@ -809,7 +823,7 @@ app.addEventListener('scroll',()=>{moved=performance.now();if(tick)return;tick=t
 function draw(force){
   if(!ready)return;
   if(!force&&(typing()||down||hd?.g||nm||ZXO)){want=true;return}if(ZXO){zxo(ZXO);ZXO=null;down=false}
-  want=false;
+  want=false;bd=bv;
   if(!B.has(S.b)){if(!B.size)S.b=null;else if(S.b!=='home')S.b='home';S.sel.clear()}
   const a=document.activeElement,fid=a?.id,fv=a&&'value'in a&&a.type!=='checkbox'?[a.value,a.selectionStart,a.selectionEnd]:null,keep={},sc={},sy=side.scrollTop;
   document.querySelectorAll('[data-keep]').forEach(x=>{if(x.value)keep[x.id]=x.value});
@@ -886,11 +900,11 @@ function labelsPop(el,d){const c=col(B.get(d.b),d.c),x=D({b:d.b,c:d.c}),st=c.typ
 function filterPop(el){const b=board(),f=S.flt[S.b]||{};show(el,mi('fhide',f.hide?ic.chk:'<svg></svg>','Hide done tasks','',f.hide?'on':'')+b.cols.filter(c=>c.opts).map(c=>`<h3>${e(c.name)}</h3>`+c.opts.map(o=>{const on=f[c.id]?.includes(o.id);return mi('ftog',on?ic.chk:`<span class="dot" style="--k:${hex(o.color)};margin:0 4px"></span>`,o.name,D({c:c.id,o:o.id}),on?'on':'')}).join('')).join('')+'<hr>'+mi('fclr',ic.x,'Clear filters'))}
 
 /* actions */
-let T=null;
+let T=null,BME=null;
 const set=(d,v)=>edit(d.b,b=>{const it=item(b,d.i);if(v==null||v===''||Array.isArray(v)&&!v.length)delete it.v[d.c];else it.v[d.c]=v});
 const zins=(b,d,v)=>{const i=newIt(d.g||(sim(b)?ztop(b).id:d.g),v),k=d.n?b.items.findIndex(x=>x.id===d.n):-1;k<0?b.items.push(i):b.items.splice(k,0,i)};
 const newIt=(g,name,v={})=>({id:uid(),g,name,v,subs:[],ups:[]});
-const dupIt=(i,g)=>({...structuredClone(i),th:null,m:null,id:uid(),g:g||i.g,subs:(i.subs||[]).map(s=>({...s,m:null,id:uid()})),ups:[]});
+const dupIt=(i,g)=>({...structuredClone(i),th:null,m:null,id:uid(),g:g||i.g,subs:structuredClone(i.subs||[]).map(s=>({...s,m:null,id:uid()})),ups:[]});
 const groupsMenu=(a,x)=>`<h3>Move to project</h3>`+board4(x).groups.map(g=>mi(a,`<span class="dot" style="--k:${hex(g.color)}"></span>`,g.name,D({...x,g:g.id}))).join('');
 const board4=x=>B.get(x.b||S.b);
 let HY=0;const go=id=>{if(S.b==='home'&&id!=='home')HY=app.querySelector('.fv')?app.scrollTop:0;S.b=id;S.sel.clear();S.q='';S.find=false;S.mo=null;S.open=null;S.zo=S.zn=S.zg=S.zp=null;zgput();app.scrollTop=app.scrollLeft=0;draw(true)};
@@ -927,7 +941,15 @@ const A={
   fhide(){const f=S.flt[S.b]??={};f.hide?delete f.hide:f.hide=true;draw(true);filterPop()},
   ftog(d){const f=S.flt[S.b]??={},l=f[d.c]||[];f[d.c]=l.includes(d.o)?l.filter(x=>x!==d.o):[...l,d.o];if(!f[d.c].length)delete f[d.c];draw(true);filterPop()},
   fclr(){delete S.flt[S.b];hide();draw(true)},
-  bmenu(d,el){T=d.b||S.b;const b=B.get(T),x=D({b:T}),w=b.tpl?'template':'board';show(d.k?null:el,(!d.k&&d.b?pnm(b.name):'')+(d.k?mi('newproj',ic.left,'Back')+`<h3>${e(b.name)}</h3>`:'')+(PH.matches&&!d.b&&!sim(b)?[['table','Table'],['kanban','Kanban'],['calendar','Calendar']].map(([k,n])=>mi('tab',S.tab===k?ic.chk:'<svg></svg>',n,D({t:k}),S.tab===k?'on':'')).join('')+'<hr>'+mi('find',ic.find,'Search')+mi('filter',ic.flt,'Filter')+'<hr>':'')+(b.tpl?mi('nbname',ic.plus,'New board from this',x)+(S.b===T?'':mi('go',ic.pen,'Open template',x)):b.arch?'':mi('zltog',ZL,'Simple list',x,'zw'+(b.simple?' yes':''))+(sim(b)&&!d.b&&!S.zg?mi('zlog',ic.chk,'Completed')+mi('zhnew',ic.plus,'New heading'):'')+mi('fav',ic.heart,b.fav?'Remove from favorites':'Add to favorites',x)+mi('htog',ic.home,b.nohome?'Show on Home':'Hide from Home',x)+(LK()&&Object.keys(LG).length>1?mi('pics',ic.pen,'Change logo',x):''))+(d.k?'':mi('undo',ic.undo,'Undo'))+(d.b||sim(b)||S.tab!=='table'?'':mi('pcols',ic.flt,'Columns on phone'))+(/^\d{9,}$/.test(T)&&!b.arch?mi('mset',ic.move,'Monday'):'')+mi('brename',ic.pen,'Rename '+w)+mi('bdupl',ic.copy,'Duplicate '+w)+(b.tpl?'':mi('tplask',ic.tpl,'Save as template',x)+(dl?mi('csv',ic.out,'Export to CSV'):'')+(b.arch?mi('unarch',ic.box,'Restore board',x):mi('arch',ic.box,'Archive board',x)))+'<hr>'+mi('bdelete',ic.trash,'Delete '+w,'','bad'))},
+  bmore(d){A.bmenu({...d,m:1},BME)},
+  bmenu(d,el){T=d.b||S.b;const b=B.get(T),x=D({b:T}),w=b.tpl?'template':'board',cut=!d.k&&!b.tpl&&!b.arch,m=!cut||d.m,a=!cut||!d.m,h=d.b&&!d.k;if(!d.m)BME=el;
+    const fav=mi('fav',ic.heart,b.fav?'Remove from favorites':'Add to favorites',x)+mi('htog',ic.home,b.nohome?'Show on Home':'Hide from Home',x);
+    show(d.k?null:el,(h||d.m?pnm(b.name):'')+(d.k?mi('newproj',ic.left,'Back')+`<h3>${e(b.name)}</h3>`:'')
+    +(a&&PH.matches&&!d.b&&!sim(b)?`<div class="sg">${[['table','Table'],['kanban','Kanban'],['calendar','Calendar']].map(([k,n])=>`<button data-a="tab" data-t="${k}"${S.tab===k?' class="on" aria-current="true"':''}>${n}</button>`).join('')}</div>`+mi('find',ic.find,'Search')+mi('filter',ic.flt,'Filter'):'')
+    +(b.tpl?mi('nbname',ic.plus,'New board from this',x)+(S.b===T?'':mi('go',ic.pen,'Open template',x)):'')
+    +(a&&sim(b)&&!d.b&&!S.zg?mi('zlog',ic.chk,'Completed')+mi('zhnew',ic.plus,'New heading'):'')+(a&&(h||!cut)?fav:'')+(a&&!d.k?mi('undo',ic.undo,'Undo'):'')+(a?mi('brename',ic.pen,'Rename '+w):'')
+    +(cut&&a?mi('bmore',ic.dots,'More',d.b?x:''):'')
+    +(m?(b.tpl||b.arch?'':mi('zltog',ZL,'Simple list',x,'zw'+(b.simple?' yes':'')))+(cut&&!h?fav:'')+(LK()&&Object.keys(LG).length>1?mi('pics',ic.pen,'Change logo',x):'')+(d.b||sim(b)||S.tab!=='table'?'':mi('pcols',ic.flt,'Columns on phone'))+(/^\d{9,}$/.test(T)&&!b.arch?mi('mset',ic.move,'Monday'):'')+mi('bdupl',ic.copy,'Duplicate '+w)+(b.tpl?'':mi('tplask',ic.tpl,'Save as template',x)+(dl?mi('csv',ic.out,'Export to CSV'):'')+(b.arch?mi('unarch',ic.box,'Restore board',x):mi('arch',ic.box,'Archive board',x)))+'<hr>'+mi('bdelete',ic.trash,'Delete '+w,'','bad'):''))},
   pics(d){T=d.b;const b=B.get(T),m=lgf(T,b);show(null,`<h3>Logo for ${e(b.name)}</h3><div class="lgg" style="${ab(PAIR[fcol(b.folder||'')]||PAIR['#9aa0bd'])}">${Object.entries(LG).map(([k,l])=>`<button class="${l===m?'on':''}" data-a="picset" data-p="${e(k)}"${l===m?' aria-current="true"':''}><i>${lgs(l)}</i><span>${e(l.t||k)}</span></button>`).join('')}</div>`)},
   picset(d){const id=T;hide();edit(id,b=>{if(d.p)b.pic=d.p;else delete b.pic});toast(`New logo for ${B.get(id).name}`,1)},
   brename(){const b=B.get(T);ask(null,b.tpl?'Template name':'Board name',b.name,'brename')},
@@ -958,7 +980,7 @@ const A={
   async mon(d){hide();toast('Connecting to Monday…');try{const m=await msetup(d.b);edit(d.b,b=>{b.mon=m},0,1);mfor='';let l=[];try{l=await mcompare(d.b)}catch{}T=d.b;toast(l.length?`Monday is on. ${l.length} thing${l.length===1?' is':'s are'} already different`:'Monday is on, and both match',l.length?`<button data-a="mcmp" ${D({b:d.b})}>See</button>`:'')}catch(x){toast('Monday is still off: '+(x?.code==='none'?'Monday is not available here':ME[x?.code]||(x?.code==='gone'?'that board was not found':'Monday did not answer')))}},
   async monall(){hide();const l=[...B].filter(([id,b])=>/^\d{9,}$/.test(id)&&!b.arch&&!b.mon?.on);let n=0,bad=[];for(const[id,b]of l){toast(`Connecting ${b.name}…`);try{const m=await msetup(id);edit(id,b=>{b.mon=m},1,1);n++;await mcompare(id).catch(()=>{})}catch(x){bad.push(b.name);if(ME[x?.code]){bad=[ME[x.code]];break}}}mfor='';draw(true);toast(`Monday is on for ${n} board${n===1?'':'s'}`+(bad.length?`. Not on: ${bad.join(', ')}`:''))},
   moff(d){hide();edit(d.b,b=>{b.mon={on:false}},0,1);for(const l of[MQ,MF])for(const[k,q]of l)if(q.bid===d.b)l.delete(k);toast('Monday is off for this board')},
-  mretry(){hide();$('toast').hidden=true;for(const[k,q]of MF){q.at=0;MQ.set(k,q)}MF.clear();mflush()},
+  mretry(){hide();$('toast').hidden=true;for(const q of MQ.values())if(q.t)q.at=0;for(const[k,q]of MF){q.at=0;MQ.set(k,q)}MF.clear();mflush()},
   async mnow(d){hide();toast('Checking Monday…');mlast=-1e9;try{const o=await mpull(d.b);o?mtell(o,1):toast('Still saving your last change. Try again in a moment')}catch(x){toast('Could not check Monday: '+(ME[x?.code]||'it did not answer'))}},
   mtake(d){show(null,`<h3>Use Monday's version?</h3><p class="mp">Everything that is different in this board will be replaced with what Monday has, and tasks that are only on Monday will be added. Things that are only here stay. This cannot be undone.</p><button class="pri" data-a="mtakeok" ${D({b:d.b})}>Use Monday's version</button>`)},
   async mtakeok(d){hide();toast('Getting Monday’s version…');mlast=-1e9;try{const o=await mpull(d.b,1);o?mtell(o,1):toast('Still saving your last change. Try again in a moment')}catch(x){toast('Could not check Monday: '+(ME[x?.code]||'it did not answer'))}},
@@ -1042,7 +1064,7 @@ const ASK={
 };
 /* Monday: this board and the same board on Monday are kept alike, both ways.
    mon.base = what Monday said last time (so only what changed there comes in); mon.q = changes not yet confirmed there (kept with the board, so closing the app loses nothing) */
-const MT={status:['status'],timeline:['timeline'],time:['hour'],number:['numbers'],tags:['dropdown'],text:['text','long_text'],date:['date'],check:['checkbox']},MR=Object.fromEntries(Object.entries(MT).flatMap(([k,l])=>l.map(x=>[x,k]))),MQ=new Map(),MF=new Map(),GONE=new Set();
+const MT={status:['status'],timeline:['timeline'],time:['hour'],number:['numbers'],tags:['dropdown'],text:['text','long_text'],date:['date'],check:['checkbox']},MR=Object.fromEntries(Object.entries(MT).flatMap(([k,l])=>l.map(x=>[x,k]))),MQ=new Map(),MF=new Map(),GT={},GK0='myboards-gone',GONE={has:x=>x in GT,add(x){GT[x]=Date.now();const l=Object.entries(GT).sort((a,b)=>b[1]-a[1]).slice(0,400);try{localStorage.setItem(GK0,JSON.stringify(Object.fromEntries(l)))}catch{}}};try{Object.assign(GT,JSON.parse(localStorage.getItem(GK0)||'{}'))}catch{}
 let mrun=0,mtm=0,mver=0,mlast=-1e9,mat=-1e9,mfor='',mpl=0,quietly=0,mgood='';const MA=new Map(),MS='monday.com',off=()=>navigator.onLine===false;
 const mid=x=>{const r=x.m||(/^\d{6,}$/.test(x.id)?x.id:null);return r&&GONE.has(String(r))?null:r},cm=c=>c.m||c.id,mg=(bid,b,gid)=>{const g=b.groups.find(g=>g.id===gid);return g?.m||(gid?.startsWith(bid+'-')?gid.slice(bid.length+1):null)};
 const mok=(b,c)=>!!MT[c.type]?.includes(b.mon.cols?.[cm(c)]),sok=(b,c)=>!!MT[c.type]?.includes(b.mon.sub?.cols?.[cm(c)]);
@@ -1071,25 +1093,25 @@ async function morder(bid,f){const Q='items{id group{id}}',M=(await mread(`query
 /* two label jobs for the same column become one. o: what changed on which label, w: what it was called, g: labels that are gone */
 const mx=(a,x)=>{const o={...a.o},g={...a.g};for(const i in x.o){o[i]=[...new Set((o[i]||'')+x.o[i])].join('');delete g[i]}for(const i in x.g){delete o[i];g[i]=x.g[i]}return{...a,...x,o,g,w:{...x.w,...a.w}}};
 function mpush(bid,o,n){if(quietly)return;let any=0;
-  const add=(k,f,x)=>{k=bid+'|'+k;const q=MQ.get(k)||MF.get(k)||{bid,k,f:new Set(),x:{}};MF.delete(k);[].concat(f).forEach(y=>q.f.add(y));q.x=x?.o?mx(q.x,x):{...q.x,...x};q.at=q.f.has('del')?performance.now()+9000:q.f.has('opts')&&!q.f.has('new')?performance.now()+2500:0;q.n=(q.n||0)+1;MQ.set(k,q);n.mon.q={...n.mon.q,[k]:[Date.now(),[...q.f],q.x]};any=1},
-    drop=k=>{k=bid+'|'+k;MQ.delete(k);MF.delete(k);if(n.mon.q?.[k]){n.mon.q={...n.mon.q};delete n.mon.q[k]}},eq=(a,b)=>KJ(a??null)===KJ(b??null),map=l=>new Map((l||[]).map(x=>[x.id,x]));
+  const add=(k,f,x)=>{k=bid+'|'+k;const q=MQ.get(k)||MF.get(k)||{bid,k,f:new Set(),x:{}};MF.delete(k);[].concat(f).forEach(y=>q.f.add(y));q.x=x?.o?mx(q.x,x):{...q.x,...x};q.at=q.f.has('del')?performance.now()+9000:q.f.has('opts')&&!q.f.has('new')?performance.now()+2500:0;q.n=(q.n||0)+1;MQ.set(k,q);const p=n.mon.q?.[k];n.mon.q={...n.mon.q,[k]:[Date.now(),[...new Set([...(p?.[1]||[]),...q.f])],p?.[2]?.o?mx(p[2],q.x):{...p?.[2],...q.x}]};any=1},
+    drop=k=>{k=bid+'|'+k;MQ.delete(k);MF.delete(k);if(n.mon.q?.[k]){n.mon.q={...n.mon.q};delete n.mon.q[k]}},fl=k=>{k=bid+'|'+k;const q=MQ.get(k)||MF.get(k);return[...new Set([...(q?.f||[]),...(n.mon.q?.[k]?.[1]||[])])].filter(f=>f!=='new'&&f!=='del')},xj=k=>{k=bid+'|'+k;return(MQ.get(k)||MF.get(k))?.x||n.mon.q?.[k]?.[2]||{}},eq=(a,b)=>KJ(a??null)===KJ(b??null),map=l=>new Map((l||[]).map(x=>[x.id,x]));
   n.mon={...n.mon};
   if(o.name!==n.name)add('B','name');
-  const og=map(o.groups),ng=map(n.groups);for(const g of n.groups){const w=og.get(g.id);drop('Gx|'+g.id);if(!w){if(!mg(bid,n,g.id)||GONE.has('G'+mg(bid,n,g.id)))add('G|'+g.id,'new')}else{if(w.name!==g.name)add('G|'+g.id,'name');if(w.color!==g.color&&gcn(w.color)!==gcn(g.color))add('G|'+g.id,'color')}}
+  const og=map(o.groups),ng=map(n.groups);for(const g of n.groups){const w=og.get(g.id);drop('Gx|'+g.id);if(!w){if(!mg(bid,n,g.id)||GONE.has('G'+bid+'|'+mg(bid,n,g.id)))add('G|'+g.id,'new')}else{if(w.name!==g.name)add('G|'+g.id,'name');if(w.color!==g.color&&gcn(w.color)!==gcn(g.color))add('G|'+g.id,'color')}}
   for(const g of o.groups)if(!ng.has(g.id)){const m=mg(bid,o,g.id);drop('G|'+g.id);if(m)add('Gx|'+g.id,'del',{m})}
   for(const[L,sub]of[['cols',''],['scols','s']]){const oc=map(o[L]),nc=map(n[L]);for(const c of n[L]||[]){const w=oc.get(c.id);drop('Cx|'+c.id);if(!w){if(!(sub?sok:mok)(n,c))add('C|'+c.id,'new',{sub})}else if(w.name!==c.name)add('C|'+c.id,'name',{sub});
       if(w?.opts&&c.opts&&w.opts!==c.opts&&(sub?sok:mok)(n,c)){const a=map(w.opts),z=map(c.opts),o={},g={},ow={},h=n.mon.l?.[(sub?'s|':'')+cm(c)]||{};for(const x of c.opts){const y=a.get(x.id),t=!y?'ncd':(y.name!==x.name?'n':'')+(hex(y.color)!==hex(x.color)?'c':'')+(!!y.done!==!!x.done?'d':'');if(t){o[x.id]=t;ow[x.id]=y?.name||x.name}}for(const y of w.opts)if(!z.has(y.id)){g[y.id]=h[y.id]||'';ow[y.id]=y.name}if(Object.keys(ow).length)add('C|'+c.id,'opts',{sub,o,g,w:ow})}}
     for(const c of o[L]||[])if(!nc.has(c.id)){drop('C|'+c.id);if((sub?sok:mok)(o,c))add('Cx|'+c.id,'del',{m:cm(c),sub})}}
   const was=map(o.items),now=map(n.items);
-  for(const i of n.items){const w=was.get(i.id);if(!w){drop('X|'+i.id);if(!mid(i))add('I|'+i.id,'new')}else{const f=[];if(w.name!==i.name)f.push('name');if(w.g!==i.g)f.push('g');for(const c of n.cols)if(!eq(w.v[c.id],i.v[c.id]))f.push(c.id);if(f.length)add('I|'+i.id,f)}
+  for(const i of n.items){const w=was.get(i.id);let back=null;if(!w){back=xj('X|'+i.id);drop('X|'+i.id);if(!mid(i))add('I|'+i.id,'new');else if(back.f?.length)add('I|'+i.id,back.f)}else{const f=[];if(w.name!==i.name)f.push('name');if(w.g!==i.g)f.push('g');for(const c of n.cols)if(!eq(w.v[c.id],i.v[c.id]))f.push(c.id);if(f.length)add('I|'+i.id,f)}
     const ou=map(w?.ups),nu=map(i.ups);for(const u of i.ups||[])if(!ou.has(u.id)){drop('Ux|'+u.id);if(!mid(u))add('U|'+u.id,'new',{i:i.id})}for(const u of w?.ups||[])if(!nu.has(u.id)){drop('U|'+u.id);if(mid(u))add('Ux|'+u.id,'del',{m:mid(u)})}
-    const ws=map(w?.subs),ns=map(i.subs);for(const s of i.subs||[]){const y=ws.get(s.id),k=i.id+'|'+s.id;if(!y){drop('X|'+k);if(!mid(s))add('S|'+k,'new')}else{const f=[];if(y.name!==s.name)f.push('name');for(const z of['s','d'])if((y[z]||'')!==(s[z]||''))f.push(z);if(!eq(y.w||[],s.w||[]))f.push('w');for(const c of n.scols||[])if(!eq(y.v?.[c.id],s.v?.[c.id]))f.push(c.id);if(f.length)add('S|'+k,f)}}
-    for(const s of w?.subs||[])if(!ns.has(s.id)){drop('S|'+i.id+'|'+s.id);if(mid(s))add('X|'+i.id+'|'+s.id,'del',{m:mid(s)})}}
-  for(const i of o.items)if(!now.has(i.id)){drop('I|'+i.id);(i.subs||[]).forEach(s=>drop('S|'+i.id+'|'+s.id));if(mid(i))add('X|'+i.id,'del',{m:mid(i),s:(i.subs||[]).map(mid).filter(Boolean)})}
+    const ws=map(w?.subs),ns=map(i.subs);for(const s of i.subs||[]){const y=ws.get(s.id),k=i.id+'|'+s.id;if(!y){const f=back?back.sf?.[s.id]:xj('X|'+k).f;drop('X|'+k);if(!mid(s))add('S|'+k,'new');else if(f?.length)add('S|'+k,f)}else{const f=[];if(y.name!==s.name)f.push('name');for(const z of['s','d'])if((y[z]||'')!==(s[z]||''))f.push(z);if(!eq(y.w||[],s.w||[]))f.push('w');for(const c of n.scols||[])if(!eq(y.v?.[c.id],s.v?.[c.id]))f.push(c.id);if(f.length)add('S|'+k,f)}}
+    for(const s of w?.subs||[])if(!ns.has(s.id)){const f=fl('S|'+i.id+'|'+s.id);drop('S|'+i.id+'|'+s.id);if(mid(s))add('X|'+i.id+'|'+s.id,'del',{m:mid(s),f})}}
+  for(const i of o.items)if(!now.has(i.id)){const f=fl('I|'+i.id),sf={};drop('I|'+i.id);(i.subs||[]).forEach(s=>{const k='S|'+i.id+'|'+s.id,l=fl(k);if(l.length)sf[s.id]=l;drop(k)});if(mid(i))add('X|'+i.id,'del',{m:mid(i),s:(i.subs||[]).map(mid).filter(Boolean),f,sf})}
   const of=[];if(!osame(o.groups.map(g=>g.id),n.groups.map(g=>g.id))||n.groups.some(g=>!og.has(g.id)))of.push('g');
   for(const g of n.groups){const a=oin(o,g.id),z=oin(n,g.id),had=new Set(a);if(z.length>1&&(z.some(x=>!had.has(x))||!osame(a,z)))of.push(g.id)}if(of.length)add('O',of);
   if(any){mver++;clearTimeout(mtm);mtm=setTimeout(mflush,900)}}
-const mput=(bid,fn)=>{quietly=1;try{edit(bid,fn,1,1);for(const p of past)if(p[0]===bid&&p[1]){p[1]=structuredClone(p[1]);fn(p[1])}}finally{quietly=0}};
+const mput=(bid,fn)=>{quietly=1;try{edit(bid,fn,1,1);for(const p of past)if(p[0]===bid&&p[1]){if(!p.own){p[1]=structuredClone(p[1]);p.own=1}fn(p[1])}}finally{quietly=0}};
 /* Monday only knows these group colors, by name; the closest one is used */
 const GC={'dark-green':'#037f4c',green:'#00c875','lime-green':'#9cd326',mustered:'#cab641',yellow:'#ffcb00',orange:'#fdab3d','dark-orange':'#ff642e',red:'#e2445c','dark-red':'#bb3354','dark-pink':'#ff158a','light-pink':'#ff5ac4',purple:'#a25ddc','dark-purple':'#784bd1','dark-blue':'#0086c0',blue:'#579bfc',turquoise:'#66ccff',brown:'#7f5347','trolley-grey':'#808080',grey:'#c4c4c4'},rgb=h=>{h=hex(h).slice(1);if(h.length<6)h=[...h].slice(0,3).map(c=>c+c).join('');return[0,2,4].map(i=>parseInt(h.slice(i,i+2),16))},nearc=(h,P,no)=>{const a=rgb(h);let k,m=1e9;for(const n in P){if(no?.has(n))continue;const b=rgb(P[n]),d=a.reduce((s,x,i)=>s+(x-b[i])**2,0);if(d<m){m=d;k=n}}return k},gcn=h=>nearc(h,GC);
 const LC={working_orange:'#fdab3d',done_green:'#00c875',stuck_red:'#df2f4a',dark_blue:'#007eb5',purple:'#9d50dd',explosive:'#c4c4c4',grass_green:'#037f4c',bright_blue:'#579bfc',saladish:'#cab641',egg_yolk:'#ffcb00',blackish:'#333333',dark_red:'#bb3354',sofia_pink:'#ff007f',lipstick:'#ff5ac4',dark_purple:'#784bd1',bright_green:'#9cd326',chili_blue:'#66ccff',american_gray:'#757575',brown:'#7f5347',dark_orange:'#ff642e',sunset:'#ff7575',bubble:'#faa1f1',peach:'#ffadad',berry:'#7e3b8a',winter:'#9aadbd',river:'#68a1bd',navy:'#225091',aquamarine:'#4eccc6',indigo:'#5559df',dark_indigo:'#401694',pecan:'#563e3e',lavender:'#bda8f9',royal:'#216edf',steel:'#a9bee8',orchid:'#d974b0',lilac:'#9d99b9',tan:'#ad967a',sky:'#a1e3f6',coffee:'#bd816e',teal:'#175a63'};
@@ -1098,7 +1120,7 @@ async function mnewcol(to,c,k){const l=(c.opts||[]).filter(o=>o.name.trim()).sli
   return mwrite('create_column',NC,{b:to,t:c.name,k})}
 const UGC='mutation($b:ID!,$g:String!,$n:String!){update_group(board_id:$b,group_id:$g,group_attribute:color,new_value:$n){id}}';
 /* remember what Monday was just told, so the very next change made there is seen as a change */
-const mbase=(b,f)=>{if(b.mon?.base?.v===2){const x=structuredClone(b.mon.base);f(x);b.mon={...b.mon,base:x}}},mset1=(o,k,t)=>{t?o[k]=t:delete o[k]};
+const mbase=(b,f)=>{if(b.mon?.base?.v===2){f(b.mon.base)}},mset1=(o,k,t)=>{t?o[k]=t:delete o[k]};
 const CV='mutation($b:ID!,$i:ID,$v:JSON!){change_multiple_column_values(board_id:$b,item_id:$i,column_values:$v,create_labels_if_missing:true){id}}',NC='mutation($b:ID!,$t:String!,$k:ColumnType!){create_column(board_id:$b,title:$t,column_type:$k){id}}';
 /* labels: the whole list goes back to Monday with only what changed here filled in. A label that is gone is hidden there, so tasks and undo keep it. Every label there has a color of its own */
 const LN=Object.fromEntries(Object.entries(LC).map(([k,v])=>[v,k]));
@@ -1123,41 +1145,47 @@ async function msubs(bid){const M=(await mread('query($ids:[ID!]){boards(ids:$id
 async function msubget(cols){let sid;try{sid=JSON.parse(cols.find(c=>c.type==='subtasks')?.settings_str||'{}').boardIds?.[0]}catch{}if(!sid)return;
   const c=(await mread('query($ids:[ID!]){boards(ids:$ids){columns{id title type}}}',{ids:[String(sid)]}))?.boards?.[0]?.columns||[];return{b:String(sid),s:c.find(c=>c.type==='status')?.id||'',d:c.find(c=>c.type==='date')?.id||'',w:c.find(c=>c.type==='dropdown'&&/^who$/i.test(c.title))?.id||'',cols:Object.fromEntries(c.map(c=>[c.id,c.type]))}}
 const full=o=>J(Object.fromEntries(Object.entries(o).filter(([,v])=>v!=null&&v!=='')));
+/* which of these tasks Monday still has */
+const mlive=async ids=>((await mread('query($i:[ID!]){items(ids:$i,limit:100){id state}}',{i:ids}))?.items||[]).filter(x=>x?.state==='active').map(x=>String(x.id));
+const mjob=(bid,k,f,x={})=>{k=bid+'|'+k;MQ.set(k,{bid,k,f:new Set(f),x,at:0});mput(bid,b=>{b.mon={...b.mon,q:{...b.mon.q,[k]:[Date.now(),f,x]}}})},mkill=(bid,k,m)=>mjob(bid,k,['del'],{m});
 async function msend(q){const bid=q.bid,[K,a,c2]=q.k.split('|').slice(1),get=()=>{const b=B.get(bid),i=b?.items.find(i=>i.id===a);return[b,i,c2?i?.subs?.find(s=>s.id===c2):null]};let[b,it,s]=get();if(!b?.mon?.on)return;
   if(K==='O')return morder(bid,q.f);
   if(K==='B')return mwrite('update_board','mutation($b:ID!,$n:String!){update_board(board_id:$b,board_attribute:name,new_value:$n)}',{b:bid,n:b.name},1).then(()=>mput(bid,x=>mbase(x,y=>{y.n=b.name})));
-  if(K==='G'){const g=b.groups.find(g=>g.id===a);if(!g)return;const m=mg(bid,b,a);if(m&&!GONE.has('G'+m)){if(q.f.has('name'))await mwrite('update_group','mutation($b:ID!,$g:String!,$n:String!){update_group(board_id:$b,group_id:$g,group_attribute:title,new_value:$n){id}}',{b:bid,g:m,n:g.name}),mput(bid,b=>mbase(b,x=>{x.g[m]=g.name}));if(q.f.has('color')||q.f.has('new')){const n=gcn(g.color);await mwrite('update_group',UGC,{b:bid,g:m,n});mput(bid,b=>mbase(b,x=>{(x.gc??={})[m]=GC[n]}))}return}
-    const g0=g.name,c0=gcn(g.color),id=await mwrite('create_group','mutation($b:ID!,$n:String!){create_group(board_id:$b,group_name:$n){id}}',{b:bid,n:g.name});mput(bid,b=>{const g=b.groups.find(g=>g.id===a);if(g)g.m=id;if(b.mon&&!b.mon.groups?.includes(id))b.mon.groups=[...b.mon.groups||[],id];mbase(b,x=>{x.g[id]=g0;(x.gc??={})[id]=GC[c0]})});return void await mwrite('update_group',UGC,{b:bid,g:id,n:c0})}
-  if(K==='Gx'){const del=()=>mwrite('delete_group','mutation($b:ID!,$g:String!){delete_group(board_id:$b,group_id:$g){id}}',{b:bid,g:q.x.m});try{await del()}catch(x){if(x?.code!=='tool_error')throw x;await new Promise(r=>setTimeout(r,2500));const l=(await mread('query($ids:[ID!]){boards(ids:$ids){groups{id}}}',{ids:[bid]}))?.boards?.[0]?.groups;if(!l||l.some(g=>g.id===q.x.m))await del()}GONE.add('G'+q.x.m);return}
+  if(K==='G'){const g=b.groups.find(g=>g.id===a);if(!g)return;const m=mg(bid,b,a);if(m&&!GONE.has('G'+bid+'|'+m)){if(q.f.has('name'))await mwrite('update_group','mutation($b:ID!,$g:String!,$n:String!){update_group(board_id:$b,group_id:$g,group_attribute:title,new_value:$n){id}}',{b:bid,g:m,n:g.name}),mput(bid,b=>mbase(b,x=>{x.g[m]=g.name}));if(q.f.has('color')||q.f.has('new')){const n=gcn(g.color);await mwrite('update_group',UGC,{b:bid,g:m,n});mput(bid,b=>mbase(b,x=>{(x.gc??={})[m]=GC[n]}))}return}
+    const g0=g.name,c0=gcn(g.color),id=await mwrite('create_group','mutation($b:ID!,$n:String!){create_group(board_id:$b,group_name:$n){id}}',{b:bid,n:g.name},0,a);mput(bid,b=>{const g=b.groups.find(g=>g.id===a);if(g)g.m=id;if(b.mon&&!b.mon.groups?.includes(id))b.mon.groups=[...b.mon.groups||[],id];mbase(b,x=>{x.g[id]=g0;(x.gc??={})[id]=GC[c0]})});if(!B.get(bid)?.groups.some(g=>g.id===a))return mkill(bid,'Gx|'+a,id);return void await mwrite('update_group',UGC,{b:bid,g:id,n:c0})}
+  if(K==='Gx'){if([...MF.values()].some(y=>y.bid===bid&&y.k.split('|')[1]==='I'&&y.f.has('g')))throw{code:'tool_error'};const del=()=>mwrite('delete_group','mutation($b:ID!,$g:String!){delete_group(board_id:$b,group_id:$g){id}}',{b:bid,g:q.x.m});try{await del()}catch(x){if(x?.code!=='tool_error')throw x;await new Promise(r=>setTimeout(r,2500));const l=(await mread('query($ids:[ID!]){boards(ids:$ids){groups{id}}}',{ids:[bid]}))?.boards?.[0]?.groups;if(!l||l.some(g=>g.id===q.x.m))await del()}GONE.add('G'+bid+'|'+q.x.m);return}
   if(K==='C'){const c=(q.x.sub?b.scols:b.cols)?.find(c=>c.id===a);if(!c||q.x.sub&&!b.mon.sub?.b)return;if(!(q.x.sub?sok:mok)(b,c))return mcol(bid,c,q.x.sub);if(q.f.has('name'))await mwrite('change_column_title','mutation($b:ID!,$c:String!,$n:String!){change_column_title(board_id:$b,column_id:$c,title:$n){id}}',{b:q.x.sub?b.mon.sub.b:bid,c:cm(c),n:c.name}),mput(bid,b=>mbase(b,x=>{x[q.x.sub?'z':'k'][cm(c)]=c.name}));
     if(q.f.has('opts')){await mlsend(bid,c,q.x,q.x.sub?b.mon.sub.b:bid,cm(c),q.x.sub);/* the names of people on subtasks are a column of their own on Monday */if(!q.x.sub&&c===whoCol(b)&&b.mon.sub?.w)await mlsend(bid,c,q.x,b.mon.sub.b,b.mon.sub.w,1,1).catch(z=>{if(z?.code!=='tool_error')throw z})}return}
   if(K==='Cx'){await mwrite('delete_column','mutation($b:ID!,$c:String!){delete_column(board_id:$b,column_id:$c){id}}',{b:q.x.sub?b.mon.sub.b:bid,c:q.x.m});return mput(bid,b=>{const m=q.x.sub?b.mon?.sub:b.mon;if(m?.cols){m.cols={...m.cols};delete m.cols[q.x.m]}})}
-  if(K==='X'){await mwrite('delete_item','mutation($i:ID){delete_item(item_id:$i){id}}',{i:q.x.m});[q.x.m,...q.x.s||[]].forEach(x=>GONE.add(String(x)));return}
-  if(K==='Ux')return void await mwrite('delete_update','mutation($i:ID!){delete_update(id:$i){id}}',{i:q.x.m});
+  if(K==='X'){try{await mwrite('delete_item','mutation($i:ID){delete_item(item_id:$i){id}}',{i:q.x.m})}catch(x){if(x?.code!=='tool_error'||(await mlive([q.x.m])).length)throw x}[q.x.m,...q.x.s||[]].forEach(x=>GONE.add(String(x)));const i=B.get(bid)?.items.find(i=>i.id===a);if(i&&!c2)mjob(bid,'I|'+a,['new']);for(const s of i?.subs||[])if(!c2||s.id===c2)mjob(bid,`S|${a}|${s.id}`,['new']);return}
+  if(K==='Ux')return void await mwrite('delete_update','mutation($i:ID!){delete_update(id:$i){id}}',{i:q.x.m}).catch(x=>{if(x?.code!=='tool_error')throw x});
   if(K==='U'){const i=b.items.find(i=>i.id===q.x.i),u=i?.ups?.find(u=>u.id===a);if(!u||mid(u))return;if(!mid(i))await msend({bid,k:`${bid}|I|${i.id}`,f:new Set(['new']),x:{}});const p=mid(B.get(bid).items.find(i=>i.id===q.x.i));
-    const t0=u.t,id=await mwrite('create_update','mutation($i:ID,$t:String!){create_update(item_id:$i,body:$t){id}}',{i:p,t:e(u.t).replace(/\n/g,'<br>')});return mput(bid,b=>{const u=b.items.find(i=>i.id===q.x.i)?.ups?.find(u=>u.id===a);if(u)u.m=id;mbase(b,x=>{const r=x.i['i'+p];if(r)r.u['i'+id]=t0})})}
+    const t0=u.t,id=await mwrite('create_update','mutation($i:ID,$t:String!){create_update(item_id:$i,body:$t){id}}',{i:p,t:e(u.t).replace(/\n/g,'<br>')});mput(bid,b=>{const u=b.items.find(i=>i.id===q.x.i)?.ups?.find(u=>u.id===a);if(u)u.m=id;mbase(b,x=>{const r=x.i['i'+p];if(r)r.u['i'+id]=t0})});if(B.get(bid)&&!B.get(bid).items.find(i=>i.id===q.x.i)?.ups?.some(u=>u.id===a))mkill(bid,'Ux|'+a,id);return}
   if(!it||c2&&!s)return;const fresh=()=>!mid(c2?s:it);
-  if(K==='I'){for(const c of b.cols)if((q.f.has(c.id)||fresh()&&txt(c,it.v[c.id]))&&!mok(b,c))await mcol(bid,c);let g=mg(bid,b,it.g);if(!g||GONE.has('G'+g)){if(q.f.has('g')||fresh())await msend({bid,k:`${bid}|G|${it.g}`,f:new Set(['new']),x:{}})}[b,it]=get();if(!it)return;g=mg(bid,b,it.g);
-    const n0=it.name,told={},vals={};for(const c of b.cols)if(mok(b,c)&&(fresh()||q.f.has(c.id))){const y=mlc(b,c);vals[cm(c)]=menc(b,y,it.v[c.id],b.mon.cols[cm(c)]);told[cm(c)]=mshow(y,it.v[c.id])}
+  if(K==='I'){for(const c of b.cols)if((q.f.has(c.id)||fresh()&&txt(c,it.v[c.id]))&&!mok(b,c))await mcol(bid,c);let g=mg(bid,b,it.g);if(!g||GONE.has('G'+bid+'|'+g)){if(q.f.has('g')||fresh())await msend({bid,k:`${bid}|G|${it.g}`,f:new Set(['new']),x:{}})}[b,it]=get();if(!it)return;g=mg(bid,b,it.g);
+    const n0=it.name.slice(0,255),told={},vals={};for(const c of b.cols)if(mok(b,c)&&(fresh()||q.f.has(c.id))){const y=mlc(b,c);vals[cm(c)]=menc(b,y,it.v[c.id],b.mon.cols[cm(c)]);told[cm(c)]=mshow(y,it.v[c.id])}
     /* Monday's automations do not notice a name a task is made with. Where one sends to Things, the name follows on its own */
     const wc=fresh()&&b.mon.th&&whoCol(b),wm=wc&&wc.id in it.v&&it.v[wc.id]?.length&&cm(wc)in vals?cm(wc):'';if(wm){delete vals[wm];delete told[wm]}
-    if(fresh()){const id=await mwrite('create_item','mutation($b:ID!,$g:String,$n:String!,$v:JSON){create_item(board_id:$b,group_id:$g,item_name:$n,column_values:$v,create_labels_if_missing:true){id}}',{b:bid,g,n:it.name,v:full(vals)});const wk=`${bid}|I|${a}`;mput(bid,b=>{const i=b.items.find(i=>i.id===a);if(i)i.m=id;mbase(b,x=>{x.i['i'+id]={n:n0,g,c:Object.fromEntries(Object.entries(told).filter(y=>y[1])),u:{},s:{}}});if(wm)b.mon={...b.mon,q:{...b.mon.q,[wk]:[Date.now(),[wc.id],{}]}}});if(wm){const n=MQ.get(wk)||{bid,k:wk,f:new Set(),x:{},at:0};n.f.add(wc.id);MQ.set(wk,n)}return}
-    const im=mid(it);if(q.f.has('name'))vals.name=it.name;if(Object.keys(vals).length)await mwrite('change_multiple_column_values',CV,{b:bid,i:mid(it),v:J(vals)});
-    if(q.f.has('g')&&g)await mwrite('move_item_to_group','mutation($i:ID,$g:String!){move_item_to_group(item_id:$i,group_id:$g){id}}',{i:mid(it),g});mput(bid,b=>mbase(b,x=>{const r=x.i['i'+im];if(!r)return;if(q.f.has('name'))r.n=n0;if(q.f.has('g')&&g)r.g=g;for(const k in told)mset1(r.c,k,told[k])}));return}
+    if(fresh()){const id=await mwrite('create_item','mutation($b:ID!,$g:String,$n:String!,$v:JSON){create_item(board_id:$b,group_id:$g,item_name:$n,column_values:$v,create_labels_if_missing:true){id}}',{b:bid,g,n:n0,v:full(vals)},0,a);const wk=`${bid}|I|${a}`;mput(bid,b=>{const i=b.items.find(i=>i.id===a);if(i)i.m=id;mbase(b,x=>{x.i['i'+id]={n:n0,g,c:Object.fromEntries(Object.entries(told).filter(y=>y[1])),u:{},s:{}}});if(wm)b.mon={...b.mon,q:{...b.mon.q,[wk]:[Date.now(),[wc.id],{}]}}});if(B.get(bid)&&!B.get(bid).items.some(i=>i.id===a))return mkill(bid,'X|'+a,id);if(wm){const n=MQ.get(wk)||{bid,k:wk,f:new Set(),x:{},at:0};n.f.add(wc.id);MQ.set(wk,n)}return}
+    const im=mid(it);if(q.f.has('g')&&g)await mwrite('move_item_to_group','mutation($i:ID,$g:String!){move_item_to_group(item_id:$i,group_id:$g){id}}',{i:im,g}),mput(bid,b=>mbase(b,x=>{const r=x.i['i'+im];if(r)r.g=g}));if(q.f.has('name'))vals.name=n0;const no=Object.keys(vals).length?await msome(bid,im,vals):[];for(const k of no)delete told[k];
+    mput(bid,b=>mbase(b,x=>{const r=x.i['i'+im];if(!r)return;if(q.f.has('name')&&!no.includes('name'))r.n=n0;for(const k in told)mset1(r.c,k,told[k])}));if(no.length)throw{code:'tool_error',f:no.map(k=>k==='name'?k:b.cols.find(c=>cm(c)===k)?.id).filter(Boolean)};return}
   if(K==='S'){if(!mid(it)){await msend({bid,k:`${bid}|I|${a}`,f:new Set(['new']),x:{}});[b,it,s]=get();if(!it||!s)return}
-    const isNew=fresh();if(isNew){const pm=mid(it),n1=s.name,id=await mwrite('create_subitem','mutation($p:ID!,$n:String!){create_subitem(parent_item_id:$p,item_name:$n){id}}',{p:pm,n:n1});mput(bid,b=>{const x=b.items.find(i=>i.id===a)?.subs?.find(x=>x.id===c2);if(x)x.m=id;mbase(b,x=>{const r=x.i['i'+pm];if(r)r.s['i'+id]={n:n1,c:{}}})})}
+    const isNew=fresh();if(isNew){const pm=mid(it),n1=s.name.slice(0,255),id=await mwrite('create_subitem','mutation($p:ID!,$n:String!){create_subitem(parent_item_id:$p,item_name:$n){id}}',{p:pm,n:n1},0,c2);mput(bid,b=>{const x=b.items.find(i=>i.id===a)?.subs?.find(x=>x.id===c2);if(x)x.m=id;mbase(b,x=>{const r=x.i['i'+pm];if(r)r.s['i'+id]={n:n1,c:{}}})});const pi=B.get(bid)?.items.find(i=>i.id===a);if(pi&&!pi.subs?.some(x=>x.id===c2))return mkill(bid,`X|${a}|${c2}`,id)}
     if(!B.get(bid).mon.sub?.b)await msubs(bid);[b,it,s]=get();if(!s||!b.mon.sub?.b)return;const has=f=>isNew||q.f.has(f)||q.f.has('new'),wc=whoCol(b);
     for(const c of b.scols||[])if(!sok(b,c)&&(q.f.has(c.id)||isNew&&txt(c,s.v?.[c.id])))await mcol(bid,c,1);
     if(wc&&!b.mon.sub.w&&s.w?.length&&has('w')){const id=await mwrite('create_column',NC,{b:b.mon.sub.b,t:'Who',k:'dropdown'});mput(bid,b=>{if(b.mon?.sub){b.mon.sub.w=id;b.mon.sub.cols={...b.mon.sub.cols,[id]:'dropdown'}}})}
-    [b,it,s]=get();if(!s)return;const sb=b.mon.sub,vals={};if(sb.s&&has('s'))vals[sb.s]=s.s?{label:SUB.find(o=>o.id===s.s)?.name}:null;if(sb.d&&has('d'))vals[sb.d]=s.d?{date:s.d}:null;if(sb.w&&wc&&has('w'))vals[sb.w]=menc(b,wc,s.w);const told={},n2=s.name,ids=[mid(it),mid(s)];if(sb.s in vals)told[sb.s]=SUB.find(o=>o.id===s.s)?.name;if(sb.d in vals)told[sb.d]=s.d;if(sb.w in vals)told[sb.w]=mshow(wc,s.w);
+    [b,it,s]=get();if(!s)return;const sb=b.mon.sub,vals={};if(sb.s&&has('s'))vals[sb.s]=s.s?{label:SUB.find(o=>o.id===s.s)?.name}:null;if(sb.d&&has('d'))vals[sb.d]=s.d?{date:s.d}:null;if(sb.w&&wc&&has('w'))vals[sb.w]=menc(b,wc,s.w);const told={},n2=s.name.slice(0,255),ids=[mid(it),mid(s)];if(sb.s in vals)told[sb.s]=SUB.find(o=>o.id===s.s)?.name;if(sb.d in vals)told[sb.d]=s.d;if(sb.w in vals)told[sb.w]=mshow(wc,s.w);
     for(const c of b.scols||[])if(sok(b,c)&&has(c.id)){const y=mlc(b,c,1);vals[cm(c)]=menc(b,y,s.v?.[c.id],sb.cols[cm(c)]);told[cm(c)]=mshow(y,s.v?.[c.id])}
-    if(isNew)for(const k in vals)if(vals[k]==null||vals[k]==='')delete vals[k];if(!isNew&&q.f.has('name'))vals.name=n2;if(Object.keys(vals).length){await mwrite('change_multiple_column_values',CV,{b:sb.b,i:ids[1],v:J(vals)});mput(bid,b=>mbase(b,x=>{const r=x.i['i'+ids[0]]?.s['i'+ids[1]];if(!r)return;if('name'in vals)r.n=n2;for(const k in told)mset1(r.c,k,told[k])}))}}}
+    if(isNew)for(const k in vals)if(vals[k]==null||vals[k]==='')delete vals[k];if(!isNew&&q.f.has('name'))vals.name=n2;if(Object.keys(vals).length){const no=await msome(sb.b,ids[1],vals);for(const k of no){delete told[k];if(k==='name')delete vals.name}mput(bid,b=>mbase(b,x=>{const r=x.i['i'+ids[0]]?.s['i'+ids[1]];if(!r)return;if('name'in vals)r.n=n2;for(const k in told)mset1(r.c,k,told[k])}));if(no.length)throw{code:'tool_error',f:no.map(k=>k==='name'?k:k===sb.s?'s':k===sb.d?'d':k===sb.w?'w':b.scols.find(c=>cm(c)===k)?.id).filter(Boolean)}}}}
 const MO=['B','G','C','I','S','U','Ux','X','Cx','Gx','O'];
 const lbusy=()=>!pop.hidden&&!!pop.querySelector('[data-on]');
-async function mflush(){if(mrun||moff()||loc)return;mrun=1;let bad=null,lost=0;const done=[];
-  for(;;){const t=performance.now(),lb=lbusy();if(lb)for(const q of MQ.values())if(q.f.has('opts'))q.at=Math.max(q.at,t+1500);const l=[...MQ.values()].filter(q=>q.at<=t).sort((a,b)=>MO.indexOf(a.k.split('|')[1])-MO.indexOf(b.k.split('|')[1]));let q=l[0];if(!q)break;if(!lb&&/^[IS]$/.test(q.k.split('|')[1]))q=[...MQ.values()].find(y=>y.bid===q.bid&&y.f.has('opts'))||q;MQ.delete(q.k);const sent={...q,f:new Set(q.f)};
-    try{await msend(sent);if(!MQ.has(q.k))done.push(sent)}catch(x){const c=x?.code,stop=!!ME[c],why=ME[c]||(c==='tool_error'?'Monday refused it':'Monday did not answer. Check Monday before trying again');
+/* returns what Monday did not take */
+const msome=async(b,i,vals)=>{try{await mwrite('change_multiple_column_values',CV,{b,i,v:J(vals)});return[]}catch(x){const l=Object.keys(vals);if(x?.code!=='tool_error'||l.length<2)throw x;const no=[];for(const k of l)try{await mwrite('change_multiple_column_values',CV,{b,i,v:J({[k]:vals[k]})})}catch(y){if(y?.code!=='tool_error')throw y;no.push(k)}return no}};
+async function mflush(){if(mrun||moff()||loc)return;mrun=1;let bad=null,lost=0,srv=0;const done=[];
+  for(;;){const t=performance.now(),lb=lbusy();if(lb)for(const q of MQ.values())if(q.f.has('opts'))q.at=Math.max(q.at,t+1500);const l=[...MQ.values()].filter(q=>q.at<=t).sort((a,b)=>MO.indexOf(a.k.split('|')[1])-MO.indexOf(b.k.split('|')[1]));let q=l[0];if(!q)break;if(!lb&&/^[IS]$/.test(q.k.split('|')[1]))q=[...MQ.values()].find(y=>y.bid===q.bid&&y.f.has('opts')&&!y.t)||q;MQ.delete(q.k);const sent={...q,f:new Set(q.f)};
+    try{await msend(sent);if(!MQ.has(q.k))done.push(sent)}catch(x){if(x?.f?.length)q.f=new Set(x.f);const c=x?.code,stop=!!ME[c],why=ME[c]||(c==='tool_error'?'Monday refused it':'Monday did not answer. Check Monday before trying again');
       const b=B.get(q.bid),id=q.k.split('|');bad=[b?.items.find(i=>i.id===(q.x.i||id[2]))?.name||[...b?.groups||[],...b?.cols||[]].find(g=>g.id===id[2])?.name||(id[1]==='O'?'The new order':'A change'),why];const n=MQ.get(q.k);if(n){q.f.forEach(f=>n.f.add(f));if(q.x.o)n.x=mx(q.x,n.x)}else MF.set(q.k,q);
+      if(x?.srv&&!off()&&++srv<3){const w=MQ.get(q.k)||q;w.t=(q.t||0)+1;w.at=performance.now()+Math.min(6e5,5e3*2**w.t);MF.delete(q.k);MQ.set(q.k,w);bad=null;continue}
       if(off()||/^(offline|daily|needs_reauth)$/.test(c)){lost=1;MF.forEach((q,k)=>MQ.set(k,q));MF.clear();bad=null;break}if(stop){MQ.forEach((q,k)=>MF.set(k,q));MQ.clear();break}}}
   for(const bid of new Set(done.map(q=>q.bid)))if(B.get(bid)?.mon?.q){quietly=1;try{edit(bid,b=>{const q={...b.mon.q};done.forEach(d=>{if(!MQ.has(d.k)&&!MF.has(d.k))delete q[d.k]});b.mon.q=q},1,1)}finally{quietly=0}}
   mrun=0;mlast=performance.now();if(MQ.size&&!off()){clearTimeout(mtm);mtm=setTimeout(mflush,lost?15000:Math.max(300,Math.min(...[...MQ.values()].map(q=>q.at))-mlast+50))}
@@ -1186,10 +1214,11 @@ const mlk=(b,z,had=b.mon?.l)=>{const r={};for(const[p,L]of[['',b.cols],['s|',b.s
     for(const x of c.opts)put(x,h[x.id]);for(const x of c.opts)if(!m[x.id]){const w=[...free].filter(i=>l[i][0]===x.name);put(x,w.find(i=>!l[i][3])??w[0])}for(const x of c.opts)put(x,x.id)}return r};
 /* a column with its labels named as Monday names them right now */
 const mlc=(b,c,s)=>{const k=(s?'s|':'')+cm(c),l=b.mon?.base?.l?.[k],h=b.mon?.l?.[k];return c.opts&&l&&h?{...c,opts:c.opts.map(o=>l[h[o.id]]?{...o,name:l[h[o.id]][0]}:o)}:c};
+const mcut=(t,L)=>{const o=[],N=L.map(l=>l.name).filter(n=>n.includes(', ')).sort((a,b)=>b.length-a.length);while(t){const n=N.find(n=>t===n||t.startsWith(n+', '))??t.split(', ')[0];o.push(n);t=t.slice(n.length+2)}return o};
 function mparse(c,t,L,h){if(!t)return null;const find=n=>{const l=(L||[]).filter(l=>l.name===n),k=l.find(l=>!l.off)||l[0];let o=k&&c.opts.find(o=>h?.[o.id]===k.id)||c.opts.find(o=>o.name===n);if(!o){let id='m-'+n;while(c.opts.some(o=>o.id===id))id+='.';c.opts.push(o={id,name:n,color:k?.color||PAL[(c.opts.length*5+7)%PAL.length],...(k?.done?{done:true}:{})})}return o.id};let m;
-  switch(c.type){case'status':return find(t);case'tags':return t.split(', ').map(find);case'timeline':m=t.match(/^(\d{4}-\d\d-\d\d) - (\d{4}-\d\d-\d\d)$/);return m?{s:m[1],e:m[2]}:undefined;case'date':m=t.match(/^\d{4}-\d\d-\d\d/);return m?m[0]:undefined;case'time':m=t.match(/^(\d\d?):(\d\d) ?([AP])M$/i);return m?String(m[1]%12+(/p/i.test(m[3])?12:0)).padStart(2,'0')+':'+m[2]:undefined;case'number':return isFinite(t)?+t:undefined;case'check':return true;default:return t}}
+  switch(c.type){case'status':return find(t);case'tags':return mcut(t,L||[]).map(find);case'timeline':m=t.match(/^(\d{4}-\d\d-\d\d) - (\d{4}-\d\d-\d\d)$/);return m?{s:m[1],e:m[2]}:undefined;case'date':m=t.match(/^\d{4}-\d\d-\d\d/);return m?m[0]:undefined;case'time':m=t.match(/^(\d\d?):(\d\d) ?([AP])M$/i);return m?String(m[1]%12+(/p/i.test(m[3])?12:0)).padStart(2,'0')+':'+m[2]:undefined;case'number':return isFinite(t)?+t:undefined;case'check':return true;default:return t}}
 /* log = what really changed here; undo steps get exactly those, so my own edits coming back never spoil Undo */
-function mapply(bid,b,now,old,M,force,only){const log=new Set(),may=k=>!only||only.has(k),hit=new Set(),gone=[],sb=(B.get(bid)||b).mon?.sub||{},wait=(k,f)=>{const q=MF.get(bid+'|'+k);return q&&(q.f.has(f)||q.f.has('new')||q.f.has('del'))},so=x=>KJ(Array.isArray(x)?[...x].sort():x??null),same=(x,y)=>so(x)===so(y),gof=k=>b.groups.find(g=>mg(bid,b,g.id)===k),gid=k=>gof(k)?.id||bid+'-'+k;
+function mapply(bid,b,now,old,M,force,only){const log=new Set(),may=k=>!only||only.has(k),hit=new Set(),gone=[],sb=(B.get(bid)||b).mon?.sub||{},wait=(k,f)=>{const q=MF.get(bid+'|'+k)||MQ.get(bid+'|'+k);return q&&(q.f.has(f)||q.f.has('new')||q.f.has('del'))},so=x=>KJ(Array.isArray(x)?[...x].sort():x??null),same=(x,y)=>so(x)===so(y),gof=k=>b.groups.find(g=>mg(bid,b,g.id)===k),gid=k=>gof(k)?.id||bid+'-'+k;
   const LL=Object.fromEntries([...M.columns.map(c=>[c.id,c]),...(M.sub||[]).map(c=>['s|'+c.id,c])].map(([k,c])=>[k,mlabs(c,1)||[]])),had=(B.get(bid)||b).mon?.l;
   const made=new Set(b.items.map(i=>i.m).filter(Boolean));b.items=b.items.filter(i=>!made.has(i.id));
   if((force||old&&old.n!==now.n)&&b.name!==now.n&&!wait('B','name')&&may('B')){b.name=now.n;log.add('B');hit.add(now.n)}
@@ -1213,7 +1242,7 @@ function mapply(bid,b,now,old,M,force,only){const log=new Set(),may=k=>!only||on
     for(const x of[...c.opts]){const i=had?.[k]?.[x.id];if(i&&p?.[i]&&!z[i])cut(x,i+'x')}
     if((force||!p||!osame(old.lo[k],now.lo[k]))&&may(k+'|o')){const l=oput(c.opts,x=>m[x.id],now.lo[k]);if(l.some((x,i)=>x!==c.opts[i])){say('o');c.opts=l}}}
   const by=new Map(b.items.map(i=>[mid(i),i]).filter(x=>x[0])),subst=t=>SUB.find(o=>o.name===t)?.id,okc=new Set(M.columns.filter(c=>MR[c.type]).map(c=>c.id));
-  for(const[k,n]of Object.entries(now.i)){const id=k.slice(1),o=old?.i[k];let i=by.get(id),nw=0;if(GONE.has(id))continue;
+  for(const[k,n]of Object.entries(now.i)){const id=k.slice(1),o=old?.i[k];let i=by.get(id),nw=0;if(GONE.has(id)){if(Date.now()-GT[id]<6e5||b.items.some(i=>String(i.m||i.id)===id))continue;delete GT[id]}
     if(!i){if(o&&!force||!may('+'+id))continue;log.add('+'+id);nw=1;i=newIt(gid(n.g),n.n);i.id=id;b.items.push(i);hit.add(n.n)}
     const ch=(f,a,z)=>nw||(force||o&&a!==z)&&!wait('I|'+i.id,f)&&may(id+'|'+f),did=f=>{log.add(id+'|'+f);hit.add(i.name)};
     if(ch('name',o?.n,n.n)&&i.name!==n.n){i.name=n.n;did('name')}
@@ -1226,28 +1255,29 @@ function mapply(bid,b,now,old,M,force,only){const log=new Set(),may=k=>!only||on
       if(!s){if(p&&!force||!nw&&!may('+'+sid))continue;log.add('+'+sid);n3=1;s={id:sid,name:n2.n,s:'',d:''};i.subs.push(s);hit.add(i.name)}
       const ch=(f,a,z)=>n3||(force||p&&a!==z)&&!wait('S|'+i.id+'|'+s.id,f)&&may(sid+'|'+f),did=f=>{log.add(sid+'|'+f);hit.add(i.name)},v0=m=>[p?.c[m]||'',n2.c[m]||''],st=n2.c[sb.s]||'',dt=(n2.c[sb.d]||'').slice(0,10);
       if(ch('name',p?.n,n2.n)&&s.name!==n2.n){s.name=n2.n;did('name')}
-      if(sb.s&&ch('s',...v0(sb.s))&&(!st||subst(st))&&(s.s||'')!==(subst(st)||'')){s.s=subst(st)||'';did('s')}
+      if(sb.s&&ch('s',...v0(sb.s))&&(s.s||'')!==(subst(st)||'')){s.s=subst(st)||'';did('s')}
       if(sb.d&&ch('d',...v0(sb.d))&&(s.d||'')!==dt){s.d=dt;did('d')}
       if(sb.w&&wc&&ch('w',...v0(sb.w))){const w=mparse(wc,n2.c[sb.w],LL['s|'+sb.w])||[];if(!same(w,s.w||[])){s.w=w;did('w')}}
       for(const c of b.scols||[]){const m=cm(c);if(now.z[m]!=null&&ch(c.id,...v0(m))){const v=mparse(c,n2.c[m],LL['s|'+m],K['s|'+m]);if(v!==undefined&&!same(v,s.v?.[c.id])){s.v??={};v==null?delete s.v[c.id]:s.v[c.id]=v;did(c.id)}}}}
     if(o?.z&&n.z&&!osame(o.z,n.z)&&may(id+'|z')){const l=oput(i.subs,s=>String(mid(s)),n.z);if(l.some((s,k)=>s!==i.subs[k])){i.subs=l;did('z')}}
     if(o)for(const k in o.s)if(!n.s[k]&&sm.has(k.slice(1))&&may('x'+k)){log.add('x'+k);const s=sm.get(k.slice(1));gone.push(s.name);i.subs=i.subs.filter(x=>x!==s)}}
-  if(old&&M.all){const l=Object.keys(old.i).filter(k=>!now.i[k]&&by.has(k.slice(1)));if(l.length>3&&l.length>Object.keys(old.i).length/2){if(!only)log.many=l.length}else for(const k of l)if(may('x'+k)){log.add('x'+k);const i=by.get(k.slice(1));gone.push(i.name);b.items=b.items.filter(x=>x!==i)}
+  if(old&&M.all){const l=Object.keys(old.i).filter(k=>!now.i[k]&&by.has(k.slice(1)));if(!M.sure&&l.length>3&&l.length>Object.keys(old.i).length/2){if(!only)log.many=l.length}else for(const k of l)if(may('x'+k)){log.add('x'+k);const i=by.get(k.slice(1));gone.push(i.name);b.items=b.items.filter(x=>x!==i)}
     for(const k in old.g)if(now.g[k]==null){const g=gof(k);if(g&&b.groups.length>1&&!b.items.some(i=>i.g===g.id)&&may('Gx'+k)){log.add('Gx'+k);gone.push(g.name);b.groups=b.groups.filter(x=>x!==g)}}}
-  const ow=MF.get(bid+'|O'),oq=f=>!ow?.f.has(f);
+  const ow=MF.get(bid+'|O')||MQ.get(bid+'|O'),oq=f=>!ow?.f.has(f);
   if((force||old?.go&&J(old.go)!==J(now.go))&&oq('g')&&may('Og')){const l=oput(b.groups,g=>mg(bid,b,g.id),now.go);if(J(l.map(g=>g.id))!==J(b.groups.map(g=>g.id))){log.add('Og');b.groups=l;hit.add('the order of projects')}}
   for(const g of b.groups){const m=mg(bid,b,g.id),z=now.io[m];if(!z||!(force||old?.io&&J(old.io[m]||[])!==J(z))||!oq(g.id)||!may('Oi'+m))continue;const a=b.items.filter(i=>i.g===g.id),l=oput(a,i=>String(mid(i)),z);if(l.some((x,k)=>x!==a[k])){log.add('Oi'+m);let k=0;b.items=b.items.map(i=>i.g===g.id?l[k++]:i);hit.add(g.name+' (new order)')}}
   return{hit:[...hit],gone,log,many:log.many}}
-const mbusy=()=>loc||MQ.size||mrun||typing()||down||!pop.hidden||dirty.size||busy.size||moff()||performance.now()-mlast<8000;
+const mwait=()=>{for(const q of MQ.values())if(!q.t)return true;return false},mbusy=()=>loc||mwait()||mrun||typing()||down||!pop.hidden||dirty.size||busy.size||moff()||performance.now()-mlast<8000;
 /* returns null when it had to wait */
 async function mpull(bid,force){if(mpl||!B.get(bid)?.mon?.on||mbusy())return null;mpl=1;const v=mver;
-  try{const M=await mfetch(bid),b=B.get(bid);if(v!==mver||!b?.mon?.on||mbusy())return null;const now=msnap(b,M),old=b.mon.base?.v===2?b.mon.base:null,first=!old&&!force;mgood=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});MA.set(bid,performance.now());
+  try{const M=await mfetch(bid),b=B.get(bid);if(v!==mver||!b?.mon?.on||mbusy())return null;const now=msnap(b,M),old=b.mon.base?.v===2?b.mon.base:null,first=!old&&!force;
+    if(old&&M.all){const l=Object.keys(old.i).filter(k=>!now.i[k]).map(k=>k.slice(1));if(l.length>3&&l.length>Object.keys(old.i).length/2){let n=0;for(let k=0;k<l.length&&!n;k+=100)n=(await mlive(l.slice(k,k+100))).length;M.sure=!n;if(v!==mver||B.get(bid)!==b||mbusy())return null}}mgood=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});MA.set(bid,performance.now());
     if(!force&&old&&KJ(old)===KJ(now))return{hit:[],gone:[]};
     let out={hit:[],gone:[]};quietly=1;
     try{edit(bid,b=>{if(!first)out=mapply(bid,b,now,old,M,force);
         if(!force&&old&&!old.go){const f=[];if(!osame(b.groups.map(g=>mg(bid,b,g.id)),now.go))f.push('g');for(const g of b.groups){const m=mg(bid,b,g.id);if(now.io[m]&&!osame(b.items.filter(i=>i.g===g.id).map(i=>String(mid(i))),now.io[m]))f.push(g.id)}if(f.length){const k=bid+'|O';b.mon.q={...b.mon.q,[k]:[0,f,{}]};MQ.set(k,{bid,k,f:new Set(f),x:{},at:0});clearTimeout(mtm);mtm=setTimeout(mflush,900)}}
         b.mon.base=out.many?old:now;b.mon.l=mlk(b,now);b.mon.groups=M.groups.map(g=>g.id);b.mon.cols=Object.fromEntries(M.columns.map(c=>[c.id,c.type]));if(b.mon.sub&&M.sub)b.mon.sub={...b.mon.sub,cols:Object.fromEntries(M.sub.map(c=>[c.id,c.type]))}},1,1);
-      if(!first)for(const p of past)if(p[0]===bid&&p[1]){p[1]=structuredClone(p[1]);mapply(bid,p[1],now,old,M,force,out.log)}}finally{quietly=0}
+      if(!first)for(const p of past)if(p[0]===bid&&p[1]){if(!p.own){p[1]=structuredClone(p[1]);p.own=1}mapply(bid,p[1],now,old,M,force,out.log)}}finally{quietly=0}
     calm();return out}finally{mpl=0}}
 const mtell=(o,say)=>{const n=x=>x.slice(0,2).join(', ')+(x.length>2?` and ${x.length-2} more`:'');if(o.many)toast(`${o.many} tasks are gone from Monday at once, so they were kept here`);else if(o.gone.length)toast('Deleted on Monday: '+n(o.gone));else if(o.hit.length)toast('From Monday: '+n(o.hit));else if(say)toast('Up to date with Monday')};
 /* a tiny "anything new?" question every few seconds; the whole board is only read when the answer is yes */
@@ -1273,7 +1303,7 @@ const OK='myboards-offline',lsg=()=>{try{return JSON.parse(localStorage.getItem(
 function hold(){const o=lsg();for(const id of[...dirty,...busy])o[id]={d:B.get(id)||null,c:CL.has(id)?sum(CL.get(id)):''};lss(o)}
 /* a full copy of the boards stays on this device, so the app opens with no signal; nothing is sent until the live boards have been seen */
 const CK='myboards-copy',keepcopy=()=>{try{localStorage.setItem(CK,J([...CL]))}catch{try{localStorage.removeItem(CK)}catch{}}};
-addEventListener('pagehide',()=>{if(ctm&&CL.size&&!loc)keepcopy()});
+{const k=()=>{if(ctm&&CL.size&&!loc){ctm=0;keepcopy()}};addEventListener('pagehide',k);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')k()})}
 const offnote=()=>mnote();
 function openlocal(){if(ready)return true;let c=null;try{c=JSON.parse(localStorage.getItem(CK)||'null')}catch{}
   if(!c?.length&&last)c=last.docs.map(d=>[d.id,d.data()]).filter(([,d])=>Array.isArray(d.items)&&Array.isArray(d.cols)&&Array.isArray(d.groups));if(!c?.length)return false;
@@ -1722,7 +1752,7 @@ const zflip=fn=>{if(CALM.matches||!app.querySelector('.zl'))return fn();const a=
 /* the open task is to be seen as a whole, or at least its beginning */
 const zview=()=>{const r=app.querySelector('.zi.op')?.getBoundingClientRect(),a=app.getBoundingClientRect();if(!r)return;const v=Math.min(r.bottom-(a.bottom-96),r.top-a.top-14);if(v>0)app.scrollTop+=v;else if(r.top<a.top+14)app.scrollTop+=r.top-a.top-14};
 /* a ticked task rests a moment, then it goes down to the completed ones */
-const zrest=i=>setTimeout(()=>{if(!ZP.has(i))return;if(S.zo===i)return;if(down||typing()||hd?.g||!pop.hidden)return zrest(i);if(!sim(board()))return void ZP.delete(i);zflip(()=>{ZP.delete(i);draw(true)})},900);
+const zrest=i=>setTimeout(()=>{if(!ZP.has(i))return;if(S.zo===i)return;if(down||typing()||hd?.g||!pop.hidden)return zrest(i);if(!sim(board())){ZP.delete(i);if(S.b==='home')draw(true);return}zflip(()=>{ZP.delete(i);draw(true)})},900);
 const zclose=()=>{const i=S.zo;if(!i)return;zkeep();drawing=true;document.activeElement?.blur?.();drawing=false;zflip(()=>{S.zo=S.zn=null;draw(true)});if(ZP.has(i))zrest(i)};
 /* swiped to the left: the whole line follows the finger and its button comes along from the right. It stays open until something else is touched; only a tap on the button does anything.
    A line is an item of a list, a task of a list, a board's name on Home, or a task or subtask in a table (by its name, the rest of a table scrolls sideways) */
@@ -1838,7 +1868,7 @@ const mnote=()=>alone()?note(''):off()?note('Offline','You are offline. Everythi
   :mstate==='daily'?note('Monday paused','Monday answers no more questions today. Everything is saved on this device and goes to Monday tomorrow.')
   :mstate==='net'?note('Offline','Monday cannot be reached right now. Everything is saved on this device and catches up by itself.')
   :!MBA.getKey()&&B.size?note('Not connected','This device is not connected to Monday. Tap to paste the token.','act','mkey'):note('');
-const api0=MBA.api;MBA.api=async(...a)=>{const t=!!a[1];try{const r=await api0(...a);if(mstate&&!t){mstate='';mnote()}return r}catch(x){const s={offline:'net',daily:'daily',needs_reauth:'key'}[x?.code];if(s&&!t&&mstate!==s){mstate=s;if(ready&&B.size)mnote()}throw x}};
+let aok=0;const api0=MBA.api;MBA.api=async(...a)=>{const t=!!a[1];try{const r=await api0(...a);aok=Date.now();if(mstate&&!t){mstate='';mnote()}return r}catch(x){const s=x?.srv&&Date.now()-aok<6e4?'':{offline:'net',daily:'daily',needs_reauth:'key'}[x?.code];if(s&&!t&&mstate!==s){mstate=s;if(ready&&B.size)mnote()}throw x}};
 /* a refusal can also be Monday having a bad moment, so the token is tried again by itself: after a minute, then less and less often */
 let kt=0,kw=6e4;const kagain=async()=>{if(mstate!=='key'){kt=0;kw=6e4;return}const t=performance.now();if(!kt){kt=t;return}if(t-kt<kw||off()||!MBA.getKey()||!MBA.lead()||document.visibilityState==='hidden')return;kt=t;kw=Math.min(kw*2,18e5);try{await MBA.api({query:'{me{id}}'});tp=-1e9;mresume()}catch(x){if(!x?.code)throw x}};
 const mresume0=mresume;mresume=function(){if(mrun||moff()||loc)return;mresume0();mfst=0};
@@ -1867,24 +1897,24 @@ A.mpaste=async()=>{try{const t=(await navigator.clipboard.readText()).trim();$('
 document.addEventListener('submit',async ev=>{if(!('key'in ev.target.dataset))return;ev.preventDefault();ev.stopImmediatePropagation();const f=ev.target,k=$('mtk').value.trim().replace(/^Bearer\s+/i,'').replace(/\s+/g,''),m=$('mke'),b=f.querySelector('.pri');if(!k)return $('mtk').focus();m.textContent='Connecting…';b.disabled=true;
   try{const w=await MBA.api({query:'{me{id account{slug}}}'},k);MBA.setKey(k);MBA.ls('myboards-acc',w.me?.account?.slug||'');kerr='';mstate='';if(pop.contains(f))hide();document.activeElement?.blur?.();if(!B.size){copying={n:0,of:0};draw(true)}else{mnote();toast('Connected to Monday')}tp=-1e9;mimport()}
   catch(x){if(!x?.code)throw x;b.disabled=false;m.textContent=x.code==='offline'?'Could not reach Monday. Check your signal and try again.':x.code==='daily'?'Monday answers no more questions today. Try again tomorrow.':'Monday did not accept that token. Copy it again, all of it.'}},true);
-const verd=()=>`<p class="mp"><small>Version of ${new Date(1798825556e3).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small></p>`;
-A.mkey=(d,el)=>alone()?show(pop.hidden?el||$('nt')||$('hd'):null,`<div class="kp"><h3>My boards</h3><p class="mp">Your boards are only on this device, and nobody else can see them. Deleting the app deletes them too.</p>${mi('mkon',ic.move,'Connect Monday')}${navigator.serviceWorker&&location.protocol!=='file:'?mi('mnew',ic.dn,'Update now'):''}${verd()}</div>`):show(pop.hidden?el||$('nt')||$('hd'):null,`<div class="kp"><h3>${MBA.getKey()&&mstate!=='key'?'Monday is connected':'Connect Monday'}</h3>${MBA.getKey()&&mstate!=='key'?mi('mimp',ic.undo,'Look for new boards')+mi('thst',straight()?ic.chk:'<svg></svg>','Open Things straight away','',straight()?'on':'')+'<hr><p class="mp">To use another token, paste it here.</p>':keyHow()}${keyIn()}${MBA.getKey()?mi('mkeyoff',ic.x,'Forget the token'):''}${navigator.serviceWorker&&location.protocol!=='file:'?mi('mnew',ic.dn,'Update now'):''}<p class="mp"><small>Version of ${new Date(1798825556e3).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small></p></div>`);
+const verd=()=>`<p class="mp"><small>Version of ${new Date(1798829789e3).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small></p>`;
+A.mkey=(d,el)=>alone()?show(pop.hidden?el||$('nt')||$('hd'):null,`<div class="kp"><h3>My boards</h3><p class="mp">Your boards are only on this device, and nobody else can see them. Deleting the app deletes them too.</p>${mi('mkon',ic.move,'Connect Monday')}${navigator.serviceWorker&&location.protocol!=='file:'?mi('mnew',ic.dn,'Update now'):''}${verd()}</div>`):show(pop.hidden?el||$('nt')||$('hd'):null,`<div class="kp"><h3>${MBA.getKey()&&mstate!=='key'?'Monday is connected':'Connect Monday'}</h3>${MBA.getKey()&&mstate!=='key'?mi('mimp',ic.undo,'Look for new boards')+mi('thst',straight()?ic.chk:'<svg></svg>','Open Things straight away','',straight()?'on':'')+'<hr><p class="mp">To use another token, paste it here.</p>':keyHow()}${keyIn()}${MBA.getKey()?mi('mkeyoff',ic.x,'Forget the token'):''}${navigator.serviceWorker&&location.protocol!=='file:'?mi('mnew',ic.dn,'Update now'):''}<p class="mp"><small>Version of ${new Date(1798829789e3).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small></p></div>`);
 A.mkeyoff=()=>{MBA.setKey('');mstate='';hide();mnote();toast('This device no longer talks to Monday')};
 A.mimp=()=>{hide();kerr='';if(!B.size){copying={n:0,of:0};draw(true)}else toast('Looking for new boards…');mimport(true)};
 A.mset=()=>{const b=B.get(T),x=D({b:T}),n=[...MF.values()].filter(q=>q.bid===T).length;show(null,`<h3>${e(b.name)}</h3><p class="mp">What you change here changes on Monday too, and the other way around.${mgood?` Last checked at ${e(mgood)}.`:''}</p>`+(n?mi('mretry',ic.undo,`Send ${n} that did not go`):'')+mi('mnow',ic.undo,'Check Monday now',x)+mi('mcmp',ic.find,'Compare with Monday',x))};
 
 /* ---- a new thing is looked for before it is made again: when the signal drops in the middle, Monday may already have it ---- */
 const FK='myboards-flight',FLT=LSJ(FK)||{},mwrite0=mwrite;
-mwrite=async function(k,query,v,noid){if(!/^(create|duplicate)_/.test(k))return mwrite0(k,query,v,noid);
-  const sig=k+J([v.b,v.g,v.p,v.i,v.n,v.t]),t=FLT[sig],land=()=>{delete FLT[sig];LSJ(FK,FLT)};
-  if(t){const id=await mfound(k,v,t);if(id){if(k==='create_item'&&v.v&&v.v!=='{}')await mwrite0('change_multiple_column_values',CV,{b:v.b,i:id,v:v.v});land();return String(id)}}
-  FLT[sig]=t||Date.now();LSJ(FK,FLT);
+mwrite=async function(k,query,v,noid,lid){if(!/^(create|duplicate)_/.test(k))return mwrite0(k,query,v,noid);
+  const sig=k+(lid?':'+lid:J([v.b,v.g,v.p,v.i,v.n,v.t])),t0=FLT[sig],t=typeof t0==='number'?{t:t0,n:[v.n]}:t0,land=()=>{delete FLT[sig];LSJ(FK,FLT)};
+  if(t){const id=await mfound(k,v,t.t,t.n);if(id){const nn=lid&&t.n.some(x=>x!==v.n)?{name:v.n}:{};if(k==='create_group'){if(nn.name)await mwrite0('update_group','mutation($b:ID!,$g:String!,$n:String!){update_group(board_id:$b,group_id:$g,group_attribute:title,new_value:$n){id}}',{b:v.b,g:String(id),n:v.n})}else{const w=J({...JSON.parse(v.v||'{}'),...nn}),wb=v.b||[...B.values()].find(b=>b.items.some(i=>String(mid(i))===String(v.p)))?.mon?.sub?.b;if(w!=='{}'&&wb&&/item$/.test(k))await mwrite0('change_multiple_column_values',CV,{b:wb,i:id,v:w})}land();return String(id)}}
+  FLT[sig]={t:t?.t||Date.now(),n:[...new Set([...(t?.n||[]),v.n])]};LSJ(FK,FLT);
   try{const id=await mwrite0(k,query,v,noid);land();return id}catch(x){if(x?.code!=='offline')land();throw x}};
-async function mfound(k,v,t){const kn=new Set([...B.values()].flatMap(b=>b.items.flatMap(i=>[i,...(i.subs||[]),...(i.ups||[])])).map(x=>String(mid(x)||''))),late=x=>Date.parse(x.created_at)<t-6e5,pick=(l,f)=>(l||[]).filter(x=>f(x)&&!kn.has(String(x.id))&&!late(x)).at(-1)?.id,b0=async f=>(await mread(`query($b:[ID!]){boards(ids:$b){${f}}}`,{b:[v.b]}))?.boards?.[0];
-  if(k==='create_item')return pick((await mread('query($b:[ID!],$g:[String]){boards(ids:$b){groups(ids:$g){items_page(limit:500){items{id name created_at}}}}}',{b:[v.b],g:[v.g]}))?.boards?.[0]?.groups?.[0]?.items_page?.items,x=>x.name===v.n);
-  if(k==='create_subitem')return pick((await mread('query($i:[ID!]){items(ids:$i){subitems{id name created_at}}}',{i:[v.p]}))?.items?.[0]?.subitems,x=>x.name===v.n);
+async function mfound(k,v,t,nm=[v.n]){const kn=new Set([...B.values()].flatMap(b=>b.items.flatMap(i=>[i,...(i.subs||[]),...(i.ups||[])])).map(x=>String(mid(x)||''))),late=x=>Date.parse(x.created_at)<t-6e5,pick=(l,f)=>(l||[]).filter(x=>f(x)&&!kn.has(String(x.id))&&!late(x)).at(-1)?.id,b0=async f=>(await mread(`query($b:[ID!]){boards(ids:$b){${f}}}`,{b:[v.b]}))?.boards?.[0];
+  if(k==='create_item')return pick((await mread('query($b:[ID!],$g:[String]){boards(ids:$b){groups(ids:$g){items_page(limit:500){items{id name created_at}}}}}',{b:[v.b],g:[v.g]}))?.boards?.[0]?.groups?.[0]?.items_page?.items,x=>nm.includes(x.name));
+  if(k==='create_subitem')return pick((await mread('query($i:[ID!]){items(ids:$i){subitems{id name created_at}}}',{i:[v.p]}))?.items?.[0]?.subitems,x=>nm.includes(x.name));
   if(k==='create_update'){const T0=document.createElement('p');T0.innerHTML=v.t.replace(/<br>/g,'\n');const w=x=>String(x||'').replace(/\s+/g,' ').trim();return pick((await mread('query($i:[ID!]){items(ids:$i){updates(limit:25){id text_body created_at}}}',{i:[v.i]}))?.items?.[0]?.updates,x=>w(x.text_body)===w(T0.textContent))}
-  if(k==='create_group'){const h=new Set(B.get(v.b)?.groups.map(g=>mg(v.b,B.get(v.b),g.id)));return(await b0('groups{id title}'))?.groups.find(g=>g.title===v.n&&!h.has(g.id))?.id}
+  if(k==='create_group'){const h=new Set(B.get(v.b)?.groups.map(g=>mg(v.b,B.get(v.b),g.id)));return(await b0('groups{id title}'))?.groups.find(g=>nm.includes(g.title)&&!h.has(g.id))?.id}
   if(/column/.test(k)){const o=[...B.values()].find(b=>b.mon?.sub?.b===v.b),h=new Set((o?.scols||B.get(v.b)?.cols||[]).map(cm));return(await b0('columns{id title}'))?.columns.find(c=>c.title===v.t&&!h.has(c.id))?.id}
   return(await mread('{boards(limit:50,state:active,order_by:created_at){id name type created_at}}',{}))?.boards.find(b=>b.type==='board'&&b.name===v.n&&!late(b)&&!B.has(b.id)&&![...B.values()].some(x=>x.mk===b.id))?.id}
 
@@ -1894,7 +1924,7 @@ let ML=null,SB={...sb0(),...LSJ(SK)},ta=performance.now(),tp=-1e9,tl=-1e9,td=0,t
 async function mlist(){const l=[];let F=[];for(let p=1;p<9;p++){const r=await mread('query($p:Int!){boards(limit:200,page:$p,state:active,order_by:created_at){id name type board_kind board_folder_id workspace{id name}} folders(limit:100){id name workspace{id}}}',{p});l.push(...r.boards);F=r.folders||F;if(r.boards.length<200)break}
   const my=l.filter(b=>b.type==='board'&&!/ template$/.test(b.workspace?.name||''));return ML={has:new Set(l.map(b=>String(b.board_folder_id||''))),all:new Set(l.map(b=>b.id)),my:my.filter(b=>b.name!==SN),F,set:my.filter(b=>b.name===SN).map(b=>b.id).sort((a,b)=>a-b)[0]||''}}
 async function mget(id,st=''){const m=await msetup(id,st),b={name:'',folder:'',order:0,cols:[],groups:[],items:[],mon:m},M=await mfetch(id,m.sub?.b,st),now=msnap(b,M);b.name=M.name;mapply(id,b,now,null,M,1);if(st)delete b.mon;else b.mon={...m,base:now,l:mlk(b,now)};MA.set(id,performance.now());return b}
-const mdrop=id=>{for(const l of[MQ,MF])for(const[k,q]of l)if(q.bid===id)l.delete(k)},qput=(id,b)=>{quietly=1;try{put(id,b)}finally{quietly=0}},names=l=>l.slice(0,2).join(', ')+(l.length>2?` and ${l.length-2} more`:'');
+const mcutoff=id=>{for(const p of past)if(p[0]===id&&p[1]?.mon){p[1]=structuredClone(p[1]);p.own=1;delete p[1].mon}},mdrop=id=>{for(const l of[MQ,MF])for(const[k,q]of l)if(q.bid===id)l.delete(k)},qput=(id,b)=>{quietly=1;try{put(id,b)}finally{quietly=0}},names=l=>l.slice(0,2).join(', ')+(l.length>2?` and ${l.length-2} more`:'');
 async function mimport(say){if(copying?.on||moff()){if(off())toast('You are offline');if(copying&&!copying.on){copying=null;kerr=off()?'You are offline. Try again when you are back.':'';draw(true)}return}copying={n:0,of:0,on:1};const got=[],first=!B.size;let bad=null,out=[];
   if(first){SB=sb0();LSJ(SK,null);LG={};LSJ(GK,null);for(const k in SEEN)delete SEEN[k];NOGO.clear()}
   try{await mlist();ekeep();tl=performance.now();const R=await srows(),F=new Map(ML.F.map(f=>[f.id,f.name])),mine=new Set([...B.values()].map(b=>b.mk)),l=[];
@@ -1905,7 +1935,7 @@ async function mimport(say){if(copying?.on||moff()){if(off())toast('You are offl
     await Promise.all([work(),work(),work(),work()]);
     /* archived or deleted on Monday: kept here under Archived, so nothing is lost */
     const lost=bad?[]:[...B].filter(([id,b])=>b.mon?.on&&!ML.all.has(id)).map(x=>x[0]).slice(0,100);
-    if(lost.length){const r=await mread('query($i:[ID!]){boards(ids:$i,state:all,limit:100){id state}}',{i:lost}),on=new Set(r.boards.filter(b=>b.state==='active').map(b=>b.id)),t=[];for(const id of lost){const b=B.get(id);if(on.has(id)||!b?.mon?.on)continue;mdrop(id);if(!b.arch)t.push(b.name);edit(id,b=>{b.arch=true;delete b.fav;delete b.mon},1,1);if(S.b===id)S.b='home'}if(t.length){draw();toast(`${names(t)} ${t.length>1?'are':'is'} no longer on Monday. Kept here under Archived`)}}}
+    if(lost.length){const r=await mread('query($i:[ID!]){boards(ids:$i,state:all,limit:100){id state}}',{i:lost}),on=new Set(r.boards.filter(b=>b.state==='active').map(b=>b.id)),t=[];for(const id of lost){const b=B.get(id);if(on.has(id)||!b?.mon?.on)continue;mdrop(id);if(!b.arch)t.push(b.name);edit(id,b=>{b.arch=true;delete b.fav;delete b.mon},1,1);mcutoff(id);if(S.b===id)S.b='home'}if(t.length){draw();toast(`${names(t)} ${t.length>1?'are':'is'} no longer on Monday. Kept here under Archived`)}}}
   catch(x){if(!x?.code)throw x;bad=x}
   finally{copying=null}
   for(const[w,b]of got){if(!w.back&&B.has(w.id))continue;qput(w.id,b);if(w.v&&!w.back){SB.v[w.id]=w.v;SB.k[w.id]=sget(b).c}}LSJ(SK,SB);
@@ -1925,14 +1955,14 @@ const mtie=(l,at,src)=>{const free=src.filter(c=>!(l||[]).some(x=>cm(x)===c.id))
 /* two lists that should be alike: same place and name first, then same name */
 const pairs=(a,b,n=x=>x.name)=>{const m=new Map(),free=new Set(b);a.forEach((x,i)=>{if(b[i]&&n(b[i])===n(x)){m.set(x,b[i]);free.delete(b[i])}});for(const x of a)if(!m.has(x))for(const y of free)if(n(y)===n(x)){m.set(x,y);free.delete(y);break}return m};
 const msize=M=>[M.columns.length,M.groups.length,M.items_page.items.length,M.items_page.items.reduce((n,i)=>n+(i.subitems?.length||0),0)];
-async function mcreate(){const x=!making&&[...B].find(([,b])=>!b.arch&&!b.mon?.on);if(!x||moff()||mbusy())return;making=1;const id=x[0],b=x[1];let to=b.mk;
+const HB={},HN={};async function mcreate(){const x=!making&&[...B].find(([i,b])=>!b.arch&&!b.mon?.on&&!(HB[i]>performance.now()));if(!x||moff()||mbusy())return;making=1;const id=x[0],b=x[1];let to=b.mk;
   /* deleted here while Monday was still making it: then it goes from Monday too */
   const quit=()=>{if(B.has(id))return false;SB.m[to]=SB.d[to]=1;LSJ(SK,SB);return true};
   try{if(!ML)await mlist();const src=ML.my.some(y=>y.id===b.from)&&b.from!==id?b.from:'',f=ML.F.find(f=>f.name===b.folder),like=ML.my.find(y=>y.id===src)||f&&ML.my.find(y=>y.board_folder_id===f.id)||ML.my[0],nm=b.tpl&&!/template/i.test(b.name)?b.name+' Template':b.name;
     if(!to){to=src?await mwrite('duplicate_board','mutation($b:ID!,$n:String!,$f:ID){duplicate_board(board_id:$b,duplicate_type:duplicate_board_with_pulses,board_name:$n,folder_id:$f){board{id}}}',{b:src,n:nm,f:f?.id}):await mwrite('create_board','mutation($n:String!,$k:BoardKind!,$w:ID,$f:ID){create_board(board_name:$n,board_kind:$k,empty:true,workspace_id:$w,folder_id:$f){id}}',{n:nm,k:like?.board_kind||'public',w:f?.workspace?.id||like?.workspace?.id,f:f?.id});if(quit())return;edit(id,y=>{y.mk=to;y.name=nm},1,1)}
     /* copying takes Monday a moment: wait until the copy holds as much as the board it came from */
     const O=src&&await mfetch(src,B.get(src)?.mon?.sub?.b),n0=O&&msize(O);let M;for(let n=0;n<26;n++){M=await mfetch(to,'').catch(x=>{if(x?.code!=='gone')throw x});if(M&&(!O||msize(M).every((x,i)=>x>=n0[i])))break;await nap(Math.min(5000,1000+n*400))}
-    if(!M)throw{code:'offline'};
+    if(!M){if((HN[id]=(HN[id]||0)+1)>1)edit(id,y=>{delete y.mk},1,1);throw{code:'gone'}}
     /* a new board on Monday starts with a few columns of its own. This one brings its own */
     if(!src)for(const c of M.columns)if(!/^(name|subtasks|item_id)$/.test(c.type))await mwrite('delete_column','mutation($b:ID!,$c:String!){delete_column(board_id:$b,column_id:$c){id}}',{b:to,c:c.id}).catch(x=>{if(x?.code!=='tool_error')throw x});
     const m=await msetup(to);M=await mfetch(to,m.sub?.b);if(!src){const mine=c=>/^(name|subtasks|item_id)$/.test(c.type);M.columns=M.columns.filter(mine);m.cols=Object.fromEntries(M.columns.map(c=>[c.id,c.type]))}
@@ -1948,7 +1978,7 @@ async function mcreate(){const x=!making&&[...B].find(([,b])=>!b.arch&&!b.mon?.o
     if(src){mapply(to,k,structuredClone(d.mon.base),null,M,1);const so=x=>KJ(Array.isArray(x)?[...x].sort():x??null),near=(a,b)=>{for(const c in b)if(so(a[c])===so(b[c]))a[c]=structuredClone(b[c])};
       for(const i of k.items){const z=d.items.find(z=>z.m===i.id);if(!z)continue;i.id=z.id;i.m=z.m;near(i.v,z.v);for(const s of i.subs||[]){const y=(z.subs||[]).find(y=>y.m===s.id);if(!y)continue;s.id=y.id;s.m=y.m;near(s,{w:y.w||[]});if(y.v)near(s.v??={},y.v)}}}
     qput(to,k);put(to,d);if(S.b===id)S.b=to;if(S.open?.b===id)S.open.b=to;if(T===id)T=to;for(const q of['sort','flt'])if(S[q][id]){S[q][to]=S[q][id];delete S[q][id]}past.forEach(p=>{if(p[0]===id)p[0]=to});ML.all.add(to);ML.my.push({id:to,name:d.name,type:'board',board_kind:like?.board_kind,workspace:like?.workspace,board_folder_id:f?.id});SB.f[to]=(f?.name||'').trim();if(isid(id))SB.d[id]=1;qput(id,null);LSJ(SK,SB);draw(true)}
-  catch(x){if(!x?.code)throw x;if(!/^(offline|daily|needs_reauth)$/.test(x.code)){hold1=performance.now()+6e5;toast(`${B.get(id)?.name||'The new board'} is not on Monday yet. It will be tried again`)}}
+  catch(x){if(!x?.code)throw x;if(!/^(offline|daily|needs_reauth)$/.test(x.code)){HB[id]=performance.now()+6e5;toast(`${B.get(id)?.name||'The new board'} is not on Monday yet. It will be tried again`)}}
   finally{making=0}}
 
 /* ---- Things: one tap puts a task into Today, straight from here, with no signal too. Some boards on Monday also send an email to Things ---- */
@@ -2021,9 +2051,9 @@ async function favsync(){let R;try{R=(await mread('{favorites{position object{id
   for(const[x,w,y]of mv)await W('update_favorite_position','UpdateObjectHierarchyPositionInput',{object:O(x),newPosition:{[w==='after'?'prevObject':'nextObject']:O(y)}},'favorite{id}');
   SB.fv={a,m:mv.length?oput(m,x=>x,a):m};LSJ(SK,SB)}
 /* a board archived here is archived on Monday too, once there was time to undo it. Monday has no way for an app to bring it back: restored here, it becomes a new board there */
-async function mardo(){for(const id in SB.ar){const b=B.get(id),end=()=>{delete SB.ar[id];LSJ(SK,SB)};if(!b?.arch||!b.mon?.on){end();continue}if(Date.now()-SB.ar[id]<12000||[...MQ.values()].some(q=>q.bid===id))continue;let ok=1;
+async function mardo(){for(const id in SB.ar){const b=B.get(id),end=()=>{delete SB.ar[id];LSJ(SK,SB)};if(!b?.arch||!b.mon?.on){end();continue}if(Date.now()-SB.ar[id]<12000||[...MQ.values()].some(q=>q.bid===id&&!q.t))continue;let ok=1;
   try{await mwrite0('archive_board','mutation($b:ID!){archive_board(board_id:$b){id}}',{b:id})}catch(x){if(x?.code!=='tool_error')throw x;ok=0}end();if(!ok){toast(`Monday did not archive ${b.name}`);continue}
-  SB.ad[id]=Date.now();LSJ(SK,SB);mdrop(id);edit(id,b=>{delete b.mon},1,1);ML?.all.delete(id);if(ML)ML.my=ML.my.filter(x=>x.id!==id)}}
+  SB.ad[id]=Date.now();LSJ(SK,SB);mdrop(id);edit(id,b=>{delete b.mon},1,1);mcutoff(id);ML?.all.delete(id);if(ML)ML.my=ML.my.filter(x=>x.id!==id)}}
 const arch0=A.arch;A.arch=function(d,el){const on=B.get(d.b)?.mon?.on;arch0.call(A,d,el);if(on)toast(`Archived ${B.get(d.b).name}, here and on Monday`,1)};
 
 /* ---- what Monday has no place for, or does not tell (hidden boards, templates, the order), is kept on one small private board there, so every device has it ---- */
@@ -2047,7 +2077,7 @@ async function ssync(){if(syncing||copying||moff()||!B.size)return;syncing=1;
       if(r.v.x&&!O?.x){gone.push([id,b.name]);V[id]=[r.v];continue}
       const n={...r.v},t={};for(const k in Z0){const l=L[k],x=r.v[k]??Z0[k];if(l!==x)!O||l===(O[k]??Z0[k])?t[k]=x:n[k]=l}
       const rc=String(r.v.c||''),nw=O&&L.c.split(' ').some(y=>y&&!(' '+K+' ').includes(' '+y+' ')&&(' '+rc+' ').includes(' '+y+' '));if(L.c!==rc){if(!O||nw||L.c===K){if(rc!==O?.c||nw)t.c=rc}else n.c=L.c}
-      if(Object.keys(t).length){taking=1;try{edit(id,b=>stake(b,t),1,1)}finally{taking=0}}if(J(n)!==J(r.v))w.push([r.i,id,b.name,n]);V[id]=[n,sget(B.get(id)).c]}
+      if(Object.keys(t).length){taking=1;try{edit(id,b=>stake(b,t),1,1)}finally{taking=0}for(const p of past)if(p[0]===id&&p[1]){if(!p.own){p[1]=structuredClone(p[1]);p.own=1}stake(p[1],t)}}if(J(n)!==J(r.v))w.push([r.i,id,b.name,n]);V[id]=[n,sget(B.get(id)).c]}
     for(const id in SB.d)if(!B.has(id)&&!SB.v[id]?.x){const r=R.get(id),v={...(r?.v||{}),x:1};if(!r?.v.x)w.push([r?.i||null,id,'Deleted board',v]);V[id]=[v]}
     for(let k=0;k<w.length;k+=20){const P=['$b:ID!'],Q=[],X={b:SB.b};w.slice(k,k+20).forEach(([i,id,name,v],n)=>{X['v'+n]=J({[SB.c]:{text:sjs(v,id)}});P.push(`$v${n}:JSON!`);if(i){X['i'+n]=i;P.push(`$i${n}:ID!`);Q.push(`a${n}:change_multiple_column_values(board_id:$b,item_id:$i${n},column_values:$v${n}){id}`)}else{X['n'+n]=name;P.push(`$n${n}:String!`);Q.push(`a${n}:create_item(board_id:$b,item_name:$n${n},column_values:$v${n}){id}`)}});await MBA.api({query:`mutation(${P.join(',')}){${Q.join(' ')}}`,variables:X})}
     /* once the shared list says a board is deleted, that list decides: another device can bring it back */
@@ -2066,7 +2096,7 @@ function ekeep(){const o=NV.eb||{},n={};for(const k in o)if(o[k]!==1)n[k]=o[k];f
 async function esync(){const a=Object.keys(NV.eb||{}).filter(k=>NV.eb[k]===0),x=Object.keys(NV.ex||{});if(!a.length&&!x.length||off())return;await mlist();
   for(const k of a){if(NV.eb[k]!==0)continue;try{if(!efl(k))ML.F.push({id:await mwrite0('create_folder','mutation($n:String!,$w:ID){create_folder(name:$n,workspace_id:$w){id}}',{n:k,w:ews()||null}),name:k,workspace:{id:ews()}});if(k in NV.eb)NV.eb[k]=1}catch(z){if(z?.code!=='tool_error')throw z;NV.eb[k]=2}nsave()}
   for(const k of x){const f=efl(k);try{if(f&&!ML.has.has(String(f.id))){await mwrite0('delete_folder','mutation($i:ID!){delete_folder(folder_id:$i){id}}',{i:f.id});ML.F=ML.F.filter(y=>y!==f)}}catch(z){if(z?.code!=='tool_error')throw z}delete NV.ex[k];nsave()}}
-async function mbdel(){for(const id in SB.m){if(B.has(id)){delete SB.m[id];LSJ(SK,SB);continue}if(Date.now()-SB.m[id]<12000)continue;try{await mwrite('delete_board','mutation($b:ID!){delete_board(board_id:$b){id}}',{b:id})}catch(x){if(x?.code!=='tool_error')throw x}delete SB.m[id];LSJ(SK,SB)}}
+async function mbdel(){for(const id in SB.m){if(B.has(id)){delete SB.m[id];LSJ(SK,SB);continue}if(Date.now()-SB.m[id]<12000)continue;try{await mwrite('delete_board','mutation($b:ID!){delete_board(board_id:$b){id}}',{b:id})}catch(x){if(x?.code!=='tool_error')throw x}mcutoff(id);delete SB.m[id];LSJ(SK,SB)}}
 
 /* ---- one small "anything new?" question covers every board, and is asked less often when nothing is being touched ---- */
 for(const x of['pointerdown','keydown','wheel'])addEventListener(x,()=>{ta=performance.now()},{passive:true,capture:true});
@@ -2074,15 +2104,15 @@ const pace=()=>{const t=performance.now()-ta;return mstate==='net'?15000:t<18e4?
 async function peek(){const on=[...B].filter(([,b])=>b.mon?.on),ids=on.flatMap(([id,b])=>[id,b.mon.sub?.b]).filter(Boolean);if(SB.b)ids.push(SB.b);if(!ids.length)return;const at={},t0=Date.now();for(let k=0;k<ids.length;k+=100)for(const b of(await mread('query($ids:[ID!]){boards(ids:$ids,limit:100){id updated_at}}',{ids:ids.slice(k,k+100)}))?.boards||[])at[b.id]=b.updated_at;
   /* Monday tells the time in whole seconds: a change from this very second is looked at once more */
   const keep=(k,s,...l)=>{if(l.some(x=>Math.abs(t0-Date.parse(x))<4000))delete SEEN[k];else SEEN[k]=s;LSJ(ZK,SEEN)};
-  if(SB.b&&at[SB.b]&&at[SB.b]!==SEEN[SB.b]){await ssync();keep(SB.b,at[SB.b],at[SB.b])}
+  if(SB.b&&at[SB.b]&&at[SB.b]!==SEEN[SB.b]){await ssync().catch(x=>{if(x?.code!=='tool_error')throw x});keep(SB.b,at[SB.b],at[SB.b])}
   for(const[id,b]of on.sort((x,y)=>(y[0]===S.b)-(x[0]===S.b))){const u=at[id],v=at[b.mon.sub?.b],s=u+'|'+(v||''),old=MA.has(id)&&performance.now()-MA.get(id)>(S.b===id?3e5:36e5);if(!u){tl=Math.min(tl,performance.now()-24e4);continue}if(SEEN[id]===s&&!old&&(b.mon.base?.v!==2||b.mon.base.l))continue;const o=await mpull(id);if(!o)return;keep(id,s,u,...(v?[v]:[]));if(S.b===id)mtell(o)}}
 async function beat(){if(tk||document.visibilityState==='hidden'||!mcp||!ready||loc||moff())return;tk=1;const t=performance.now();
-  try{if(mfst||t-mrs>30000)mresume();if(MQ.size||mrun)return;
+  try{if(mfst||t-mrs>30000)mresume();if(mwait()||mrun)return;
     if(!copying&&!mbusy()&&thneed()){await thlook();return}
     if(!copying&&(t-tl>3e5||!B.size&&t-tl>15000)&&!typing()&&!down&&pop.hidden){tl=t;await mimport();return}
-    if(copying)return;await mbdel();await esync();await mardo();if(t>hold1&&!mbusy())mcreate();if(MQ.size||mrun)return;
+    if(copying)return;await mbdel();await esync();await mardo();if(t>hold1&&!mbusy())mcreate();if(mwait()||mrun)return;
     const g=ML&&sideq();if(!g)sds='';else if(g!==sds){sds=g;sdt=t}else if(t-sdt>3500&&t>sdb&&!down&&!hd&&!making){sdb=performance.now()+15000;const[f,o]=JSON.parse(g);if(f.length||o)await fpush();await favsync();sdb=sideq()===g?performance.now()+6e5:0;return}
-    if(sdiff()){if(!td)td=t;else if(t-td>2500&&!down&&!hd){const g=ssig();if(g!==sls||t>ts){td=0;sls=g;await ssync();/* the same difference is still there: do not keep asking */sbk=sdiff()&&ssig()===g?Math.min(sbk+1,6):0;ts=performance.now()+(sbk?3e4*2**sbk:0)}}}else{td=0;sbk=0}
+    if(sdiff()){if(!td)td=t;else if(t-td>2500&&!down&&!hd){const g=ssig();if(g!==sls||t>ts){td=0;sls=g;await ssync().catch(x=>{sbk=Math.min(sbk+1,6);ts=performance.now()+3e4*2**sbk;throw x});/* the same difference is still there: do not keep asking */sbk=sdiff()&&ssig()===g?Math.min(sbk+1,6):0;ts=performance.now()+(sbk?3e4*2**sbk:0)}}}else{td=0;sbk=0}
     if(t-tp>=pace()&&!mbusy()){tp=t;await peek()}}
   catch(x){if(!x?.code)throw x;tp=performance.now()}
   finally{tk=0}}
