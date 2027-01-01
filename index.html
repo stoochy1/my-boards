@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>My boards</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tNAOB90aUGzwsD/gQ1ej3Rkq+xAguXb4WPrldkHSdZ0=' 'sha256-h+lBTZX4nxSaolrf1/Jk9MCkTf7th+yqSw/cS0R3pro=' 'sha256-1cqAXwAmzkJsW+3ADjPCU2Ci7MDf9Lalhsf6e38Slfs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.monday.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YHt9a2256VVFMT80MxmIOS8vtWZP/kYT4uAjvsKfkRM=' 'sha256-h+lBTZX4nxSaolrf1/Jk9MCkTf7th+yqSw/cS0R3pro=' 'sha256-EL8z3dcX86+X7LOC+VB6yDIlsjUqvEUpMHItIP9SS6w='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.monday.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="fonts.css"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="My boards"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#e1e8fa"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#272d61"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#181b34);--card:light-dark(#fff,#262946);--soft:light-dark(#f6f7fb,#20233f);--hov:light-dark(#f0f3ff,#2f3355);--ink:light-dark(#323338,#e6e9ef);--dim:light-dark(#5f6275,#b0b5cc);--line:light-dark(#d0d4e4,#434766);--blue:light-dark(#0073ea,#3b96f5);--sel:light-dark(#cce5ff,#133774);--blank:light-dark(#c4c4c4,#5a5e7c);--sh:0 6px 24px light-dark(#292f4c40,#0009)}
@@ -445,9 +445,15 @@ input.zxy[type=checkbox]{-webkit-appearance:none;appearance:none;pointer-events:
 <div id="note" role="status"></div>
 <div id="wrap"><main id="app"><div class="mt">Opening…</div></main><aside id="side" aria-label="Task" hidden></aside></div>
 <div id="bar" hidden></div><div id="toast" role="status" hidden></div><div id="pop" role="dialog" aria-label="Menu" hidden></div>
-<script>(()=>{try{const f=JSON.parse(localStorage.getItem('myboards-face')||'null');
-if(!f||f.v!=='1798802174'||f.w!==innerWidth||sessionStorage.getItem('myboards-at')||!localStorage.getItem('myboards-key')&&!localStorage.getItem('myboards-alone'))return;
-document.documentElement.classList.add('face');document.body.className=f.c;for(const i in f.x){const n=document.getElementById(i);n.className=f.x[i][0];n.innerHTML=f.x[i][1]}
+<script>(()=>{try{const at=JSON.parse(sessionStorage.getItem('myboards-at')||'null'),f=at?at.f:JSON.parse(localStorage.getItem('myboards-face')||'null');
+if(!f||f.w!==innerWidth||!localStorage.getItem('myboards-key')&&!localStorage.getItem('myboards-alone'))return;
+/* what does not fit this version is left out, and the real page comes as it always did */
+for(const i in f.x)if(!document.getElementById(i))return;
+document.documentElement.classList.add('face');document.body.className=f.c;for(const i in f.x){const n=document.getElementById(i);n.className=f.x[i][0];n.innerHTML=f.x[i][1]}if(f.y)document.getElementById('app').scrollTop=f.y;
+/* tapped before the real page is there: it gets the tap */
+let d=null;const on=(n,g)=>addEventListener(n,g,{passive:true,signal:ab.signal}),ab=new AbortController();
+on('pointerdown',e=>{d=e.isPrimary?[e.clientX,e.clientY]:null});on('pointercancel',()=>{d=null});on('pointerup',e=>{if(d&&Math.hypot(e.clientX-d[0],e.clientY-d[1])<10)self.FTP={x:e.clientX,y:e.clientY,t:Date.now()};d=null});
+self.FEND=()=>{ab.abort();self.FEND=null;const p=self.FTP;self.FTP=null;if(p&&Date.now()-p.t<4000){const q=document.elementFromPoint(p.x,p.y);if(q&&!q.closest('input,textarea'))q.click?.()}};
 /* never longer than a moment: without the real page it is only a picture */
 setTimeout(()=>{document.documentElement.classList.remove('face')},9000)}catch{}})();
 </script>
@@ -778,7 +784,7 @@ let want=false,down=false;
 const typing=()=>{const a=document.activeElement;return a&&(app.contains(a)||side.contains(a)||a.id==='q')&&a.id!=='hq'&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT'&&a.type!=='checkbox')};
 /* only touch the groups that changed, and never rebuild under a moving finger */
 let was=[],moved=-1e9;
-const calm=()=>{const w=220-(performance.now()-moved);w>0&&ready?setTimeout(calm,w):draw()};
+const calm=()=>{const w=220-(performance.now()-moved);w>0&&ready&&!document.documentElement.classList.contains('face')?setTimeout(calm,w):draw()};
 /* Home: the favorites are never made anew while they are the same boards in the same order, only what is on them changes */
 const hpaint=n=>{const l=app.querySelector(':scope>.hm>.fv+.hs'),top=x=>x.slice(0,x.indexOf('<h2'));if(!l||!was.length||n.length!==3||!n[1].startsWith('<section class="hs">')||top(was[0])!==top(n[0]))return false;
   if(was[0]!==n[0]){const t=document.createElement('template'),q='.fg>.fc';t.innerHTML=n[0];const pa=app.querySelector('.pr'),pb=t.content.querySelector('.pr');if(!pa!==!pb)return false;const a=[...app.querySelectorAll(q)],b=[...t.content.querySelectorAll(q)];if(!a.length||a.map(x=>x.dataset.dr).join()!==b.map(x=>x.dataset.dr).join())return false;a.forEach((x,i)=>{if(x.innerHTML!==b[i].innerHTML)x.innerHTML=b[i].innerHTML;if(x.getAttribute('style')!==b[i].getAttribute('style')&&!x.getAnimations().length)x.setAttribute('style',b[i].getAttribute('style')||'')});if(pa&&pa.innerHTML!==pb.innerHTML)pa.innerHTML=pb.innerHTML;const g=app.querySelector('.lk>.tp');if(g&&g.textContent!==hello())g.textContent=hello()}
@@ -1834,8 +1840,8 @@ A.mpaste=async()=>{try{const t=(await navigator.clipboard.readText()).trim();$('
 document.addEventListener('submit',async ev=>{if(!('key'in ev.target.dataset))return;ev.preventDefault();ev.stopImmediatePropagation();const f=ev.target,k=$('mtk').value.trim().replace(/^Bearer\s+/i,'').replace(/\s+/g,''),m=$('mke'),b=f.querySelector('.pri');if(!k)return $('mtk').focus();m.textContent='Connecting…';b.disabled=true;
   try{const w=await MBA.api({query:'{me{id account{slug}}}'},k);MBA.setKey(k);MBA.ls('myboards-acc',w.me?.account?.slug||'');kerr='';mstate='';if(pop.contains(f))hide();document.activeElement?.blur?.();if(!B.size){copying={n:0,of:0};draw(true)}else{mnote();toast('Connected to Monday')}tp=-1e9;mimport()}
   catch(x){if(!x?.code)throw x;b.disabled=false;m.textContent=x.code==='offline'?'Could not reach Monday. Check your signal and try again.':x.code==='daily'?'Monday answers no more questions today. Try again tomorrow.':'Monday did not accept that token. Copy it again, all of it.'}},true);
-const verd=()=>`<p class="mp"><small>Version of ${new Date(1798802174e3).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small></p>`;
-A.mkey=(d,el)=>alone()?show(pop.hidden?el||$('nt')||$('hd'):null,`<div class="kp"><h3>My boards</h3><p class="mp">Your boards are only on this device, and nobody else can see them. Deleting the app deletes them too.</p>${mi('mkon',ic.move,'Connect Monday')}${navigator.serviceWorker&&location.protocol!=='file:'?mi('mnew',ic.dn,'Update now'):''}${verd()}</div>`):show(pop.hidden?el||$('nt')||$('hd'):null,`<div class="kp"><h3>${MBA.getKey()&&mstate!=='key'?'Monday is connected':'Connect Monday'}</h3>${MBA.getKey()&&mstate!=='key'?mi('mimp',ic.undo,'Look for new boards')+mi('thst',straight()?ic.chk:'<svg></svg>','Open Things straight away','',straight()?'on':'')+'<hr><p class="mp">To use another token, paste it here.</p>':keyHow()}${keyIn()}${MBA.getKey()?mi('mkeyoff',ic.x,'Forget the token'):''}${navigator.serviceWorker&&location.protocol!=='file:'?mi('mnew',ic.dn,'Update now'):''}<p class="mp"><small>Version of ${new Date(1798802174e3).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small></p></div>`);
+const verd=()=>`<p class="mp"><small>Version of ${new Date(1798805059e3).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small></p>`;
+A.mkey=(d,el)=>alone()?show(pop.hidden?el||$('nt')||$('hd'):null,`<div class="kp"><h3>My boards</h3><p class="mp">Your boards are only on this device, and nobody else can see them. Deleting the app deletes them too.</p>${mi('mkon',ic.move,'Connect Monday')}${navigator.serviceWorker&&location.protocol!=='file:'?mi('mnew',ic.dn,'Update now'):''}${verd()}</div>`):show(pop.hidden?el||$('nt')||$('hd'):null,`<div class="kp"><h3>${MBA.getKey()&&mstate!=='key'?'Monday is connected':'Connect Monday'}</h3>${MBA.getKey()&&mstate!=='key'?mi('mimp',ic.undo,'Look for new boards')+mi('thst',straight()?ic.chk:'<svg></svg>','Open Things straight away','',straight()?'on':'')+'<hr><p class="mp">To use another token, paste it here.</p>':keyHow()}${keyIn()}${MBA.getKey()?mi('mkeyoff',ic.x,'Forget the token'):''}${navigator.serviceWorker&&location.protocol!=='file:'?mi('mnew',ic.dn,'Update now'):''}<p class="mp"><small>Version of ${new Date(1798805059e3).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small></p></div>`);
 A.mkeyoff=()=>{MBA.setKey('');mstate='';hide();mnote();toast('This device no longer talks to Monday')};
 A.mimp=()=>{hide();kerr='';if(!B.size){copying={n:0,of:0};draw(true)}else toast('Looking for new boards…');mimport(true)};
 A.mset=()=>{const b=B.get(T),x=D({b:T}),n=[...MF.values()].filter(q=>q.bid===T).length;show(null,`<h3>${e(b.name)}</h3><p class="mp">What you change here changes on Monday too, and the other way around.${mgood?` Last checked at ${e(mgood)}.`:''}</p>`+(n?mi('mretry',ic.undo,`Send ${n} that did not go`):'')+mi('mnow',ic.undo,'Check Monday now',x)+mi('mcmp',ic.find,'Compare with Monday',x))};
@@ -2065,7 +2071,7 @@ if(at0){S.mo=at0.mo||null;const go=()=>{if(!ready||!was.length||drawing)return r
 let snow=0;const swap=()=>{const n=performance.now();if(!fresh||!snow&&document.visibilityState!=='hidden'&&!((ta===tv||n-ta>2e4)&&Date.now()-(+MBA.ls('myboards-up')||0)>6e4))return;
   if(typing()||document.activeElement?.id==='hq'||!pop.hidden||hd||down||S.sel.size||dirty.size||busy.size||mrun||copying||making||syncing)return;
   fresh=false;away=true;MBA.ls('myboards-up',String(Date.now()));
-  try{const s={};for(const x of document.querySelectorAll('[data-s]'))if(x.scrollLeft)s[x.dataset.s]=x.scrollLeft;sessionStorage.setItem(AT,J({t:Date.now(),d:snap?.(),mo:S.mo,s,x:app.scrollLeft,y:app.scrollTop,z:side.scrollTop}))}catch{}
+  try{const s={};for(const x of document.querySelectorAll('[data-s]'))if(x.scrollLeft)s[x.dataset.s]=x.scrollLeft;const f=fshot(),o={f:J(f).length<9e5?{...f,y:app.scrollTop}:null};sessionStorage.setItem(AT,J({...o,t:Date.now(),d:snap?.(),mo:S.mo,s,x:app.scrollLeft,y:app.scrollTop,z:side.scrollTop}))}catch{}
   location.reload()};
 const swup=(gap=2e4)=>{if(swr&&!off()&&!fresh&&Date.now()-swt>gap){swt=Date.now();swr.update().catch(()=>{swt=0})}};
 /* asked for by hand: it need not wait for a quiet moment */
@@ -2090,9 +2096,11 @@ turn=()=>{turned=1;tm.forEach(clearTimeout);R.style.height='';V.content=VC;tm=[s
 setTimeout(note,1200);matchMedia('(orientation:portrait)').addEventListener('change',turn)})();
 
 /* ---- the app always opens with Home, so Home as it is now is kept and the next opening shows it at once (face.js). The first real drawing takes its place ---- */
-const FCE='myboards-face';let fct=0,fcs='',fco=null;const fput=()=>{clearTimeout(fct);fct=0;if(!ready||!B.size||loc||nm||bk||hd||ZXO||drawing||S.open||S.zo||S.zg||S.hq||S.hs||S.q||S.find||S.sel.size||copying||typing()||app.querySelector('.wl'))return;
-  /* left from a board: Home with what has changed since */if(S.b!=='home'){if(!fco||fco.w!==innerWidth||fco.k!==LK())return;fco.x.app[1]=home()}else{const x={};for(const i of['nav','hd','app'])x[i]=[$(i).className,$(i).innerHTML];x.hd[0]='hb f0';fco={v:'1798802174',w:innerWidth,k:LK(),c:document.body.className.replace(/\b(bkg|nvw|nvo)\b/g,''),x}}const o=J(fco);if(o===fcs)return;fcs=o;if(o.length>9e5)return MBA.ls(FCE,'');MBA.ls(FCE,o)};
-const draw1=draw;draw=function(f){draw1(f);if(ready&&!want){document.documentElement.classList.remove('face');clearTimeout(fct);if(S.b==='home')fct=setTimeout(()=>(self.requestIdleCallback||setTimeout)(fput),1200)}};
+const FCE='myboards-face';let fct=0,fcs='',fco=null;try{const f=JSON.parse(MBA.ls(FCE)||'null');if(f?.x?.app)fco=f}catch{}
+const fbc=()=>document.body.className.replace(/\b(bkg|nvw|nvo)\b/g,''),fshot=()=>{const x={};for(const i of['nav','hd','app'])x[i]=[$(i).className,$(i).innerHTML];return{w:innerWidth,k:LK(),c:fbc(),x}};
+const fput=()=>{clearTimeout(fct);fct=0;if(!ready||!B.size||loc||nm||bk||hd||ZXO||drawing||S.open||S.zo||S.zg||S.hq||S.hs||S.q||S.find||S.sel.size||copying||typing()||app.querySelector('.wl'))return;
+  /* left from a board: Home with what has changed since */if(S.b!=='home'){if(!fco||fco.w!==innerWidth||fco.k!==LK())return;fco.x.app[1]=home()}else{fco=fshot();fco.x.hd[0]='hb f0'}const o=J(fco);if(o===fcs)return;fcs=o;if(o.length>9e5)return MBA.ls(FCE,'');MBA.ls(FCE,o)};
+const draw1=draw;draw=function(f){draw1(f);if(ready&&!want){document.documentElement.classList.remove('face');if(self.FEND)setTimeout(()=>self.FEND?.(),at0?120:0);clearTimeout(fct);if(S.b==='home')fct=setTimeout(()=>(self.requestIdleCallback||setTimeout)(fput),1200)}};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')fput()});addEventListener('pagehide',fput);
 
 /* start */
